@@ -383,24 +383,4 @@ public class FluidRenderer {
     });
   }
 
-  /**
-   * Renders a full-screen camera overlay (e.g. fluid submerge effect).
-   * Uses the entity translucent pipeline with the block atlas texture.
-   */
-  public static void renderCamera(Minecraft minecraft, PoseStack poseStack, Identifier texture, float opacity, int color) {
-    VertexConsumer builder = minecraft.renderBuffers().bufferSource().getBuffer(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
-    TextureAtlasSprite sprite = getBlockSprite(texture);
-    if (sprite == null) return;
-
-    Matrix4f matrix = poseStack.last().pose();
-    int a = (int) ((color >> 24 & 0xFF) * opacity);
-    int r = color >> 16 & 0xFF;
-    int g = color >> 8 & 0xFF;
-    int b = color & 0xFF;
-
-    builder.addVertex(matrix, -1, -1, -0.5F).setColor(r, g, b, a).setUv(sprite.getU0(), sprite.getV0()).setUv2(240, 240);
-    builder.addVertex(matrix,  1, -1, -0.5F).setColor(r, g, b, a).setUv(sprite.getU1(), sprite.getV0()).setUv2(240, 240);
-    builder.addVertex(matrix,  1,  1, -0.5F).setColor(r, g, b, a).setUv(sprite.getU1(), sprite.getV1()).setUv2(240, 240);
-    builder.addVertex(matrix, -1,  1, -0.5F).setColor(r, g, b, a).setUv(sprite.getU0(), sprite.getV1()).setUv2(240, 240);
-  }
 }

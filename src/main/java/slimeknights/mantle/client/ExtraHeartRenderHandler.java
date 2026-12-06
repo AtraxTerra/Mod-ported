@@ -89,7 +89,7 @@ public class ExtraHeartRenderHandler {
       return;
     }
     // ensure its visible
-    if (mc.options.hideGui || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) {
+    if (mc.gui.hud.isHidden() || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) {
       return;
     }
     Entity renderViewEnity = this.mc.getCameraEntity();
@@ -99,7 +99,7 @@ public class ExtraHeartRenderHandler {
 
 
     // based on the top of Gui#renderPlayerHealth
-    int tickCount = this.mc.gui.getGuiTicks();
+    int tickCount = this.mc.gui.hud.getGuiTicks();
     int health = Mth.ceil(player.getHealth());
     boolean highlight = this.healthBlinkTime > tickCount && (this.healthBlinkTime - tickCount) / 3L % 2L == 1L;
 

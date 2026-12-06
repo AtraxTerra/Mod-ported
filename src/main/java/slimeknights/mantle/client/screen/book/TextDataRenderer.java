@@ -76,7 +76,7 @@ public class TextDataRenderer {
       String modifiers = "";
 
       if (item.useOldColor) {
-        ChatFormatting colFormat = ChatFormatting.getByName(item.color);
+        ChatFormatting colFormat = formatting(item.color);
         if(colFormat != null) {
           modifiers += colFormat;
         } else {
@@ -271,4 +271,17 @@ public class TextDataRenderer {
     poseStack.popMatrix();
   }
   //END METHODS FROM GUI
+
+  /** ChatFormatting.getByName is gone in Minecraft 26.2: the constant of that (lowercase) name, or null */
+  @javax.annotation.Nullable
+  private static ChatFormatting formatting(@javax.annotation.Nullable String name) {
+    if (name == null) {
+      return null;
+    }
+    try {
+      return ChatFormatting.valueOf(name.toUpperCase(java.util.Locale.ROOT));
+    } catch (IllegalArgumentException e) {
+      return null;
+    }
+  }
 }
