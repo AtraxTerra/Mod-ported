@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.json.condition;
 
+import slimeknights.mantle.recipe.condition.ConditionTags;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Registry;
@@ -27,7 +28,7 @@ public record TagNotEmptyCondition<T>(TagKey<T> tag) implements ICondition {
 
   @Override
   public boolean test(IContext context) {
-    return !context.getTag(tag).isEmpty();
+    return !ConditionTags.get(context, tag).isEmpty();
   }
 
   @Override

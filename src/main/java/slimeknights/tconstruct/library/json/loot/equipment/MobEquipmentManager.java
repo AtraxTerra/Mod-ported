@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.json.loot.equipment;
 
+import slimeknights.mantle.recipe.condition.ConditionTags;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
@@ -85,7 +86,7 @@ public class MobEquipmentManager extends SimpleJsonResourceReloadListener<JsonEl
           if (type.charAt(0) == '#') {
             // need to use the condition context to fetch tag values as they are not yet in the mananger
             TagKey<EntityType<?>> tag = Loadables.ENTITY_TYPE_TAG.parseString(type.substring(1), "entity");
-            for (Holder<EntityType<?>> holder : getContext().getTag(tag)) {
+            for (Holder<EntityType<?>> holder : ConditionTags.get(getContext(), tag)) {
               parsed.computeIfAbsent(holder.value(), ifAbsent).addAll(equipment);
             }
           } else {
