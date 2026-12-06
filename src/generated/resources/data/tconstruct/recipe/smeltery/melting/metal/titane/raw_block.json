@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/raw_titane"
+    }
+  ],
+  "type": "tconstruct:ore_melting",
+  "id": "tconstruct:smeltery/melting/metal/titane/raw_block",
+  "ingredient": "#c:storage_blocks/raw_titane",
+  "rate": "metal",
+  "result": {
+    "amount": 810,
+    "tag": "c:molten_titane"
+  },
+  "temperature": 975,
+  "time": 393
+}

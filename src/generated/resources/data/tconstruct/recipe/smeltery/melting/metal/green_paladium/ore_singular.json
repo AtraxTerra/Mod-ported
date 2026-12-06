@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_combination_filled",
+      "ignore": "tconstruct:non_singular_ore_rates",
+      "match": [
+        "c:ores/green_paladium"
+      ]
+    }
+  ],
+  "type": "tconstruct:ore_melting",
+  "id": "tconstruct:smeltery/melting/metal/green_paladium/ore_singular",
+  "ingredient": {
+    "neoforge:ingredient_type": "neoforge:difference",
+    "base": "#c:ores/green_paladium",
+    "subtracted": "#tconstruct:non_singular_ore_rates"
+  },
+  "rate": "metal",
+  "result": {
+    "amount": 180,
+    "tag": "c:molten_green_paladium"
+  },
+  "temperature": 1050,
+  "time": 170
+}

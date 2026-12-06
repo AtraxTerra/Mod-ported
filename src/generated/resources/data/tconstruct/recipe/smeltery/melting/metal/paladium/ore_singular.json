@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_combination_filled",
+      "ignore": "tconstruct:non_singular_ore_rates",
+      "match": [
+        "c:ores/paladium"
+      ]
+    }
+  ],
+  "type": "tconstruct:ore_melting",
+  "id": "tconstruct:smeltery/melting/metal/paladium/ore_singular",
+  "ingredient": {
+    "neoforge:ingredient_type": "neoforge:difference",
+    "base": "#c:ores/paladium",
+    "subtracted": "#tconstruct:non_singular_ore_rates"
+  },
+  "rate": "metal",
+  "result": {
+    "amount": 180,
+    "tag": "c:molten_paladium"
+  },
+  "temperature": 1000,
+  "time": 166
+}

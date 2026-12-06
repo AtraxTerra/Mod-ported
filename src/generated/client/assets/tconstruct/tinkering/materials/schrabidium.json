@@ -1,0 +1,64 @@
+{
+  "color": "FF00BEBE",
+  "fallbacks": [
+    "metal"
+  ],
+  "generator": {
+    "supported_stats": [
+      "tconstruct:head",
+      "tconstruct:handle",
+      "tconstruct:binding",
+      "tconstruct:repair_kit",
+      "tconstruct:limb",
+      "tconstruct:grip",
+      "tconstruct:armor_plating",
+      "tconstruct:plating_helmet",
+      "tconstruct:plating_chestplate",
+      "tconstruct:plating_leggings",
+      "tconstruct:plating_boots",
+      "tconstruct:plating_shield",
+      "tconstruct:maille",
+      "tconstruct:armor_maille",
+      "tconstruct:arrow_head",
+      "tconstruct:ingot",
+      "tconstruct:storage_block"
+    ],
+    "transformer": {
+      "type": "tconstruct:recolor_sprite",
+      "color_mapping": {
+        "type": "tconstruct:grey_to_color",
+        "palette": [
+          {
+            "color": "FF000000",
+            "grey": 0
+          },
+          {
+            "color": "FF005C5C",
+            "grey": 63
+          },
+          {
+            "color": "FF007171",
+            "grey": 102
+          },
+          {
+            "color": "FF008F8F",
+            "grey": 140
+          },
+          {
+            "color": "FF00A1A1",
+            "grey": 178
+          },
+          {
+            "color": "FF00BEBE",
+            "grey": 216
+          },
+          {
+            "color": "FF32FFFF",
+            "grey": 255
+          }
+        ]
+      }
+    }
+  },
+  "luminosity": 6
+}

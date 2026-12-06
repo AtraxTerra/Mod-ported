@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:damagable_melting",
+  "id": "tconstruct:smeltery/melting/metal/amethyst/palamod_sword",
+  "ingredient": {
+    "neoforge:ingredient_type": "mantle:item_name",
+    "names": [
+      "palamod:amethyst_sword"
+    ]
+  },
+  "result": {
+    "amount": 180,
+    "tag": "c:molten_paladium_amethyst",
+    "unit_size": 10
+  },
+  "temperature": 950,
+  "time": 92
+}

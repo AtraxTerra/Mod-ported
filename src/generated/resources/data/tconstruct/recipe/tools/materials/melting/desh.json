@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/workers_alloy"
+    }
+  ],
+  "type": "tconstruct:material_melting",
+  "id": "tconstruct:tools/materials/melting/desh",
+  "input": "tconstruct:desh",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_desh"
+  },
+  "temperature": 1000
+}

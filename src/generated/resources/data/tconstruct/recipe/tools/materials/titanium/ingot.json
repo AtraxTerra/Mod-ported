@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/titanium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/titanium/ingot",
+  "ingredient": "#c:ingots/titanium",
+  "material": "tconstruct:titanium",
+  "needed": 1,
+  "value": 1
+}

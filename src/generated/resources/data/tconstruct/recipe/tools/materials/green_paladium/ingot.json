@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/green_paladium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/green_paladium/ingot",
+  "ingredient": "#c:ingots/green_paladium",
+  "material": "tconstruct:green_paladium",
+  "needed": 1,
+  "value": 1
+}

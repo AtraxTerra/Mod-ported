@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/dura_steel"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/dura_steel/nugget",
+  "ingredient": "#c:nuggets/dura_steel",
+  "material": "tconstruct:dura_steel",
+  "needed": 9,
+  "value": 1
+}

@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/schrabidium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/schrabidium/nugget",
+  "ingredient": "#c:nuggets/schrabidium",
+  "material": "tconstruct:schrabidium",
+  "needed": 9,
+  "value": 1
+}

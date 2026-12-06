@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/amethyst"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/paladium_amethyst/ingot",
+  "ingredient": "#c:ingots/amethyst",
+  "material": "tconstruct:paladium_amethyst",
+  "needed": 1,
+  "value": 1
+}

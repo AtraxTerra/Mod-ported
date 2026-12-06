@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:damagable_melting",
+  "id": "tconstruct:smeltery/melting/metal/paladium/palamod_sword",
+  "ingredient": {
+    "neoforge:ingredient_type": "mantle:item_name",
+    "names": [
+      "palamod:paladium_sword"
+    ]
+  },
+  "result": {
+    "amount": 180,
+    "tag": "c:molten_paladium",
+    "unit_size": 10
+  },
+  "temperature": 1000,
+  "time": 94
+}

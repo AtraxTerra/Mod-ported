@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/green_paladium"
+    }
+  ],
+  "type": "tconstruct:material_melting",
+  "id": "tconstruct:tools/materials/melting/green_paladium",
+  "input": "tconstruct:green_paladium",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_green_paladium"
+  },
+  "temperature": 1050
+}

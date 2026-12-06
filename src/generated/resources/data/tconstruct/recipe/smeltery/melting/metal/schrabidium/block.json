@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/schrabidium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/schrabidium/block",
+  "ingredient": "#c:storage_blocks/schrabidium",
+  "result": {
+    "amount": 810,
+    "tag": "c:molten_schrabidium"
+  },
+  "temperature": 1450,
+  "time": 237
+}

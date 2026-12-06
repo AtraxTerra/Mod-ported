@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/green_paladium"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": "#tconstruct:casts/multi_use/ingot",
+  "cooling_time": 68,
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_green_paladium"
+  },
+  "id": "tconstruct:smeltery/casting/metal/green_paladium/ingot_gold_cast",
+  "result": {
+    "tag": "c:ingots/green_paladium"
+  }
+}

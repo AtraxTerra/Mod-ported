@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/titanium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/titanium/block",
+  "ingredient": "#c:storage_blocks/titanium",
+  "leftover": {
+    "count": 1,
+    "tag": "c:ingots/titanium"
+  },
+  "material": "tconstruct:titanium",
+  "needed": 1,
+  "value": 9
+}

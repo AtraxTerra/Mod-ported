@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/cmbsteel"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/combine_steel/nugget",
+  "ingredient": "#c:nuggets/cmbsteel",
+  "material": "tconstruct:combine_steel",
+  "needed": 9,
+  "value": 1
+}

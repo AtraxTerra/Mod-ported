@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/titane"
+    }
+  ],
+  "type": "tconstruct:casting_basin",
+  "cooling_time": 197,
+  "fluid": {
+    "amount": 810,
+    "tag": "c:molten_titane"
+  },
+  "id": "tconstruct:smeltery/casting/metal/titane/block",
+  "result": {
+    "tag": "c:storage_blocks/titane"
+  }
+}

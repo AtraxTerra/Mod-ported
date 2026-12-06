@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:dusts/titanium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/titanium/dust",
+  "ingredient": "#c:dusts/titanium",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_titanium"
+  },
+  "temperature": 990,
+  "time": 50
+}

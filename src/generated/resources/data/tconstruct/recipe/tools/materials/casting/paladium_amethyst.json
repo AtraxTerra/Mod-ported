@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/amethyst"
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_paladium_amethyst"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_paladium_amethyst"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/paladium_amethyst",
+  "output": "tconstruct:paladium_amethyst",
+  "temperature": 950
+}

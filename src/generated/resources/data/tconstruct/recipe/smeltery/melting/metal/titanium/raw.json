@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:raw_materials/titanium"
+    }
+  ],
+  "type": "tconstruct:ore_melting",
+  "byproducts": [
+    {
+      "amount": 90,
+      "rate": "metal",
+      "tag": "c:molten_iron"
+    }
+  ],
+  "id": "tconstruct:smeltery/melting/metal/titanium/raw",
+  "ingredient": "#c:raw_materials/titanium",
+  "rate": "metal",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_titanium"
+  },
+  "temperature": 990,
+  "time": 99
+}

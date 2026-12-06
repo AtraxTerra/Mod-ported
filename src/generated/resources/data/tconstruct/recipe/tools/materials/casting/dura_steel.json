@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/dura_steel"
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_dura_steel"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_dura_steel"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/dura_steel",
+  "output": "tconstruct:dura_steel",
+  "temperature": 1050
+}

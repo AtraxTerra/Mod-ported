@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/titanium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/titanium/block",
+  "ingredient": "#c:storage_blocks/titanium",
+  "result": {
+    "amount": 810,
+    "tag": "c:molten_titanium"
+  },
+  "temperature": 990,
+  "time": 198
+}

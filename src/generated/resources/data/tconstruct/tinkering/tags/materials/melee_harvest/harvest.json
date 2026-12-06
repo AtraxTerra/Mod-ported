@@ -1,5 +1,17 @@
 {
   "values": [
+    {
+      "id": "tconstruct:green_paladium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:dura_steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:starmetal",
+      "required": false
+    },
     "tconstruct:rock",
     "tconstruct:copper",
     "tconstruct:seared_stone",

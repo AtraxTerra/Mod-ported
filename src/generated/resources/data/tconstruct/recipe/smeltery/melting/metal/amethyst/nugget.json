@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/amethyst"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/amethyst/nugget",
+  "ingredient": "#c:nuggets/amethyst",
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_paladium_amethyst"
+  },
+  "temperature": 950,
+  "time": 22
+}

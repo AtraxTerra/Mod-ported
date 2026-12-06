@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/amethyst"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/amethyst/block",
+  "ingredient": "#c:storage_blocks/amethyst",
+  "result": {
+    "amount": 810,
+    "tag": "c:molten_paladium_amethyst"
+  },
+  "temperature": 950,
+  "time": 194
+}

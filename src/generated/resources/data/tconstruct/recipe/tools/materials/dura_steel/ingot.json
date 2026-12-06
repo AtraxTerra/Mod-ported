@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/dura_steel"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/dura_steel/ingot",
+  "ingredient": "#c:ingots/dura_steel",
+  "material": "tconstruct:dura_steel",
+  "needed": 1,
+  "value": 1
+}

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/workers_alloy"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/desh/block",
+  "ingredient": "#c:storage_blocks/workers_alloy",
+  "leftover": {
+    "count": 1,
+    "tag": "c:ingots/workers_alloy"
+  },
+  "material": "tconstruct:desh",
+  "needed": 1,
+  "value": 9
+}
