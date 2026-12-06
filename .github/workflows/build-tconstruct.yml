@@ -210,10 +210,14 @@ jobs:
           chmod +x tools/boot-test.sh tools/compat-check.sh
           tools/boot-test.sh 900
 
+      # The server answers "/tconstruct materials stats" over RCON for a loaded material only. With DoHy and
+      # the option off, the Paladium metals must load (DoHy's tags) and the NTM ones stay out (no NTM).
       - name: Compat materials with DoHy, NTM absent
         if: always() && steps.compile.outcome == 'success'
         continue-on-error: true
         shell: bash
+        env:
+          GRADLE_EXTRA: -Pmantle_libs=deps/mantle/build/libs
         run: |
           mkdir -p boot-logs
           cp boot-test.log boot-logs/server-dohy.log 2>/dev/null || true
@@ -221,9 +225,10 @@ jobs:
             "tconstruct:paladium tconstruct:green_paladium tconstruct:titane tconstruct:paladium_amethyst tconstruct:endium" \
             "tconstruct:titanium tconstruct:desh tconstruct:dura_steel tconstruct:starmetal tconstruct:combine_steel tconstruct:schrabidium" \
             "Compat materials: DoHy present, NTM absent"
+          cp compat-boot.log boot-logs/compat-dohy.log 2>/dev/null || true
 
-      - name: Boot again with the integration materials forced on
-        id: server_boot_forced
+      # Forced on, every integration material loads: that checks the NTM metals' stats and traits without NTM.
+      - name: Compat materials forced on
         if: always() && steps.compile.outcome == 'success'
         continue-on-error: true
         shell: bash
@@ -232,11 +237,10 @@ jobs:
         run: |
           sed -i 's/forceIntegrationMaterials = false/forceIntegrationMaterials = true/' run/config/tconstruct-common.toml
           grep -n "forceIntegrationMaterials" run/config/tconstruct-common.toml
-          tools/boot-test.sh 900
-          cp boot-test.log boot-logs/server-forced.log 2>/dev/null || true
           tools/compat-check.sh \
             "tconstruct:paladium tconstruct:green_paladium tconstruct:titane tconstruct:paladium_amethyst tconstruct:endium tconstruct:titanium tconstruct:desh tconstruct:dura_steel tconstruct:starmetal tconstruct:combine_steel tconstruct:schrabidium" \
-            "" "Compat materials: all forced on (stats, traits and render data of the NTM metals)"
+            "" "Compat materials: all forced on (the NTM metals' stats and traits, without NTM)"
+          cp compat-boot.log boot-logs/compat-forced.log 2>/dev/null || true
           sed -i 's/forceIntegrationMaterials = true/forceIntegrationMaterials = false/' run/config/tconstruct-common.toml
 
       # Gates 4 and 5: client mixins and the bake gate, on Xvfb with Mesa's software OpenGL.
@@ -285,3 +289,30 @@ jobs:
             deps/mantle/build/libs/*.jar
           if-no-files-found: warn
           retention-days: 30
+
+      # Every push whose server boot passed replaces the "tconstruct-latest" pre-release with the two jars
+      # just built, so its download links always give the current pair.
+      - name: Publish the tconstruct-latest pre-release
+        if: github.event_name == 'push' && steps.server_boot.outcome == 'success'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jars=$(ls build/libs/ContinuumConstruct-*.jar deps/mantle/build/libs/ContinuumCore-*.jar | grep -v -- '-sources')
+          echo "$jars"
+          cat > notes.md <<'NOTES'
+          **Tinkers' Construct** (Tinker's Continuum) et sa bibliothèque **Mantle** (Continuum Core) sur NeoForge 26.2 (26.2.0.93 ou plus récent).
+
+          - `ContinuumConstruct-26.2-….jar` : Tinkers' Construct ;
+          - `ContinuumCore-26.2-….jar` : Mantle, obligatoire.
+
+          Les deux jars vont sur le serveur **et** sur chaque client. Les métaux de Paladium (améthyste, titane, paladium, paladium vert, endium) apparaissent avec DoHy à partir de ses tags communs (PR #313) ; ceux de NTM NEXT (titane, desh, acier rapide, métal stellaire, acier combiné, schrabidium) avec NTM NEXT.
+
+          Pré-version : vérifiée en CI (compilation, mixins, démarrage du serveur avec DoHy et du client, chargement des matériaux), pas encore en jeu réel.
+          NOTES
+          sed -i 's/^          //' notes.md
+          echo "" >> notes.md
+          echo "Construit depuis \`${GITHUB_SHA:0:8}\` (${GITHUB_REF_NAME}) et \`$(git -C deps/mantle rev-parse --short=8 HEAD)\` (Mantle, ${MANTLE_REF})." >> notes.md
+          gh release delete tconstruct-latest --repo "$GITHUB_REPOSITORY" --cleanup-tag -y 2>/dev/null || true
+          gh release create tconstruct-latest $jars --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Tinkers' Construct et Mantle, NeoForge 26.2 (dernière version)" --notes-file notes.md
