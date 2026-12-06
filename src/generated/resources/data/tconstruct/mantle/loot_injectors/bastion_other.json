@@ -42,7 +42,6 @@
               ]
             },
             {
-              "add": false,
               "damage": {
                 "type": "minecraft:uniform",
                 "max": 0.9,

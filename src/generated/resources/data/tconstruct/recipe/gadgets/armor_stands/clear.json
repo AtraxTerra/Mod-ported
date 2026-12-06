@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "tconstruct:clear_glass",
     "S": "tconstruct:clear_glass_pane"

@@ -1,4 +1,4 @@
-// 26.1.2	2026-09-10T15:59:52.2480203	Continuum Construct Fluid Texture Providers
+// 26.2	2026-12-06T11:43:26.836628554	Continuum Construct Fluid Texture Providers
 207b7a4f67b940b80321ab3dd4eeae80c9937c1d assets/tconstruct/mantle/fluid_texture/beetroot_soup.json
 86eae02756efae9dcdaf3253a3dfce73fb7555a0 assets/tconstruct/mantle/fluid_texture/blazing_blood.json
 e158905a426803ca56326686e7f96185b814ff42 assets/tconstruct/mantle/fluid_texture/earth_slime.json
@@ -30,9 +30,9 @@ c6fdb1e034ec3d48f29d3323d1e8defa48085fd0 assets/tconstruct/mantle/fluid_texture/
 2f34237d90e6176d2bf2bb199680135587507857 assets/tconstruct/mantle/fluid_texture/molten_duralumin.json
 bcc3d560c84d29072b9bf4cec10d7fc330e118cb assets/tconstruct/mantle/fluid_texture/molten_electrum.json
 b873b841f5ab158a34b7ccdf04db192643a678a4 assets/tconstruct/mantle/fluid_texture/molten_emerald.json
+4ad3f257efaf11b00acd2527e50867e1f41c000c assets/tconstruct/mantle/fluid_texture/molten_end_steel.json
 1482d327f02f4079fdd84dd5329905c2dfbb5886 assets/tconstruct/mantle/fluid_texture/molten_ender.json
 a38f002ff2e82c3aaf6411bf52e96faeda8bcf21 assets/tconstruct/mantle/fluid_texture/molten_enderium.json
-4ad3f257efaf11b00acd2527e50867e1f41c000c assets/tconstruct/mantle/fluid_texture/molten_end_steel.json
 ef79c3867cc435d608107924ae3f6c99d2c2d2bc assets/tconstruct/mantle/fluid_texture/molten_energetic_alloy.json
 e7b32bebe1165627ca96ad3522dbd362b9786ff6 assets/tconstruct/mantle/fluid_texture/molten_glass.json
 f05340796ae2bb431ba412e504e63cfb22c91eb5 assets/tconstruct/mantle/fluid_texture/molten_gold.json
