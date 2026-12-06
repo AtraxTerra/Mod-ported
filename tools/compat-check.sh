@@ -60,6 +60,16 @@ status=0
         grep -vE '^[[:space:]]+at ' "$LOG" | tail -40
     else
         sleep 5
+        # a mod can bring tags only with a later reload: ask once right away and once after a minute
+        first=$(for id in $LOADED_EXPECTED $ABSENT_EXPECTED; do
+                  printf '%s=%s\n' "$id" "$(python3 -I rcon.py "$PORT" "tconstruct materials stats tconstruct:head $id" 2>&1 | head -c 60)"; done)
+        sleep 60
+        echo "Material loads in the log (time, count):"
+        echo '```'
+        grep -E "Loaded [0-9]+ materials in|Reloading ResourceManager|Starting minecraft server|Done \(" "$LOG" | cut -c1-200 | head -20
+        echo '```'
+        echo "Right after Done:"
+        echo '```'; echo "$first"; echo '```'
         for id in $LOADED_EXPECTED $ABSENT_EXPECTED; do
             answer=$(python3 -I rcon.py "$PORT" "tconstruct materials stats tconstruct:head $id" 2>&1 | head -c 400)
             if grep -qiE "unknown|invalid|incorrect|error|<--\[HERE\]" <<< "$answer"; then present=0; else present=1; fi
