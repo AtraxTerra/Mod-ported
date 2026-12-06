@@ -1,0 +1,36 @@
+{
+  "name": "minecraft:chests/simple_dungeon",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.1,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ],
+          "name": "tconstruct:melting_pan",
+          "weight": 4
+        }
+      ],
+      "name": "main"
+    }
+  ]
+}

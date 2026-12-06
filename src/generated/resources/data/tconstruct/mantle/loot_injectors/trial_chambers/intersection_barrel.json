@@ -1,0 +1,36 @@
+{
+  "name": "minecraft:chests/trial_chambers/intersection_barrel",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.15,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:wood"
+                }
+              ]
+            }
+          ],
+          "name": "tconstruct:melting_pan",
+          "weight": 3
+        }
+      ],
+      "name": "main"
+    }
+  ]
+}

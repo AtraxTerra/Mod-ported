@@ -1,0 +1,29 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "cuirass": "tconstruct:item/tool/armor/travelers/vest/cuirass_broken",
+    "metal": "tconstruct:item/tool/armor/travelers/vest/metal_broken",
+    "layer0": "tconstruct:item/tool/armor/travelers/vest/cuirass",
+    "particle": "tconstruct:item/tool/armor/travelers/vest/cuirass"
+  },
+  "modifier_maps": [
+    "tconstruct:travelers/vest_broken",
+    "tconstruct:travelers/vest",
+    "tconstruct:armor/chestplate"
+  ],
+  "first_modifiers": [
+    "tconstruct:dyed",
+    "tconstruct:trim"
+  ],
+  "parts": [
+    {
+      "name": "cuirass",
+      "index": 1
+    },
+    {
+      "name": "metal",
+      "index": 0
+    }
+  ]
+}

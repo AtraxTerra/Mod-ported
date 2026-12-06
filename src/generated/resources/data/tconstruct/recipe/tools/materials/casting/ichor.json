@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 250,
+      "fluid": "tconstruct:ichor"
+    },
+    {
+      "amount": 250,
+      "fluid": "tconstruct:ichor"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/ichor",
+  "output": "tconstruct:ichor",
+  "temperature": 700
+}

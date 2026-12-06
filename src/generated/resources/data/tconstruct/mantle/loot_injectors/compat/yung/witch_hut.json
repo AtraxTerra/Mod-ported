@@ -1,0 +1,58 @@
+{
+  "conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterwitchhuts"
+    }
+  ],
+  "name": "betterwitchhuts:chests/hut_0",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.15,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 2,
+                    "min": 1
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 2,
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "name": "tconstruct:melting_pan",
+          "weight": 2
+        }
+      ],
+      "name": "main"
+    }
+  ]
+}

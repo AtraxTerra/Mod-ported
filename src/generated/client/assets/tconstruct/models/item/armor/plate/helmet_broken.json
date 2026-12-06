@@ -1,0 +1,29 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "plating": "tconstruct:item/tool/armor/plate/helmet/plating_broken",
+    "maille": "tconstruct:item/tool/armor/plate/helmet/maille_broken",
+    "layer0": "tconstruct:item/tool/armor/plate/helmet/plating",
+    "particle": "tconstruct:item/tool/armor/plate/helmet/plating"
+  },
+  "modifier_maps": [
+    "tconstruct:plate/helmet_broken",
+    "tconstruct:plate/helmet",
+    "tconstruct:armor/helmet"
+  ],
+  "first_modifiers": [
+    "tconstruct:dyed",
+    "tconstruct:trim"
+  ],
+  "parts": [
+    {
+      "name": "plating",
+      "index": 0
+    },
+    {
+      "name": "maille",
+      "index": 1
+    }
+  ]
+}

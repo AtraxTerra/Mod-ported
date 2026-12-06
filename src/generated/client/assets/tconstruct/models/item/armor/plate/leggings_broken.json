@@ -1,0 +1,29 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "plating": "tconstruct:item/tool/armor/plate/leggings/plating_broken",
+    "maille": "tconstruct:item/tool/armor/plate/leggings/maille_broken",
+    "layer0": "tconstruct:item/tool/armor/plate/leggings/plating",
+    "particle": "tconstruct:item/tool/armor/plate/leggings/plating"
+  },
+  "modifier_maps": [
+    "tconstruct:plate/leggings_broken",
+    "tconstruct:plate/leggings",
+    "tconstruct:armor/leggings"
+  ],
+  "first_modifiers": [
+    "tconstruct:dyed",
+    "tconstruct:trim"
+  ],
+  "parts": [
+    {
+      "name": "plating",
+      "index": 0
+    },
+    {
+      "name": "maille",
+      "index": 1
+    }
+  ]
+}

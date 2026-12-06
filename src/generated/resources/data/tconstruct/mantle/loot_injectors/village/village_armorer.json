@@ -1,0 +1,36 @@
+{
+  "name": "minecraft:chests/village/village_armorer",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.15,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:iron"
+                },
+                {
+                  "type": "tconstruct:fixed",
+                  "material": "tconstruct:leather"
+                }
+              ]
+            }
+          ],
+          "name": "tconstruct:plate_chestplate",
+          "weight": 2
+        }
+      ],
+      "name": "main"
+    }
+  ]
+}

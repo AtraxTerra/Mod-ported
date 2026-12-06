@@ -1,0 +1,217 @@
+package slimeknights.tconstruct.tools.data.material;
+
+import net.minecraft.data.PackOutput;
+import net.minecraft.tags.FluidTags;
+import net.neoforged.neoforge.common.conditions.ICondition;
+import net.neoforged.neoforge.common.conditions.OrCondition;
+import slimeknights.mantle.recipe.condition.TagFilledCondition;
+import slimeknights.tconstruct.TConstruct;
+import slimeknights.tconstruct.common.json.ConfigEnabledCondition;
+import slimeknights.tconstruct.library.data.material.AbstractMaterialDataProvider;
+import slimeknights.tconstruct.library.materials.definition.MaterialId;
+
+import java.util.List;
+
+import static slimeknights.mantle.Mantle.commonResource;
+
+public class MaterialDataProvider extends AbstractMaterialDataProvider {
+  private static ICondition or(ICondition... conditions) {
+    return new OrCondition(List.of(conditions));
+  }
+
+  public MaterialDataProvider(PackOutput packOutput) {
+    super(packOutput);
+  }
+
+  @Override
+  public String getName() {
+    return "Continuum Construct Materials";
+  }
+
+  @Override
+  protected void addMaterials() {
+    // tier 1
+    addMaterial(MaterialIds.wood,   0, ORDER_GENERAL, true);
+    addMaterial(MaterialIds.rock,   1, ORDER_HARVEST, true);
+    addMaterial(MaterialIds.flint,  1, ORDER_WEAPON,  true);
+    addMaterial(MaterialIds.copper, 1, ORDER_SPECIAL, true);
+    addMaterial(MaterialIds.bone,   1, ORDER_SPECIAL, true);
+    addMaterial(MaterialIds.bamboo, 1, ORDER_RANGED,  true);
+    // tier 1 - end
+    addMaterial(MaterialIds.chorus, 1, ORDER_END,     true);
+    // tier 1 - binding
+    addMaterial(MaterialIds.string,  0, ORDER_GENERAL, true);
+    addMaterial(MaterialIds.leather, 0, ORDER_BINDING, true);
+    addMaterial(MaterialIds.vine,    1, ORDER_BINDING, true);
+    // tier 1 - shield cores
+    addMaterial(MaterialIds.cactus, 1, ORDER_BINDING, true);
+    // tier 1 - ammo
+    addMaterial(MaterialIds.feather, 0, ORDER_GENERAL, true);
+    addMaterial(MaterialIds.wool,    1, ORDER_BINDING, true);
+    addMaterial(MaterialIds.leaves,  1, ORDER_BINDING, true);
+    addMaterial(MaterialIds.paper,   1, ORDER_BINDING, true);
+
+    // tier 2
+    addMaterial(MaterialIds.iron,        2, ORDER_GENERAL, false);
+    addMaterial(MaterialIds.searedStone, 2, ORDER_HARVEST, false);
+    addMaterial(MaterialIds.venombone,   2, ORDER_WEAPON,  true);
+    addMaterial(MaterialIds.slimewood,   2, ORDER_SPECIAL, true);
+    addMaterial(MaterialIds.slimeskin,   2, ORDER_BINDING, false);
+    addMaterial(MaterialIds.skyslimeskin, 2, ORDER_BINDING, false);
+    addMaterial(MaterialIds.enderslimeskin, 4, ORDER_BINDING, false);
+    addMaterial(MaterialIds.venom, 2, ORDER_REPAIR + 5, false);
+    addMaterial(MaterialIds.gold,        2, ORDER_REPAIR, false);
+    // tier 2 - nether
+    addMaterial(MaterialIds.scorchedStone, 2, ORDER_NETHER, false);
+    addMaterial(MaterialIds.necroticBone,  2, ORDER_NETHER, true);
+    // tier 2 - end
+    addMaterial(MaterialIds.whitestone, 2, ORDER_END, true);
+    // tier 2 - binding
+    addMaterial(MaterialIds.skyslimeVine, 2, ORDER_BINDING, true);
+    addMaterial(MaterialIds.weepingVine,  2, ORDER_BINDING, true);
+    addMaterial(MaterialIds.twistingVine, 2, ORDER_BINDING, true);
+    addMaterial(MaterialIds.turtle,       2, ORDER_BINDING, true);
+    addMaterial(MaterialIds.nautilus,     2, ORDER_BINDING, true);
+    // tier 2 - ammo
+    addMaterial(MaterialIds.amethyst,   2, ORDER_REPAIR, false);
+    addMaterial(MaterialIds.prismarine, 2, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.earthslime, 2, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.skyslime,   2, ORDER_REPAIR, true);
+    // parity: official 3.12.1 defines blaze and ender pearl as tier 3 repair materials.
+    // Continuum carried the older tier 2 value without a 26.1 reason, so the official tier is restored.
+    // balance: official v3.12.1 puts blaze and ender pearl at tier 3 (Continuum 2)
+    addMaterial(MaterialIds.blaze,      3, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.enderPearl, 3, ORDER_REPAIR, false);
+    addMaterial(MaterialIds.glass,      2, ORDER_REPAIR, false);
+    addMaterial(MaterialIds.slimeball,  2, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.gunpowder,  2, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.redstone,   2, ORDER_REPAIR, true);
+    // bloodbone reworked into venombone
+    addRedirect(new MaterialId(TConstruct.MOD_ID, "bloodbone"), redirect(MaterialIds.venombone));
+
+    // tier 3
+    addMaterial(MaterialIds.slimesteel,     3, ORDER_GENERAL, false);
+    addMaterial(MaterialIds.amethystBronze, 3, ORDER_HARVEST, false);
+    addMaterial(MaterialIds.nahuatl,        3, ORDER_WEAPON,  true);
+    addMaterial(MaterialIds.obsidian,       3, ORDER_WEAPON,  false);
+    addMaterial(MaterialIds.roseGold,       3, ORDER_SPECIAL, false);
+    addMaterial(MaterialIds.pigIron,        3, ORDER_SPECIAL, false);
+    // tier 3 (nether)
+    addMaterial(MaterialIds.steel,  3, ORDER_NETHER, false);
+    addMaterial(MaterialIds.cobalt, 3, ORDER_NETHER, false);
+    // tier 3 - binding
+    addMaterial(MaterialIds.darkthread, 3, ORDER_BINDING, false);
+    addMaterial(MaterialIds.ichorskin,  3, ORDER_BINDING, false);
+    // tier 3 - ammo
+    // parity: official 3.12.1 sorts the nether ammo materials after the other repair materials
+    // (ORDER_REPAIR + ORDER_NETHER = 35). Continuum used plain ORDER_REPAIR (25) without a 26.1 reason.
+    // balance: official v3.12.1 sorts quartz, ichor, glowstone, kobold and magma with the nether materials (ORDER_REPAIR + ORDER_NETHER)
+    addMaterial(MaterialIds.quartz,    3, ORDER_REPAIR + ORDER_NETHER, false);
+    addMaterial(MaterialIds.ichor,     3, ORDER_REPAIR + ORDER_NETHER, true);
+    addMaterial(MaterialIds.glowstone, 3, ORDER_REPAIR + ORDER_NETHER, true);
+    addMaterial(MaterialIds.magnetite, 3, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.kobold,    3, ORDER_REPAIR + ORDER_NETHER, true);
+    addMaterial(MaterialIds.magma,     3, ORDER_REPAIR + ORDER_NETHER, true);
+    // tier 3 - misc
+    addMaterial(MaterialIds.ice,     3, ORDER_BINDING, true);
+    addMaterial(MaterialIds.jadeite, 3, ORDER_BINDING, true);
+
+    // tier 4
+    addMaterial(MaterialIds.queensSlime, 4, ORDER_GENERAL, false);
+    addMaterial(MaterialIds.cinderslime, 4, ORDER_GENERAL, false);
+    addMaterial(MaterialIds.hepatizon,   4, ORDER_HARVEST, false);
+    addMaterial(MaterialIds.manyullyn,   4, ORDER_WEAPON,  false);
+    addMaterial(MaterialIds.blazingBone, 4, ORDER_SPECIAL, true);
+    addMaterial(MaterialIds.knightmetal, 4, ORDER_END,     false);
+    addMaterial(MaterialIds.knightslime, 4, ORDER_END,     false);
+    //addMetalMaterial(MaterialIds.soulsteel, 4, ORDER_SPECIAL, false, 0x6a5244);
+    // tier 4 - binding
+    addMaterial(MaterialIds.jeweledHide, 4, ORDER_BINDING, false);
+    addMaterial(MaterialIds.ancientHide, 4, ORDER_BINDING, false, true, null);
+    addMaterial(MaterialIds.ancient,     5, ORDER_NETHER,  false, true, null);
+    addMaterial(MaterialIds.blazewood,   4, ORDER_BINDING, true);
+    // tier 4 - ammo
+    addMaterial(MaterialIds.shulker,     4, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.dragonScale, 4, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.enderslime,  4, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.knightly,    4, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.endRod,      4, ORDER_REPAIR, true);
+
+    // tier 4
+    addMaterial(MaterialIds.enderslimeVine, 4, ORDER_BINDING, true);
+
+    // tier 2 (mod integration)
+    addCompatMetalMaterial(MaterialIds.osmium,   2, ORDER_COMPAT + ORDER_GENERAL);
+    addCompatMetalMaterial(MaterialIds.lead,     2, ORDER_COMPAT + ORDER_HARVEST);
+    addCompatMetalMaterial(MaterialIds.silver,   2, ORDER_COMPAT + ORDER_WEAPON);
+    addCompatMetalMaterial(MaterialIds.aluminum, 2, ORDER_COMPAT + ORDER_RANGED);
+    // ironwood works in a part builder even though its ingots
+    addCompatMaterial(MaterialIds.ironwood, 2, ORDER_COMPAT + ORDER_GENERAL, true, "ingots/ironwood");
+    // treated wood comes from treated wood or creosote oil
+    addMaterial(MaterialIds.treatedWood, 2, ORDER_COMPAT + ORDER_GENERAL, true, false,
+      or(ConfigEnabledCondition.FORCE_INTEGRATION_MATERIALS, tagExistsCondition("treated_wood"), new TagFilledCondition<>(FluidTags.create(commonResource("creosote")))));
+    // tier 3 (mod integration)
+    addCompatAlloy(MaterialIds.electrum,        3, ORDER_COMPAT + ORDER_GENERAL, "silver");
+    addCompatAlloy(MaterialIds.bronze,          3, ORDER_COMPAT + ORDER_HARVEST, "tin");
+    addCompatAlloy(MaterialIds.constantan,      3, ORDER_COMPAT + ORDER_HARVEST, "nickel");
+    addCompatAlloy(MaterialIds.invar,           3, ORDER_COMPAT + ORDER_WEAPON,  "nickel");
+    // TODO 1.21: consider making this an and condition, so we only get pewter if pewter is present or we have both
+    addCompatAlloy(MaterialIds.pewter,          3, ORDER_COMPAT + ORDER_WEAPON,  or(tagExistsCondition("ingots/tin"), tagExistsCondition("ingots/lead")));
+    addCompatAlloy(MaterialIds.platedSlimewood, 3, ORDER_COMPAT + ORDER_SPECIAL, "zinc");
+    addCompatMaterial(MaterialIds.necronium,       3, ORDER_COMPAT + ORDER_WEAPON, true, "ingots/uranium");
+    addCompatMetalMaterial(MaterialIds.steeleaf, 3, ORDER_COMPAT + ORDER_SPECIAL);
+    addCompatMetalMaterial(MaterialIds.conductiveAlloy, 3, ORDER_COMPAT + ORDER_GENERAL);
+    addCompatMetalMaterial(MaterialIds.redstoneAlloy,   3, ORDER_COMPAT + ORDER_HARVEST);
+    addCompatMetalMaterial(MaterialIds.pulsatingAlloy,  3, ORDER_COMPAT + ORDER_SPECIAL);
+    addCompatMetalMaterial(MaterialIds.energeticAlloy,  3, ORDER_COMPAT + ORDER_RANGED);
+    addCompatMetalMaterial(MaterialIds.soularium,       3, ORDER_COMPAT + ORDER_WEAPON);
+    // tier 4 (mod integration)
+    addCompatMetalMaterial(MaterialIds.fiery,           4, ORDER_COMPAT + ORDER_END);
+    addCompatAlloy(MaterialIds.nicrosil, 4, ORDER_COMPAT + ORDER_WEAPON,  or(tagExistsCondition("ingots/tin"), tagExistsCondition("ingots/nickel"), tagExistsCondition("ingots/chromium")));
+    addCompatMetalMaterial(MaterialIds.vibrantAlloy, 4, ORDER_COMPAT + ORDER_RANGED);
+    addCompatMetalMaterial(MaterialIds.darkSteel,    4, ORDER_COMPAT + ORDER_WEAPON);
+    addCompatMetalMaterial(MaterialIds.endSteel,     4, ORDER_COMPAT + ORDER_END);
+    addCompatMaterial(MaterialIds.certusQuartz, 2, ORDER_COMPAT + ORDER_RANGED, true, "gems/certus_quartz");
+    addCompatMaterial(MaterialIds.fluix,        3, ORDER_COMPAT + ORDER_SPECIAL, true, "gems/fluix");
+    addCompatMaterial(MaterialIds.quantumAlloy, 4, ORDER_COMPAT + ORDER_GENERAL, true, "ingots/quantum_alloy", "storage_blocks/quantum_alloy");
+    addCompatMaterial(MaterialIds.entro,        4, ORDER_COMPAT + ORDER_END, true, "ingots/infused_entro", "gems/entro");
+    addCompatMaterial(MaterialIds.energizedSteel, 3, ORDER_COMPAT + ORDER_GENERAL, true, "ingots/energized_steel", "storage_blocks/energized_steel");
+    addCompatMaterial(MaterialIds.blazingCrystal, 3, ORDER_COMPAT + ORDER_SPECIAL, true, "gems/blazing_crystal", "storage_blocks/blazing_crystal");
+    addCompatMaterial(MaterialIds.nioticCrystal,  3, ORDER_COMPAT + ORDER_RANGED,  true, "gems/niotic_crystal", "storage_blocks/niotic_crystal");
+    addCompatMaterial(MaterialIds.spiritedCrystal,4, ORDER_COMPAT + ORDER_SPECIAL, true, "gems/spirited_crystal", "storage_blocks/spirited_crystal");
+    addCompatMaterial(MaterialIds.nitroCrystal,   4, ORDER_COMPAT + ORDER_END,     true, "gems/nitro_crystal", "storage_blocks/nitro_crystal");
+    addCompatMaterial(MaterialIds.uraninite,      2, ORDER_COMPAT + ORDER_HARVEST, true, "raw_materials/uraninite", "storage_blocks/uraninite");
+    addCompatMaterial(MaterialIds.allthemodium, 5, ORDER_COMPAT + ORDER_GENERAL, true, "ingots/allthemodium", "storage_blocks/allthemodium");
+    addCompatMaterial(MaterialIds.vibranium,    5, ORDER_COMPAT + ORDER_RANGED,  true, "ingots/vibranium", "storage_blocks/vibranium");
+    addCompatMaterial(MaterialIds.unobtainium,  5, ORDER_COMPAT + ORDER_END,     true, "ingots/unobtainium", "storage_blocks/unobtainium");
+
+    // slimesuit
+    addMaterial(MaterialIds.clay,  2, ORDER_REPAIR + 5, true);
+    addMaterial(MaterialIds.honey, 2, ORDER_REPAIR + 5, true);
+    // parity: official 3.12.1 keeps hidden blood at tier 2 (common rarity); Continuum had tier 5 without a 26.1 reason.
+    // balance: official v3.12.1 blood is tier 2 (Continuum 5)
+    addMaterial(MaterialIds.blood, 2, ORDER_REPAIR, false, true, null);
+    addMaterial(MaterialIds.horn,  1, ORDER_REPAIR, true);
+    addMaterial(MaterialIds.cheese, 2, ORDER_REPAIR, true);
+    // slimesuit - repair
+    addMaterial(MaterialIds.phantom, 2, ORDER_REPAIR + 5, true);
+
+    // rose gold is most comparable to chain as you can use the extra slot for reinforced
+    addRedirect(id("chain"), redirect(MaterialIds.roseGold));
+    // zombies now use leather instead of flesh for their skull
+    addRedirect(id("rotten_flesh"), redirect(MaterialIds.leather));
+    addRedirect(id("platinum"), redirect(MaterialIds.searedStone));
+    addRedirect(id("tungsten"),
+      conditionalRedirect(MaterialIds.lead, tagExistsCondition("ingots/lead")),
+      conditionalRedirect(MaterialIds.invar, or(tagExistsCondition("ingots/invar"), tagExistsCondition("ingots/nickel"))),
+      redirect(MaterialIds.iron));
+  }
+  /**
+   * Creates a new material ID
+   * @param name  ID name
+   * @return  Material ID object
+   */
+  private static MaterialId id(String name) {
+    return new MaterialId(TConstruct.MOD_ID, name);
+  }
+}

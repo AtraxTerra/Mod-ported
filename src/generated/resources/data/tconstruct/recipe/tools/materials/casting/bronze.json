@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "mantle:tag_filled",
+          "tag": "c:ingots/bronze"
+        },
+        {
+          "type": "mantle:tag_filled",
+          "tag": "c:ingots/tin"
+        }
+      ]
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_bronze"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_bronze"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/bronze",
+  "output": "tconstruct:bronze",
+  "temperature": 700
+}

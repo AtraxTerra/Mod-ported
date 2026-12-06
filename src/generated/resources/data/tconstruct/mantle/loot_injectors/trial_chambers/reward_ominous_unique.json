@@ -1,0 +1,298 @@
+{
+  "name": "minecraft:chests/trial_chambers/reward_ominous_unique",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.15,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "ability_slots": 4,
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                }
+              ],
+              "random_modifier_max": 3,
+              "random_modifier_min": 2,
+              "random_modifiers": [
+                {
+                  "level": 3,
+                  "name": "tconstruct:sharpness"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:luck"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:knockback"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:fiery"
+                },
+                {
+                  "level": 1,
+                  "name": "tconstruct:sweeping_edge"
+                }
+              ],
+              "upgrade_slots": 4
+            }
+          ],
+          "name": "tconstruct:cleaver",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.15,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "ability_slots": 4,
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                }
+              ],
+              "random_modifier_max": 3,
+              "random_modifier_min": 2,
+              "random_modifiers": [
+                {
+                  "level": 3,
+                  "name": "tconstruct:haste"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:luck"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:magnetic"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:reinforced"
+                },
+                {
+                  "level": 1,
+                  "name": "tconstruct:expanded"
+                }
+              ],
+              "upgrade_slots": 4
+            }
+          ],
+          "name": "tconstruct:excavator",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.15,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "ability_slots": 3,
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                }
+              ],
+              "random_modifier_max": 3,
+              "random_modifier_min": 2,
+              "random_modifiers": [
+                {
+                  "level": 2,
+                  "name": "tconstruct:haste"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:luck"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:magnetic"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:reinforced"
+                },
+                {
+                  "level": 1,
+                  "name": "tconstruct:expanded"
+                }
+              ],
+              "upgrade_slots": 4
+            }
+          ],
+          "name": "tconstruct:sledge_hammer",
+          "weight": 4
+        }
+      ],
+      "name": "main"
+    }
+  ]
+}

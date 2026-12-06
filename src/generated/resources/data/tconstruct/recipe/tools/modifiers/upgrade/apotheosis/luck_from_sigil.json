@@ -1,0 +1,48 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    },
+    {
+      "type": "tconstruct:config",
+      "prop": "apotheosis_post_cap_recipes"
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "id": "tconstruct:tools/modifiers/upgrade/apotheosis/luck_from_sigil",
+  "inputs": [
+    {
+      "neoforge:ingredient_type": "mantle:item_name",
+      "names": [
+        "apotheosis:sigil_of_enhancement"
+      ]
+    },
+    {
+      "ingredient": "minecraft:rabbit_foot"
+    },
+    {
+      "ingredient": "#c:gems/diamond"
+    },
+    {
+      "ingredient": "minecraft:name_tag"
+    }
+  ],
+  "level": {
+    "max": 15,
+    "min": 4
+  },
+  "result": "tconstruct:luck",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      "#tconstruct:modifiable/melee/weapon",
+      "#tconstruct:modifiable/harvest",
+      "#tconstruct:modifiable/ranged/launcher"
+    ]
+  }
+}

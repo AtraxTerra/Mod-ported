@@ -1,0 +1,211 @@
+Continuum Construct 26.1.2-3.12.7
+
+Visuals & Armor
+- Elytra Wings: Restored 3D Elytra wings rendering for chestplates with the wings modifier on the player model, using NeoForge 26.1's EquipmentLayerRenderer with dedicated armor-specific textures (cuirass_wings, maille_wings, slime/wings) and automatic vanilla armor trim suppression on wings to prevent missing-texture checkerboards.
+- Armor modifier overlays: Added subtle worn 3D overlays for armor modifiers (e.g., golden trims, boots, plates, slime helmets).
+- 3D Tools & Materials: Retained extrusion side quads in 3D tool models, fixing flat weapon models when thrown (fixes #17).
+- Connected Glass: Restored connected glass blockstate models and proper glass face occlusion.
+- Station UI & Variants: Fixed crafting station UI layout, layout icons, armor stand angle, and table variant fetching (fixes #45, fixes #46).
+
+Localization
+- Complete Vietnamese (vi_vn) localization: Fully translated all 6 in-game guidebooks (Materials and You, Puny Smelting, Mighty Smelting, Tinkers' Gadgetry, Fantastic Foundry, Encyclopedia of Tinkering), modifiers, abilities, and tooltips.
+- Synchronized latest upstream community translations for 11 languages (zh_cn, ja_jp, ru_ru, es_mx, uk_ua, pt_br, fr_fr, de_de, ko_kr, it_it, lzh).
+
+Mechanics & Stability
+- Thread safety: Fixed a thread-safety race condition in ToolEvents.livingWalk causing random client/server freezes (fixes #44).
+- Food & Sizzle sounds: Restored cake eating mechanics and resolved hot fluid sizzle sound spam.
+- Tags: Updated glass block and item tags to NeoForge conventional formats (c:glass_blocks, etc.) (fixes #38).
+
+Compatibility
+- Requires Continuum Core 1.12.3.
+- Built against Minecraft 26.1.2 / NeoForge 26.1.2.112.
+
+Continuum Construct 26.1.2-3.12.6
+
+Fixes
+- Casting table/basin: Hopper extraction fixed when redstone pulse applied (fix #33). Cast plate no longer extracted during redstone timing window; finished products always extractable.
+- Traveler gear: Material type now correctly used from ingot (fix #39).
+- Queen Slime block: Texture rendering fixed (fix #40).
+- Tinker Anvil: Recipe corrected (metal blocks top, stone sides) (fix #41).
+- Copper Nugget: Removed duplicate item (vanilla has it since 1.20+) (fix #42). Uses vanilla copper nugget.
+- Molten metal visual: Finished product now only renders after cooling completes (no premature product flash).
+
+Compatibility
+- Requires Continuum Core 1.12.2.
+- Built against Minecraft 26.1.2 / NeoForge 26.1.2.112.
+
+Credits
+- Fixes by Arthur (therealarthur) with co-authoring by Claude.
+
+Continuum Construct 26.1.2-3.12.5
+
+This release achieves full gameplay parity with Tinkers' Construct 3.12.1, adds client-side visual fixes (GUI text, tooltips, models, book content), and implements complete REI/JEI recipe viewer hiding parity.
+
+Gameplay Parity (TC 3.12.1)
+- All material stats, traits, modifiers, and tool definitions match official 3.12.1.
+- Entity melting tags, armor stand loot, kiln grout recipes, byproduct/fallback melting, edible 3.12, chrysophilite, venom, sky/ender slimeskin.
+- Crafting station side inventory fixes (SideInventoryContainer) with regression tests — fixes item loss/duplication when output full.
+- Travelers armor writes damage to real stack (26.1 fix), ToolLoadVerification replaces verifyTagAfterLoad.
+- Damage blocking uses setCanceled(true) (no hurt flash/i-frame/knockback) for rugged/frost walker/long fall.
+- FML parity tests: MaterialReload, ArmorTrait, BonusFormula, BalanceValues, ModifierData, ModifierTooltip, PotionCasting, ToolApi, SideInventory, FluidParticle, InstrumentIngredient, FixesData, ClientRecipeCache, OptionalMeltingRecipe.
+
+Client Fixes
+- GUI text 0x404040 now visible (alpha byte added), HUD modifier tooltips, crack harvest overlay, smeltery/station panels, tooltip attack, cube queens slime model.
+- Book content transformers, material book content, ToolItemModel/ToolRenderEvents fixes.
+
+Viewer Parity (REI/JEI)
+- Full REI support: all smeltery categories (alloy, casting, entity, fuel, material, melting, molding, part builder, tinker station, tool building, worktable).
+- Recipe display system: RecipeDisplayMapper, RecipeLayout, RecipeFocus, RecipeWorkstations, transfer handlers.
+- JEI/REI hiding parity: hides fluid compat, porcelain, potion, crystal, creative slots per official.
+- compile-only REI dep, no bundling.
+
+Compatibility
+- Requires Continuum Core 1.12.1.
+- Built against Minecraft 26.1.2 / NeoForge 26.1.2.112.
+
+Credits
+- Gameplay/client/viewer parity implementation by Arthur (therealarthur) with co-authoring by Claude.
+
+Continuum Construct 26.1.2-3.12.4
+
+This release keeps other mods' tank colors, brings thrown tools back, heats a smeltery from a second fuel tank, stops the part builder from freezing when a chest is beside it, and no longer crashes when tool damage math goes below zero.
+
+Fixes
+- Tanks tint from the fluid model, so other mods keep their color (#27).
+- Returning brings a thrown tool back, and a higher level is visibly faster (#28).
+- A smeltery keeps heating from a second fuel tank when the first is empty. Liquid fuel recipes are no longer wiped by the shared fallback id during world load.
+- Shift-clicking the part builder result no longer freezes when a chest is beside it, and the client no longer shows a ghost stack after the material runs out (#29).
+- Being hit no longer crashes the server when modifier or armor math would set damage below zero. NeoForge 26.1.2.112 rejects a negative amount, so incoming and final damage are clamped to zero.
+
+Compatibility
+- Requires Continuum Core 1.12.1.
+- Built against Minecraft 26.1.2 / NeoForge 26.1.2.112.
+
+Continuum Construct 26.1.2-3.12.3
+
+This release keeps players moving in custom fluids, lets channels pour into tanks and casting tables, and shows fluid particles.
+
+Fixes
+- Joining a world with a tool table no longer crashes. Inventory updates use the world registry, so enchantments on stored items can be written. Requires the Continuum Core build that includes that registry lookup; the Core version number stays 1.12.0.
+- Channels pour into tanks and casting tables as well as other channels.
+- Molten fluids show surface, drip, faucet, and step-in particles, and standing in a full source block no longer freezes movement.
+- Area-harvest tools draw the break crack on the extra blocks, not only the block in the crosshair.
+
+Compatibility
+- Requires Continuum Core 1.12.0.
+- Built against Minecraft 26.1.2 / NeoForge 26.1.2.109.
+
+Continuum Construct 26.1.2-3.12.2
+
+This release restores wings and the enderman mask on Tinkers armor, lets tools that reuse a part swap either copy, and repairs tanks, lanterns, enchantment converting, and the creative slot icons.
+
+Fixes
+- Chestplates with wings glide again. NeoForge 26.1 dropped the old elytra item hooks, so a chestplate now carries the vanilla glider component whenever the elytra flag is set and the tool is not broken.
+- The enderman mask once again stops endermen (and other gaze attacks) from aggroing, using the renamed NeoForge gaze-disguise hook.
+- Tools that use the same part twice, such as a hammer's two large plates, can swap either copy at the Tinker Station or anvil instead of only the first one filled.
+- Tinkers custom sound events are registered again.
+- Drained tanks and emptied Tinkers chests no longer drop the fluid or items they were placed with (#23).
+- Enchantment converting at the modifier worktable works again. The enchantment-to-modifier map is synced to clients and keyed by registry key (#25).
+- Creative modifier slots show their upgrade, ability, defense, soul, and slotless icons in JEI and the creative tab (#24).
+- The blazing blood and manyullyn lantern advancements trigger again. They now match the fluid format tanks actually write, and the lantern challenge still needs a full stack of 64.
+- Filled lanterns keep their fluid when placed, render it in world, and can be filled from a casting table, basin, faucet, or fluid container.
+
+Compatibility
+- Requires Continuum Core 1.12.0.
+- Built against Minecraft 26.1.2 / NeoForge 26.1.2.109.
+
+Continuum Construct 26.1.2-3.12.1
+
+This release repairs the luck modifier, which did nothing in 3.12.0.0, and stops the debug modifier command from pushing modifiers past their crafting cap. It also fixes large smelteries closing their own screen and the blaze head rendering as a black cube.
+
+Fixes
+- Luck once again grants fortune, looting, and luck of the sea. NeoForge 26 removed LootingLevelEvent, so modifier looting is now applied through EnchantedEntityLootEvent for melee, projectile, and bleeding kills.
+- Enchantments granted by modifiers are matched by registry key instead of object identity, so datapack copies of fortune, looting, luck of the sea, and soul speed are recognised again.
+- Fixed fortune dropping roughly double the intended items. Modifier enchantments written onto the tool for block loot were counted a second time by the tool's own enchantment level lookup.
+- Luck is back to the 3.12 module set of constant fortune, weapon looting, armor fortune, armor looting, armor luck, and sea luck, replacing a custom module that applied only one of the three enchantments.
+- /tconstruct modifiers add no longer raises a modifier above the highest level its recipes can reach. Modifiers with no recipe, such as material traits, remain uncapped since no cap is defined for them.
+- /tconstruct modifiers remove now clears raw modifier NBT when the level reaches zero, instead of leaving stale data on the tool.
+- Fixed the smeltery and foundry screen closing by itself whenever the contents changed in a structure with more than 255 melting slots, such as a 9x5x9 interior. Slot counts and indices were saved as bytes, so the client saw a truncated slot count and dropped the screen on the next update. Items sitting in slots past 255 were also lost on save.
+- Fixed multiblock structures never loading back from saved data. Positions are written as x/y/z compounds but were read with the int array codec, so smelteries and foundries came back without a structure after a reload.
+- Fixed the blaze head item rendering as a black cube. Its item model pointed at textures/entity/blaze.png, which Minecraft 26.1 moved to textures/entity/blaze/blaze.png.
+
+Compatibility
+- Requires Continuum Core 1.12.0.
+- Built against Minecraft 26.1.2 / NeoForge 26.1.2.109.
+
+Continuum Construct 26.1.2-3.12.0.0
+
+This release ports remaining Tinkers' Construct 3.12 gameplay onto NeoForge 26.1 and includes smeltery, anvil, and rendering fixes that landed after 3.11.9.1.
+
+New
+- Added fancy armor stands in bamboo, bone, clear glass, and necrotic bone variants, with dispenser support and custom rendering.
+- Added cheese, horn, and nautilus materials, plus the matching 3.12 honey, phantom, prismarine, and slimesuit material updates.
+- Added 3.12 slimesuit traits and related modifiers, including ram attack, shell gut, savory, scrumptious, and thorns shell.
+- Creeper slimeskulls now use gunpowder instead of glass, with the 3.12 skull trait wrappers for consecrated, respiration, vital protection, and withered bones.
+- Feather Falling is now Feather Fall with 3.12 multi-level recipes. Long Fall requires four Feather Fall levels.
+- Tinkers tools and armor can now grant the matching vanilla story, nether, and husbandry advancements.
+- Fluid cannons can be equipped on the head.
+- Enderbark roots are tagged so Create root harvesters treat them like mangrove-style roots.
+
+Improvements
+- Slimesuit armor models now cover chestplate, leggings, and wing overlays, including broken states.
+- Tasty, savory, and scrumptious now show hunger and saturation on tooltips.
+- Material and modifier rarity now writes to Minecraft 26.1 item rarity components so names color correctly in inventories.
+- Hide-cleaning composite recipes are hidden from the in-game book.
+- Left-click cycles the selected sliver slimeball slot, and sliver ammo is used before the player inventory.
+- Slimeball projectiles keep the original Tinkers fireball speed. After hitting a wall they bounce once, then veer left, right, up, or down and continue at that speed.
+- Empty-handed mobs wearing slimecage can use unarmed chest attacks.
+- Clear fancy item frames now craft from Tinkers clear glass instead of vanilla glass panes.
+
+Fixes
+- Fixed Tinkers and scorched anvil hitboxes facing the wrong way (#16).
+- Fixed smeltery and melter fluid state after reloads and faucet use, including drains, ducts, tanks, and in-progress casting (#18).
+- Fixed retained tank, gauge, lantern, and casting tank fluids not rendering on item stacks after the block is broken (#13).
+- Fixed retained tank item tooltips reading the wrong saved fluid format on some dropped tanks.
+- Fixed smeltery drains and ducts losing their structure connection after reloading a world while a redstone faucet was active (#14).
+- Fixed casting recipes remaining molten if the world was exited before cooling completed.
+- Fixed duct filters losing stored copper cans or fluid containers after reloading, and modded fluid buckets not being accepted as duct filters.
+- Fixed faucet redstone handling and melter hopper input.
+- Fixed JEI entity melting and severing recipe layouts crashing from mismatched focus links.
+- Fixed 26.1 casting, JEI, and bamboo armor stand rendering issues from the 3.12 gadget port.
+- Projectile fiery, freeze, bounce, and related slimeball effects now persist instead of being lost on each capability lookup.
+- Slimeball ammo matches correctly when 26.1 datapack tags are unbound during recipe load.
+- Sky slime, ender slime, and terracube loot tables now generate valid 26.1 loot.
+- Frog and shulker entity melting now uses dedicated entity type tags.
+- Combat fishing hooks stay in sync on 26.1.
+- Held-tool loot modifiers only run for melee damage sources they should apply to.
+
+Compatibility
+- Requires Continuum Core 1.12.0.
+- Built against Minecraft 26.1.2 / NeoForge 26.1.2.109.
+
+Continuum Construct 26.1.2-3.11.9.1
+
+Fixes
+- Fixed a crash when Continuum Construct was loaded without JEI installed.
+- JEI integration now stays optional and only hooks recipe sync when JEI is present.
+
+Compatibility
+- Updated the required Continuum Core dependency to 1.11.6.
+- Built against NeoForge 26.1.2.109.
+
+Continuum Construct 26.1.2-3.11.9
+
+New
+- Added AllTheModium family material compatibility for Allthemodium, Vibranium, and Unobtainium.
+- Added molten fluids, melting recipes, casting recipes, material stats, traits, and generated tool textures for the three main AllTheModium metals.
+- AllTheModium materials are made through smeltery casting only; Part Builder recipes are intentionally disabled for these materials.
+
+Improvements
+- Updated AllTheModium material colors so Continuum tools better match the original AllTheModium tool palette.
+- Added matching harvest tiers for Allthemodium, Vibranium, and Unobtainium harvest tools.
+
+Fixes
+- Fixed cleaver/severing drops copying early-loaded recipe outputs with temporary direct item holders, which could spam NBT predicate warnings after pickup.
+- Fixed AllTheModium ores refusing to break even when Continuum tools displayed the correct harvest tier.
+- Added vanilla tool component syncing so mods that check DataComponents.TOOL can recognize Continuum harvest tools correctly.
+- Fixed older Continuum tools missing the new vanilla tool component after loading an existing world.
+- Fixed a crash caused by trying to create registry lookups after Minecraft registries were already frozen.
+
+Tested
+- compileJava, runClientData, runClient, and assemble passed.

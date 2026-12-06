@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 250,
+      "fluid": "tconstruct:earth_slime"
+    },
+    {
+      "amount": 250,
+      "tag": "c:slime"
+    }
+  ],
+  "id": "tconstruct:tools/materials/slimeskin/composite/earth",
+  "input": "tconstruct:leather",
+  "output": "tconstruct:slimeskin",
+  "temperature": 50
+}

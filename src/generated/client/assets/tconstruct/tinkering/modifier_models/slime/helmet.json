@@ -1,0 +1,22 @@
+{
+  "constant": {
+    "__skull": {
+      "type": "tconstruct:slimeskull",
+      "skull_index": 0,
+      "slime_index": 1,
+      "texture": "tconstruct:item/tool/armor/slime/helmet/skull"
+    }
+  },
+  "modifiers": {
+    "tconstruct:fiery": {
+      "luminosity": 10,
+      "texture": "tconstruct:item/tool/armor/slime/helmet/modifiers/tconstruct_fiery"
+    },
+    "tconstruct:mossy": {
+      "type": "tconstruct:mossy",
+      "texture_1": "tconstruct:item/tool/armor/slime/helmet/modifiers/tconstruct_mossy_1",
+      "texture_2": "tconstruct:item/tool/armor/slime/helmet/modifiers/tconstruct_mossy_2",
+      "texture_3": "tconstruct:item/tool/armor/slime/helmet/modifiers/tconstruct_mossy_3"
+    }
+  }
+}

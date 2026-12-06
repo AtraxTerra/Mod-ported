@@ -1,0 +1,8 @@
+{
+    "pack": {
+        "description": "Continuum Construct Resources",
+        "pack_format": 101,
+        "min_format": 101,
+        "max_format": 101
+    }
+}

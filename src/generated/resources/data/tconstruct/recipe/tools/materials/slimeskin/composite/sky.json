@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 250,
+      "fluid": "tconstruct:sky_slime"
+    },
+    {
+      "amount": 250,
+      "fluid": "tconstruct:sky_slime"
+    }
+  ],
+  "id": "tconstruct:tools/materials/slimeskin/composite/sky",
+  "input": "tconstruct:leather",
+  "output": "tconstruct:skyslimeskin",
+  "temperature": 10
+}

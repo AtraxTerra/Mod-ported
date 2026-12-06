@@ -1,0 +1,15 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:soulspeed",
+      "flat": 1
+    },
+    {
+      "type": "tconstruct:apothic_enchantment_cap",
+      "fallback_max": 5,
+      "min_level": 4,
+      "name": "minecraft:soul_speed"
+    }
+  ]
+}

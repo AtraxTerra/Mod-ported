@@ -1,0 +1,16 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:constant_enchantment",
+      "level": 1,
+      "name": "minecraft:swift_sneak"
+    },
+    {
+      "type": "tconstruct:apothic_enchantment_cap",
+      "fallback_max": 7,
+      "min_level": 6,
+      "name": "minecraft:swift_sneak"
+    }
+  ]
+}

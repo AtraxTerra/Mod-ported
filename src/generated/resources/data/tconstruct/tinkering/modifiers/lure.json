@@ -1,0 +1,17 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 1.0,
+      "operation": "add",
+      "stat": "tconstruct:lure"
+    },
+    {
+      "type": "tconstruct:apothic_enchantment_cap",
+      "fallback_max": 5,
+      "min_level": 4,
+      "name": "minecraft:lure"
+    }
+  ]
+}

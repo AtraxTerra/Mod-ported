@@ -1,0 +1,112 @@
+{
+  "conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterfortresses"
+    }
+  ],
+  "name": "betterfortresses:chests/keep",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.15,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "ability_slots": 2,
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "allow_hidden": true,
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 4,
+                    "min": 3
+                  }
+                }
+              ],
+              "random_modifier_max": 3,
+              "random_modifier_min": 2,
+              "random_modifiers": [
+                {
+                  "level": 1,
+                  "name": "tconstruct:blocking"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:reinforced"
+                },
+                {
+                  "level": 2,
+                  "name": "tconstruct:blockade"
+                },
+                {
+                  "level": 1,
+                  "name": "tconstruct:reflecting"
+                },
+                {
+                  "level": 1,
+                  "name": "tconstruct:boundless"
+                }
+              ],
+              "upgrade_slots": 3
+            }
+          ],
+          "name": "tconstruct:battlesign",
+          "weight": 2
+        }
+      ],
+      "name": "main"
+    }
+  ]
+}

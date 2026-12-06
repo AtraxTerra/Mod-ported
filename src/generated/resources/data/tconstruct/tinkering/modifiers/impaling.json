@@ -1,0 +1,15 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:arrow_pierce",
+      "each_level": 1
+    },
+    {
+      "type": "tconstruct:apothic_enchantment_cap",
+      "fallback_max": 6,
+      "min_level": 5,
+      "name": "minecraft:piercing"
+    }
+  ]
+}

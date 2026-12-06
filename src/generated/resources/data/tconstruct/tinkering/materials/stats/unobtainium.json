@@ -1,0 +1,59 @@
+{
+  "stats": {
+    "tconstruct:arrow_head": {},
+    "tconstruct:binding": {},
+    "tconstruct:grip": {
+      "accuracy": 0.25,
+      "durability": 0.4,
+      "melee_damage": 35.0
+    },
+    "tconstruct:handle": {
+      "durability": 0.75,
+      "melee_damage": 0.5,
+      "melee_speed": 0.15,
+      "mining_speed": 0.35
+    },
+    "tconstruct:head": {
+      "durability": 32767,
+      "melee_attack": 35.0,
+      "mining_speed": 25.0,
+      "mining_tier": "allthemodium:unobtainium"
+    },
+    "tconstruct:limb": {
+      "accuracy": 0.25,
+      "draw_speed": 0.55,
+      "durability": 32767,
+      "velocity": 0.7
+    },
+    "tconstruct:maille": {},
+    "tconstruct:plating_boots": {
+      "armor": 8.0,
+      "durability": 26624,
+      "knockback_resistance": 1.0,
+      "toughness": 15.0
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 11.0,
+      "durability": 32768,
+      "knockback_resistance": 1.0,
+      "toughness": 15.0
+    },
+    "tconstruct:plating_helmet": {
+      "armor": 8.0,
+      "durability": 22528,
+      "knockback_resistance": 1.0,
+      "toughness": 15.0
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 13.0,
+      "durability": 30720,
+      "knockback_resistance": 1.0,
+      "toughness": 15.0
+    },
+    "tconstruct:plating_shield": {
+      "durability": 36864,
+      "knockback_resistance": 1.0,
+      "toughness": 15.0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/energetic_alloy"
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_energetic_alloy"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_energetic_alloy"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/energetic_alloy",
+  "output": "tconstruct:energetic_alloy",
+  "temperature": 950
+}

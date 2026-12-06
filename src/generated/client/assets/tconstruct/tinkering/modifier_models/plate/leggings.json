@@ -1,0 +1,28 @@
+{
+  "modifiers": {
+    "tconstruct:diamond": "tconstruct:item/tool/armor/plate/leggings/modifiers/tconstruct_diamond",
+    "tconstruct:dyed": {
+      "type": "tconstruct:material_has_fallback",
+      "fallback": "metal",
+      "if_false": {
+        "type": "tconstruct:dyed",
+        "texture": "tconstruct:item/tool/armor/plate/leggings/maille"
+      },
+      "if_true": {
+        "type": "tconstruct:dyed",
+        "texture": "tconstruct:item/tool/armor/plate/leggings/maille_metal"
+      },
+      "index": 1
+    },
+    "tconstruct:freezing": "tconstruct:item/tool/armor/plate/leggings/modifiers/tconstruct_freezing",
+    "tconstruct:mossy": {
+      "type": "tconstruct:mossy",
+      "texture_1": "tconstruct:item/tool/armor/plate/leggings/modifiers/tconstruct_mossy_1",
+      "texture_2": "tconstruct:item/tool/armor/plate/leggings/modifiers/tconstruct_mossy_2",
+      "texture_3": "tconstruct:item/tool/armor/plate/leggings/modifiers/tconstruct_mossy_3"
+    },
+    "tconstruct:netherite": "tconstruct:item/tool/armor/plate/leggings/modifiers/tconstruct_netherite",
+    "tconstruct:ricochet": "tconstruct:item/tool/armor/plate/leggings/modifiers/tconstruct_ricochet",
+    "tconstruct:springy": "tconstruct:item/tool/armor/plate/leggings/modifiers/tconstruct_springy"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/slime/earth/ball",
+  "ingredient": {
+    "neoforge:ingredient_type": "neoforge:compound",
+    "children": [
+      "minecraft:slime_ball",
+      "#c:slimeball/earth"
+    ]
+  },
+  "result": {
+    "amount": 250,
+    "fluid": "tconstruct:earth_slime"
+  },
+  "temperature": 50,
+  "time": 31
+}

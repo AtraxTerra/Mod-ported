@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/aluminum"
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_aluminum"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_aluminum"
+    }
+  ],
+  "id": "tconstruct:tools/materials/composite/whitestone_from_aluminum",
+  "input": "tconstruct:rock",
+  "output": "tconstruct:whitestone#composite",
+  "temperature": 425
+}

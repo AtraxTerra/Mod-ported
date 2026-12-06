@@ -1,0 +1,69 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "tconstruct:tool",
+      "first_modifiers": [
+        "tconstruct:dyed"
+      ],
+      "model": "tconstruct:item/travelers_helmet",
+      "modifier_maps": [
+        "tconstruct:travelers/goggles",
+        "tconstruct:armor/helmet"
+      ],
+      "parts": [
+        {
+          "name": "base"
+        },
+        {
+          "index": 1,
+          "name": "cuirass"
+        },
+        {
+          "index": 0,
+          "name": "metal"
+        }
+      ],
+      "textures": {
+        "base": "tconstruct:item/tool/armor/travelers/goggles/base",
+        "cuirass": "tconstruct:item/tool/armor/travelers/goggles/cuirass",
+        "layer0": "tconstruct:item/tool/armor/travelers/goggles/base",
+        "metal": "tconstruct:item/tool/armor/travelers/goggles/metal",
+        "particle": "tconstruct:item/tool/armor/travelers/goggles/base"
+      }
+    },
+    "on_true": {
+      "type": "tconstruct:tool",
+      "first_modifiers": [
+        "tconstruct:dyed"
+      ],
+      "model": "tconstruct:item/armor/travelers/helmet_broken",
+      "modifier_maps": [
+        "tconstruct:travelers/goggles_broken",
+        "tconstruct:travelers/goggles",
+        "tconstruct:armor/helmet"
+      ],
+      "parts": [
+        {
+          "name": "base"
+        },
+        {
+          "index": 1,
+          "name": "cuirass"
+        },
+        {
+          "index": 0,
+          "name": "metal"
+        }
+      ],
+      "textures": {
+        "base": "tconstruct:item/tool/armor/travelers/goggles/base_broken",
+        "cuirass": "tconstruct:item/tool/armor/travelers/goggles/cuirass_broken",
+        "layer0": "tconstruct:item/tool/armor/travelers/goggles/base",
+        "metal": "tconstruct:item/tool/armor/travelers/goggles/metal_broken",
+        "particle": "tconstruct:item/tool/armor/travelers/goggles/base"
+      }
+    },
+    "property": "tconstruct:broken"
+  }
+}

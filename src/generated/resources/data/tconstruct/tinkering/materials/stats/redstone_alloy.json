@@ -1,0 +1,48 @@
+{
+  "stats": {
+    "tconstruct:binding": {},
+    "tconstruct:grip": {
+      "accuracy": 0.1,
+      "durability": -0.25,
+      "melee_damage": 1.0
+    },
+    "tconstruct:handle": {
+      "durability": -0.3,
+      "melee_damage": -0.1,
+      "melee_speed": 0.15,
+      "mining_speed": 0.2
+    },
+    "tconstruct:head": {
+      "durability": 260,
+      "melee_attack": 1.0,
+      "mining_speed": 9.0,
+      "mining_tier": "minecraft:iron"
+    },
+    "tconstruct:limb": {
+      "accuracy": -0.05,
+      "draw_speed": 0.2,
+      "durability": 260,
+      "velocity": -0.1
+    },
+    "tconstruct:maille": {},
+    "tconstruct:plating_boots": {
+      "armor": 1.0,
+      "durability": 104
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 3.0,
+      "durability": 128
+    },
+    "tconstruct:plating_helmet": {
+      "armor": 1.0,
+      "durability": 88
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 2.0,
+      "durability": 120
+    },
+    "tconstruct:plating_shield": {
+      "durability": 144
+    }
+  }
+}

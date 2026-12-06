@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:or",
+      "values": [
+        {
+          "type": "mantle:tag_filled",
+          "tag": "c:ingots/invar"
+        },
+        {
+          "type": "mantle:tag_filled",
+          "tag": "c:ingots/nickel"
+        }
+      ]
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_invar"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_invar"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/invar",
+  "output": "tconstruct:invar",
+  "temperature": 900
+}

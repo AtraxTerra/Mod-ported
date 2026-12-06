@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:entity_melting",
+  "damage": 3,
+  "entity": {
+    "tag": "c:shulkers"
+  },
+  "id": "tconstruct:smeltery/entity_melting/shulker",
+  "result": {
+    "amount": 50,
+    "nbt": {
+      "Potion": "tconstruct:levitation"
+    },
+    "tag": "c:potion"
+  }
+}

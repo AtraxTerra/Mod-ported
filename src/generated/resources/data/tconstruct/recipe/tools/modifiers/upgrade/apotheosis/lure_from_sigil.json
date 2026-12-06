@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    },
+    {
+      "type": "tconstruct:config",
+      "prop": "apotheosis_post_cap_recipes"
+    }
+  ],
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "id": "tconstruct:tools/modifiers/upgrade/apotheosis/lure_from_sigil",
+  "inputs": [
+    {
+      "neoforge:ingredient_type": "mantle:item_name",
+      "names": [
+        "apotheosis:sigil_of_enhancement"
+      ]
+    },
+    {
+      "ingredient": "tconstruct:cheese_ingot"
+    }
+  ],
+  "level": {
+    "max": 15,
+    "min": 4
+  },
+  "result": "tconstruct:lure",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": "#tconstruct:modifiable/fishing_rods"
+}

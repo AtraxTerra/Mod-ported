@@ -1,0 +1,26 @@
+{
+  "name": "minecraft:chests/nether_bridge",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.08,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data"
+            }
+          ],
+          "name": "tconstruct:flint_and_brick",
+          "weight": 8
+        }
+      ],
+      "name": "main"
+    }
+  ]
+}

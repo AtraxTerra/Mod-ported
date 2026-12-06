@@ -1,0 +1,75 @@
+{
+  "conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betteroceanmonuments"
+    }
+  ],
+  "name": "betteroceanmonuments:chests/upper_side_chamber",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "chance": 0.15,
+              "condition": "minecraft:random_chance"
+            }
+          ],
+          "functions": [
+            {
+              "function": "tconstruct:add_tool_data",
+              "materials": [
+                {
+                  "type": "tconstruct:random",
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 2,
+                    "min": 1
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 2,
+                    "min": 1
+                  }
+                },
+                {
+                  "type": "tconstruct:random",
+                  "material": {
+                    "type": "mantle:inverted",
+                    "inverted_type": "mantle:tag",
+                    "tag": "tconstruct:exclude_from_loot"
+                  },
+                  "tier": {
+                    "max": 2,
+                    "min": 1
+                  }
+                }
+              ]
+            },
+            {
+              "amount": 1000,
+              "fluid": "minecraft:lava",
+              "function": "mantle:set_fluid"
+            }
+          ],
+          "name": "tconstruct:swasher",
+          "weight": 2
+        }
+      ],
+      "name": "main"
+    }
+  ]
+}

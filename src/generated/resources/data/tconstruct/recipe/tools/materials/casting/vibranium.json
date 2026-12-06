@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/vibranium"
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_vibranium"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_vibranium"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/vibranium",
+  "output": "tconstruct:vibranium",
+  "temperature": 1500
+}

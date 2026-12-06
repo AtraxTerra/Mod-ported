@@ -1,0 +1,80 @@
+package slimeknights.tconstruct.gadgets.item;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.decoration.HangingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gameevent.GameEvent;
+
+import javax.annotation.Nonnull;
+import java.util.function.Consumer;
+
+public class FancyItemFrameItem extends Item {
+
+  private final TriFunction<? extends HangingEntity, Level, BlockPos, Direction> entityProvider;
+
+  public FancyItemFrameItem(Properties props, TriFunction<? extends HangingEntity, Level, BlockPos, Direction> entityProvider) {
+    super(props);
+    this.entityProvider = entityProvider;
+  }
+
+  /**
+   * Called when this item is used when targetting a Block
+   */
+  @Override
+  @Nonnull
+  public InteractionResult useOn(UseOnContext context) {
+    BlockPos pos = context.getClickedPos();
+    Direction facing = context.getClickedFace();
+    BlockPos placeLocation = pos.relative(facing);
+    Player player = context.getPlayer();
+    ItemStack stack = context.getItemInHand();
+    if (player != null && !this.canPlace(player, facing, stack, placeLocation)) {
+      return InteractionResult.FAIL;
+    }
+
+    Level world = context.getLevel();
+    HangingEntity frame = this.entityProvider.apply(world, placeLocation, facing);
+    var data = stack.get(DataComponents.ENTITY_DATA);
+    if (data != null) {
+      EntityType.updateCustomEntityTag(world, player, frame, data);
+    }
+
+    if (frame.survives()) {
+      if (!world.isClientSide()) {
+        frame.playPlacementSound();
+        world.gameEvent(player, GameEvent.ENTITY_PLACE, frame.position());
+        world.addFreshEntity(frame);
+      }
+      stack.shrink(1);
+      return InteractionResult.SUCCESS;
+    }
+    return InteractionResult.CONSUME;
+  }
+
+  /** Official 3.12.1 describes each frame's behavior under its name; the port had dropped this and the six keys. */
+  @Override
+  public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+    tooltip.accept(Component.translatable(getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
+  }
+
+  private boolean canPlace(Player player, Direction facing, ItemStack stack, BlockPos pos) {
+    return !player.level().isOutsideBuildHeight(pos) && player.mayUseItemAt(pos, facing, stack);
+  }
+
+  @FunctionalInterface
+  public interface TriFunction<R, T, U, V> {
+    R apply(T t, U u, V v);
+  }
+}

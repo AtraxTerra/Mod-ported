@@ -1,0 +1,31 @@
+{
+  "model": {
+    "type": "tconstruct:tool",
+    "first_modifiers": [
+      "tconstruct:dyed",
+      "tconstruct:trim"
+    ],
+    "model": "tconstruct:item/armor/travelers/boots_broken",
+    "modifier_maps": [
+      "tconstruct:travelers/boots_broken",
+      "tconstruct:travelers/boots",
+      "tconstruct:armor/boots"
+    ],
+    "parts": [
+      {
+        "index": 1,
+        "name": "cuirass"
+      },
+      {
+        "index": 0,
+        "name": "metal"
+      }
+    ],
+    "textures": {
+      "cuirass": "tconstruct:item/tool/armor/travelers/boots/cuirass_broken",
+      "layer0": "tconstruct:item/tool/armor/travelers/boots/cuirass",
+      "metal": "tconstruct:item/tool/armor/travelers/boots/metal_broken",
+      "particle": "tconstruct:item/tool/armor/travelers/boots/cuirass"
+    }
+  }
+}

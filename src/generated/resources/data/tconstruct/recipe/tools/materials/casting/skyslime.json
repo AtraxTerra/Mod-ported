@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 250,
+      "fluid": "tconstruct:sky_slime"
+    },
+    {
+      "amount": 250,
+      "fluid": "tconstruct:sky_slime"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/skyslime",
+  "output": "tconstruct:skyslime",
+  "temperature": 10
+}

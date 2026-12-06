@@ -1,0 +1,21 @@
+{
+  "level_display": {
+    "type": "tconstruct:unique",
+    "first_unique": true,
+    "unique_until": 5
+  },
+  "modules": [
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 0.75,
+      "operation": "add",
+      "stat": "tconstruct:attack_damage"
+    },
+    {
+      "type": "tconstruct:apothic_enchantment_cap",
+      "fallback_max": 7,
+      "min_level": 6,
+      "name": "minecraft:sharpness"
+    }
+  ]
+}

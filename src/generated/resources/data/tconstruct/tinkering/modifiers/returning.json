@@ -1,0 +1,16 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:volatile_int",
+      "each_level": 1,
+      "flag": "tconstruct:loyalty"
+    },
+    {
+      "type": "tconstruct:apothic_enchantment_cap",
+      "fallback_max": 6,
+      "min_level": 5,
+      "name": "minecraft:loyalty"
+    }
+  ]
+}
