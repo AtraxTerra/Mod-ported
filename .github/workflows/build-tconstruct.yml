@@ -1,0 +1,143 @@
+name: Build (Tinkers' Construct, NeoForge 26.2)
+
+# Builds the NeoForge 26.2 port of Tinkers' Construct (Tinker's Continuum, MIT) against the NeoForge
+# 26.2 port of its library, Mantle, which lives on another branch of this repository. That branch is
+# built first, in deps/mantle, and its jar is what this mod compiles against. Same layout as the
+# Steam 'n' Rails and Diesel Generators ports.
+
+on:
+  push:
+    branches: ['port/tconstruct-neoforge-26.2', 'feat/tconstruct-neoforge-26.2']
+  pull_request:
+    branches: ['port/tconstruct-neoforge-26.2']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The Mantle port this mod is built against. While both are being ported: the feature branch.
+  MANTLE_REF: feat/mantle-neoforge-26.2
+
+concurrency:
+  group: tconstruct-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the Mantle NeoForge 26.2 port
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.MANTLE_REF }}
+          path: deps/mantle
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Mantle (26.2 port)
+        id: mantle
+        continue-on-error: true
+        shell: bash
+        working-directory: deps/mantle
+        run: |
+          chmod +x ./gradlew
+          ./gradlew jar --console=plain
+          ls -l build/libs
+
+      # Only while Mantle itself does not compile yet: the 26.1.2 Mantle jar, so that this mod's own
+      # errors can be counted. Its signatures still name a few classes 26.2 removed: those show up
+      # as errors here too, and go away with the real port.
+      - name: Check out Mantle 26.1.2 (fallback)
+        if: steps.mantle.outcome != 'success'
+        uses: actions/checkout@v4
+        with:
+          ref: upstream/mantle-continuum-26.1.2
+          path: deps/mantle-261
+
+      - name: Build Mantle 26.1.2 (fallback)
+        if: steps.mantle.outcome != 'success'
+        shell: bash
+        run: |
+          cd deps/mantle-261
+          chmod +x ./gradlew
+          ./gradlew jar --console=plain
+          cd ../..
+          rm -rf deps/mantle/build/libs
+          mkdir -p deps/mantle/build/libs
+          cp deps/mantle-261/build/libs/*.jar deps/mantle/build/libs/
+          ls -l deps/mantle/build/libs
+
+      # javac stops at 100 errors by default: during a port the real count is what tells progress.
+      - name: Compile
+        id: compile
+        shell: bash
+        continue-on-error: true
+        run: |
+          chmod +x ./gradlew
+          cat > ci-maxerrs.gradle <<'GRADLE'
+          allprojects {
+              tasks.withType(JavaCompile).configureEach {
+                  options.compilerArgs += ['-Xmaxerrs', '100000']
+              }
+          }
+          GRADLE
+          ./gradlew --init-script ci-maxerrs.gradle clean compileJava -Pmantle_libs=deps/mantle/build/libs \
+            --console=plain 2>&1 | tee compile.log
+
+      - name: Summarise compile errors
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Compile"
+            if [ "${{ steps.mantle.outcome }}" != "success" ]; then
+              echo ":warning: Mantle 26.2 port does not build yet: compiled against Mantle 26.1.2."
+            fi
+            if [ "${{ steps.compile.outcome }}" = "success" ]; then
+              echo ":white_check_mark: \`compileJava\` succeeded."
+            else
+              total=$(grep -cE '^/.*\.java:[0-9]+: error:' compile.log || true)
+              echo ":x: \`compileJava\` failed with **${total:-0}** error(s)."
+              echo
+              echo '```'
+              if [ "${total:-0}" -eq 0 ]; then
+                sed -n '/What went wrong/,/^\* Get more help/p' compile.log | head -40
+              else
+                grep -E '^/.*\.java:[0-9]+: error:' -A2 compile.log | sed "s|^${GITHUB_WORKSPACE}/||" | head -200
+              fi
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "== ERRORS BEGIN"
+          grep -E '^/.*\.java:[0-9]+: error:' -A3 compile.log | sed "s|^${GITHUB_WORKSPACE}/||" | head -12000 || true
+          echo "== ERRORS END"
+          if [ "${{ steps.compile.outcome }}" != "success" ] && ! grep -qE '^/.*\.java:[0-9]+: error:' compile.log; then
+            tail -80 compile.log
+          fi
+
+      - name: Fail if compilation failed
+        if: steps.compile.outcome != 'success' || steps.mantle.outcome != 'success'
+        run: exit 1
+
+      - name: Build jar
+        run: ./gradlew jar -Pmantle_libs=deps/mantle/build/libs --console=plain
+
+      - name: Upload jars
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tconstruct-neoforge-${{ github.sha }}
+          path: |
+            build/libs/*.jar
+            deps/mantle/build/libs/*.jar
+          if-no-files-found: warn
+          retention-days: 30
