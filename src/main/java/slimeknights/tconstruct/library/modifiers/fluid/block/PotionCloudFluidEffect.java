@@ -44,7 +44,7 @@ public record PotionCloudFluidEffect(float scale, TagPredicate predicate) implem
           boolean used = false;
           for (MobEffectInstance instance : effects) {
             MobEffect effect = instance.getEffect().value();
-            if (effect.isInstantenous()) {
+            if (effect.isInstantaneous()) {
               // only thing we have to scale on instant effects is the amplifier, though clouds automatically half instant effects for us
               int amplifier = (int)((instance.getAmplifier() + 1) * effectScale * 2) - 1;
               if (amplifier >= 0) {

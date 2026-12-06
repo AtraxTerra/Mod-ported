@@ -34,7 +34,7 @@ public class SafeClient {
         BlockState state = be.getBlockState();
         if (oldAmount != newAmount) {
           be.requestModelDataUpdate();
-          Minecraft.getInstance().levelRenderer.blockChanged(level, be.getBlockPos(), state, state, 3);
+          level.sendBlockUpdated(be.getBlockPos(), state, state, 3);
         }
       }
     }

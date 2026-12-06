@@ -205,7 +205,7 @@ public class WorldgenProvider {
                                                                 .canGrowThrough(blocks.getOrThrow(TinkerTags.Blocks.ENDERBARK_ROOTS_CAN_GROW_THROUGH))
                                                                 .slimyRoots(TinkerWorld.slimyEnderbarkRoots)
                                                                 .buildOptional(),
-                                          new TwoLayersFeatureSize(2, 0, 2), TreeConfiguration.PLACE_BELOW_OVERWORLD_TRUNKS)
+                                          new TwoLayersFeatureSize(2, 0, 2), TreeConfiguration.CAN_PLACE_BELOW_TREE_TRUNKS)
                .decorators(List.of(new LeaveVineDecorator(TinkerWorld.enderSlimeVine.get(), 0.125F), new AttachedToLeavesDecorator(0.14F, 1, 0, new RandomizedIntStateProvider(BlockStateProvider.simple(TinkerWorld.slimeSapling.get(FoliageType.ENDER).defaultBlockState().setValue(BlockStateProperties.HANGING, true)), MangrovePropaguleBlock.AGE, UniformInt.of(0, 4)), 2, List.of(Direction.DOWN))))
                .ignoreVines()
                .build());
@@ -220,7 +220,7 @@ public class WorldgenProvider {
                                                                 .canGrowThrough(blocks.getOrThrow(TinkerTags.Blocks.ENDERBARK_ROOTS_CAN_GROW_THROUGH))
                                                                 .slimyRoots(TinkerWorld.slimyEnderbarkRoots)
                                                                 .buildOptional(),
-                                          new TwoLayersFeatureSize(3, 0, 2), TreeConfiguration.PLACE_BELOW_OVERWORLD_TRUNKS)
+                                          new TwoLayersFeatureSize(3, 0, 2), TreeConfiguration.CAN_PLACE_BELOW_TREE_TRUNKS)
                .decorators(List.of(new LeaveVineDecorator(TinkerWorld.enderSlimeVine.get(), 0.125F), new AttachedToLeavesDecorator(0.14F, 1, 0, new RandomizedIntStateProvider(BlockStateProvider.simple(TinkerWorld.slimeSapling.get(FoliageType.ENDER).defaultBlockState().setValue(BlockStateProperties.HANGING, true)), MangrovePropaguleBlock.AGE, UniformInt.of(0, 4)), 2, List.of(Direction.DOWN))))
                .ignoreVines()
                .build());
@@ -421,7 +421,7 @@ public class WorldgenProvider {
                              BlockStateProvider.simple(geode.getBudding()),
                              middleLayer, outerLayer,
                              buds.toList(),
-                             BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.GEODE_INVALID_BLOCKS),
+                             context.lookup(Registries.BLOCK).getOrThrow(BlockTags.FEATURES_CANNOT_REPLACE), context.lookup(Registries.BLOCK).getOrThrow(BlockTags.GEODE_INVALID_BLOCKS)),
       layerSettings, crackSettings, 0.335, 0.083, true, outerWall, distributionPoints, pointOffset, -genOffset, genOffset, 0.05D, invalidBlocks)
     );
   }

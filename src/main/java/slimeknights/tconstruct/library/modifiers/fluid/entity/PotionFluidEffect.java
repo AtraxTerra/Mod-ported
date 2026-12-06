@@ -50,12 +50,12 @@ public record PotionFluidEffect(float scale, TagPredicate predicate) implements 
         for (MobEffectInstance instance : effects) {
           Holder<MobEffect> effectHolder = instance.getEffect();
           MobEffect effect = effectHolder.value();
-          if (effect.isInstantenous()) {
+          if (effect.isInstantaneous()) {
             // instant effects just apply full value always
             used = level.value();
             if (action.execute() && context.getLevel() instanceof ServerLevel serverLevel) {
               target.invulnerableTime = 0;
-              effect.applyInstantenousEffect(serverLevel, directSource, attacker, target, instance.getAmplifier(), used * scale);
+              effect.applyInstantaneousEffect(serverLevel, directSource, attacker, target, instance.getAmplifier(), used * scale);
             }
           } else {
             // if the potion already exists, we scale up the existing time

@@ -211,16 +211,17 @@ public class TinkerClient {
         return false;
       }
 
+      /** NeoForge 26.2: the HUD hands over the icon's own area (the slot plus 3), its size and its tint */
       @Override
-      public boolean renderGuiIcon(MobEffectInstance instance, net.minecraft.client.gui.Gui gui, net.minecraft.client.gui.GuiGraphicsExtractor graphics, int x, int y, float z, float alpha) {
+      public boolean extractHudIcon(MobEffectInstance instance, net.minecraft.client.gui.Hud hud, net.minecraft.client.gui.GuiGraphicsExtractor graphics, int x, int y, int width, int height, int color) {
         if (mc.player != null) {
           ItemStack helmet = mc.player.getItemBySlot(EquipmentSlot.HEAD);
           if (!helmet.isEmpty()) {
             int duration = instance.getDuration();
             int drawtime = ModifierUtil.getPersistentInt(helmet, GeneralInteractionModifierHook.KEY_DRAWTIME, 0);
             if (drawtime > 0 && duration < drawtime + 20) {
-              int height = duration < 20 ? 18 : (drawtime + 20 - duration) * 18 / drawtime;
-              graphics.fill(x + 3, y + 3 + (18 - height), x + 21, y + 21, 0xFFFFFFFF);
+              int filled = duration < 20 ? 18 : (drawtime + 20 - duration) * 18 / drawtime;
+              graphics.fill(x, y + (18 - filled), x + 18, y + 18, 0xFFFFFFFF);
             }
           }
         }

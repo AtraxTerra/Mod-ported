@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.common.data.tags;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -138,8 +140,8 @@ public class FluidTagProvider extends FluidTagsProvider {
 
     // drowned want fluids that work nice in water, while wither skeletons want to complement the withering
     // both need to act as a swasher tutorial though
-    tag(TinkerTags.Fluids.DROWNED_SWASHER).add(Fluids.LAVA, TinkerFluids.powderedSnow.get(), TinkerFluids.moltenGlass.get(), TinkerFluids.moltenObsidian.get());
-    tag(TinkerTags.Fluids.WITHER_SKELETON_SWASHER).add(Fluids.LAVA, TinkerFluids.blazingBlood.get(), TinkerFluids.liquidSoul.get(), TinkerFluids.magma.get());
+    tag(TinkerTags.Fluids.DROWNED_SWASHER).add(key(Fluids.LAVA), key(TinkerFluids.powderedSnow.get()), key(TinkerFluids.moltenGlass.get()), key(TinkerFluids.moltenObsidian.get()));
+    tag(TinkerTags.Fluids.WITHER_SKELETON_SWASHER).add(key(Fluids.LAVA), key(TinkerFluids.blazingBlood.get()), key(TinkerFluids.liquidSoul.get()), key(TinkerFluids.magma.get()));
 
     // tag local tags with the chemthrower, do not include forge tags as its on other mods to choose how they want to support IE
     // block effects - mostly mining
@@ -154,7 +156,7 @@ public class FluidTagProvider extends FluidTagsProvider {
       );
     // entity effects - most of these have block effects, but we don't want the clouds triggering mostly
     this.tag(TinkerTags.Fluids.CHEMTHROWER_ENTITY_EFFECTS)
-      .add(TinkerFluids.powderedSnow.get())
+      .add(key(TinkerFluids.powderedSnow.get()))
       .addTags(
         // common
         Tags.Fluids.MILK, TinkerFluids.blazingBlood.getLocalTag(),
@@ -248,9 +250,9 @@ public class FluidTagProvider extends FluidTagsProvider {
     this.tag(MantleTags.Fluids.SOUP).addTag(TinkerFluids.meatSoup.getTag()).addOptionalTag(TagKey.create(Registries.FLUID, TinkerTags.Fluids.SOUP_TOOLTIPS.location()));
 
     // hide upcoming fluids
-    tag(TinkerTags.Fluids.HIDDEN_IN_RECIPE_VIEWERS).add(TinkerFluids.moltenSoulsteel.get());
+    tag(TinkerTags.Fluids.HIDDEN_IN_RECIPE_VIEWERS).add(key(TinkerFluids.moltenSoulsteel.get()));
     // hide upcoming fluids that require NBT. Can expand this list if other mods report problems
-    tag(TinkerTags.Fluids.HIDE_IN_CREATIVE_TANKS).add(TinkerFluids.potion.get()).addTag(TinkerTags.Fluids.HIDDEN_IN_RECIPE_VIEWERS);
+    tag(TinkerTags.Fluids.HIDE_IN_CREATIVE_TANKS).add(key(TinkerFluids.potion.get())).addTag(TinkerTags.Fluids.HIDDEN_IN_RECIPE_VIEWERS);
   }
 
   @Override
@@ -260,15 +262,20 @@ public class FluidTagProvider extends FluidTagsProvider {
 
   /** Adds tags for an unplacable fluid */
   private void fluidTag(FluidObject<?> fluid) {
-    tag(Objects.requireNonNull(fluid.getCommonTag())).add(fluid.get());
+    tag(Objects.requireNonNull(fluid.getCommonTag())).add(key(fluid.get()));
   }
 
   /** Adds tags for a placable fluid */
   private void fluidTag(FlowingFluidObject<?> fluid) {
-    tag(fluid.getLocalTag()).add(fluid.getStill(), fluid.getFlowing());
+    tag(fluid.getLocalTag()).add(key(fluid.getStill()), key(fluid.getFlowing()));
     TagKey<Fluid> tag = fluid.getCommonTag();
     if (tag != null) {
       tag(tag).addTag(fluid.getLocalTag());
     }
+  }
+
+  /** Minecraft 26.2 tag appenders take keys */
+  private static ResourceKey<Fluid> key(Fluid value) {
+    return BuiltInRegistries.FLUID.getResourceKey(value).orElseThrow();
   }
 }

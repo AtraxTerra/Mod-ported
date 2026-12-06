@@ -107,7 +107,7 @@ public class CombatFishingHookRenderer extends EntityRenderer<CombatFishingHook,
     });
     poseStack.popPose();
 
-    float width = Minecraft.getInstance().gameRenderer.getGameRenderState().windowRenderState.appropriateLineWidth;
+    float width = Minecraft.getInstance().gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth;
     Vec3 offset = state.lineOriginOffset;
     float xa = (float)offset.x;
     float ya = (float)offset.y;

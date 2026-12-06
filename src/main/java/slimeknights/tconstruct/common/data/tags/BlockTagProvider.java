@@ -64,6 +64,8 @@ import static slimeknights.tconstruct.common.TinkerTags.Blocks.UNREPLACABLE_BY_L
 public class BlockTagProvider extends TagsProvider<Block> {
   /** minecraft:saplings: Minecraft 26.2 keeps the item tag constant only */
   private static final TagKey<Block> SAPLINGS = TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace("saplings"));
+  /** minecraft:logs_that_burn: no constant for it in Minecraft 26.2 */
+  private static final TagKey<Block> LOGS_THAT_BURN = TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace("logs_that_burn"));
 
   public BlockTagProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
     super(output, Registries.BLOCK, lookupProvider);
@@ -99,49 +101,49 @@ public class BlockTagProvider extends TagsProvider<Block> {
     addMetalTags(TinkerMaterials.knightslime, true);
 
     // glass
-    var silicaPanes = tag(TinkerTags.Blocks.GLASS_PANES_SILICA);
+    var silicaPanes = appender(TinkerTags.Blocks.GLASS_PANES_SILICA);
     silicaPanes.add(
       key(Blocks.GLASS_PANE), key(TinkerCommons.clearGlassPane.get()),
       key(Blocks.STAINED_GLASS_PANE.black()), key(Blocks.STAINED_GLASS_PANE.blue()), key(Blocks.STAINED_GLASS_PANE.brown()), key(Blocks.STAINED_GLASS_PANE.cyan()),
       key(Blocks.STAINED_GLASS_PANE.gray()), key(Blocks.STAINED_GLASS_PANE.green()), key(Blocks.STAINED_GLASS_PANE.lightBlue()), key(Blocks.STAINED_GLASS_PANE.lightGray()),
       key(Blocks.STAINED_GLASS_PANE.lime()), key(Blocks.STAINED_GLASS_PANE.magenta()), key(Blocks.STAINED_GLASS_PANE.orange()), key(Blocks.STAINED_GLASS_PANE.pink()),
       key(Blocks.STAINED_GLASS_PANE.purple()), key(Blocks.STAINED_GLASS_PANE.red()), key(Blocks.STAINED_GLASS_PANE.white()), key(Blocks.STAINED_GLASS_PANE.yellow()));
-    this.tag(BlockTags.create(Identifier.parse("c:glass/colorless"))).add(key(TinkerCommons.clearGlass.get()));
-    this.tag(BlockTags.create(Identifier.parse("c:glass_panes/colorless"))).add(key(TinkerCommons.clearGlassPane.get()));
-    addGlass(TinkerCommons.clearStainedGlass, "glass_blocks/", "glass/", tag(Tags.Blocks.GLASS_BLOCKS_CHEAP), tag(BlockTags.create(Identifier.parse("c:glass/stained"))));
-    addGlass(TinkerCommons.clearStainedGlassPane, "glass_panes/", "glass_panes/", tag(Tags.Blocks.GLASS_PANES), tag(BlockTags.create(Identifier.parse("c:glass_panes/stained"))));
+    this.appender(BlockTags.create(Identifier.parse("c:glass/colorless"))).add(key(TinkerCommons.clearGlass.get()));
+    this.appender(BlockTags.create(Identifier.parse("c:glass_panes/colorless"))).add(key(TinkerCommons.clearGlassPane.get()));
+    addGlass(TinkerCommons.clearStainedGlass, "glass_blocks/", "glass/", appender(Tags.Blocks.GLASS_BLOCKS_CHEAP), appender(BlockTags.create(Identifier.parse("c:glass/stained"))));
+    addGlass(TinkerCommons.clearStainedGlassPane, "glass_panes/", "glass_panes/", appender(Tags.Blocks.GLASS_PANES), appender(BlockTags.create(Identifier.parse("c:glass_panes/stained"))));
     TinkerCommons.clearStainedGlassPane.forEach(pane -> silicaPanes.add(key(pane)));
 
     // impermeable for all glass
-    var impermeable = tag(BlockTags.IMPERMEABLE);
-    var silicaGlass = tag(BlockTags.create(Identifier.parse("c:glass/silica")));
+    var impermeable = appender(BlockTags.IMPERMEABLE);
+    var silicaGlass = appender(BlockTags.create(Identifier.parse("c:glass/silica")));
     impermeable.add(key(TinkerCommons.clearGlass.get()), key(TinkerCommons.soulGlass.get()), key(TinkerCommons.clearTintedGlass.get()),
                     key(TinkerSmeltery.searedGlass.get()), key(TinkerSmeltery.searedSoulGlass.get()), key(TinkerSmeltery.searedTintedGlass.get()),
                     key(TinkerSmeltery.scorchedGlass.get()), key(TinkerSmeltery.scorchedSoulGlass.get()), key(TinkerSmeltery.scorchedTintedGlass.get()));
     silicaGlass.add(key(TinkerCommons.clearGlass.get()));
     TinkerCommons.clearStainedGlass.values().forEach(b -> impermeable.add(key(b)));
     TinkerCommons.clearStainedGlass.values().forEach(b -> silicaGlass.add(key(b)));
-    tag(BlockTags.create(Identifier.parse("c:glass/tinted"))).add(key(TinkerCommons.clearTintedGlass.get()));
+    appender(BlockTags.create(Identifier.parse("c:glass/tinted"))).add(key(TinkerCommons.clearTintedGlass.get()));
     // parity: official 3.12.1 put soul glass in forge:glass, clear stained glass in forge:stained_glass
     // and clear/tinted glass in forge:glass/colorless and forge:glass/tinted, all of which rolled up into forge:glass.
     // NeoForge 26.1 renamed that family to c:glass_blocks and c:glass_panes.
-    tag(Tags.Blocks.GLASS_BLOCKS)
+    appender(Tags.Blocks.GLASS_BLOCKS)
       .add(key(TinkerCommons.clearGlass.get()), key(TinkerCommons.soulGlass.get()))
       .addTag(Tags.Blocks.GLASS_BLOCKS_CHEAP)
       .addTag(Tags.Blocks.GLASS_BLOCKS_COLORLESS)
       .addTag(Tags.Blocks.GLASS_BLOCKS_TINTED)
       .addTag(BlockTags.create(Identifier.parse("c:glass/stained")));
-    tag(Tags.Blocks.GLASS_BLOCKS_COLORLESS).add(key(TinkerCommons.clearGlass.get()));
-    tag(Tags.Blocks.GLASS_BLOCKS_CHEAP).add(key(TinkerCommons.clearGlass.get()));
-    tag(Tags.Blocks.GLASS_BLOCKS_TINTED).add(key(TinkerCommons.clearTintedGlass.get()));
-    tag(Tags.Blocks.GLASS_PANES)
+    appender(Tags.Blocks.GLASS_BLOCKS_COLORLESS).add(key(TinkerCommons.clearGlass.get()));
+    appender(Tags.Blocks.GLASS_BLOCKS_CHEAP).add(key(TinkerCommons.clearGlass.get()));
+    appender(Tags.Blocks.GLASS_BLOCKS_TINTED).add(key(TinkerCommons.clearTintedGlass.get()));
+    appender(Tags.Blocks.GLASS_PANES)
       .add(key(TinkerCommons.clearGlassPane.get()), key(TinkerCommons.soulGlassPane.get()))
       .addTag(Tags.Blocks.GLASS_PANES_COLORLESS)
       .addTag(BlockTags.create(Identifier.parse("c:glass_panes/stained")));
-    tag(Tags.Blocks.GLASS_PANES_COLORLESS).add(key(TinkerCommons.clearGlassPane.get()));
+    appender(Tags.Blocks.GLASS_PANES_COLORLESS).add(key(TinkerCommons.clearGlassPane.get()));
 
     // mineable with pickaxe for all glass
-    var pickaxe = tag(MINEABLE_WITH_PICKAXE);
+    var pickaxe = appender(MINEABLE_WITH_PICKAXE);
     pickaxe.add(
       key(TinkerCommons.clearGlass.get()), key(TinkerCommons.clearGlassPane.get()),
       key(TinkerCommons.clearTintedGlass.get()),
@@ -150,16 +152,16 @@ public class BlockTagProvider extends TagsProvider<Block> {
     TinkerCommons.clearStainedGlassPane.values().forEach(b -> pickaxe.add(key(b)));
 
     // soul speed on glass
-    this.tag(BlockTags.SOUL_SPEED_BLOCKS).add(key(TinkerCommons.soulGlass.get()), key(TinkerCommons.soulGlassPane.get()),
+    this.appender(BlockTags.SOUL_SPEED_BLOCKS).add(key(TinkerCommons.soulGlass.get()), key(TinkerCommons.soulGlassPane.get()),
                                               key(TinkerSmeltery.searedSoulGlass.get()), key(TinkerSmeltery.searedSoulGlassPane.get()),
                                               key(TinkerSmeltery.scorchedSoulGlass.get()), key(TinkerSmeltery.scorchedSoulGlassPane.get()));
-    this.tag(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(key(TinkerCommons.soulGlass.get()), key(TinkerSmeltery.searedSoulGlass.get()), TinkerSmeltery.scorchedSoulGlass.get());
-    this.tag(TinkerTags.Blocks.TRANSPARENT_OVERLAY).add(key(TinkerCommons.soulGlass.get()), key(TinkerCommons.soulGlassPane.get()),
+    this.appender(BlockTags.SOUL_FIRE_BASE_BLOCKS).add(key(TinkerCommons.soulGlass.get()), key(TinkerSmeltery.searedSoulGlass.get()), TinkerSmeltery.scorchedSoulGlass.get());
+    this.appender(TinkerTags.Blocks.TRANSPARENT_OVERLAY).add(key(TinkerCommons.soulGlass.get()), key(TinkerCommons.soulGlassPane.get()),
                                                         TinkerSmeltery.searedSoulGlass.get(), TinkerSmeltery.searedSoulGlassPane.get(),
                                                         TinkerSmeltery.scorchedSoulGlass.get(), TinkerSmeltery.scorchedSoulGlassPane.get());
     Function<String,Identifier> createId = name -> Identifier.fromNamespaceAndPath("create", name);
     Function<String,Identifier> quarkId = name -> Identifier.fromNamespaceAndPath("quark", name);
-    this.tag(TinkerTags.Blocks.WORKSTATION_ROCK)
+    this.appender(TinkerTags.Blocks.WORKSTATION_ROCK)
       .addTags(TinkerTags.Blocks.STONE, TinkerTags.Blocks.BLACKSTONE, TinkerTags.Blocks.GRANITE, TinkerTags.Blocks.DIORITE, TinkerTags.Blocks.ANDESITE, TinkerTags.Blocks.DEEPSLATE, TinkerTags.Blocks.BASALT)
       .add(key(Blocks.TUFF), key(Blocks.DRIPSTONE_BLOCK), key(Blocks.CALCITE))
       // create stones
@@ -169,22 +171,22 @@ public class BlockTagProvider extends TagsProvider<Block> {
       .addOptional(ResourceKey.create(Registries.BLOCK, quarkId.apply("jasper"))).addOptional(ResourceKey.create(Registries.BLOCK, quarkId.apply("limestone"))).addOptional(ResourceKey.create(Registries.BLOCK, quarkId.apply("permafrost")))
       .addOptional(ResourceKey.create(Registries.BLOCK, quarkId.apply("shale"))).addOptional(ResourceKey.create(Registries.BLOCK, quarkId.apply("myalite")));
 
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/iron"))).add(key(Blocks.IRON_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/gold"))).add(key(Blocks.GOLD_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/copper"))).add(key(Blocks.COPPER_BLOCK.weathering().unaffected()));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/raw_iron"))).add(key(Blocks.RAW_IRON_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/raw_gold"))).add(key(Blocks.RAW_GOLD_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/raw_copper"))).add(key(Blocks.RAW_COPPER_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks"))).addTags(
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/iron"))).add(key(Blocks.IRON_BLOCK));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/gold"))).add(key(Blocks.GOLD_BLOCK));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/copper"))).add(key(Blocks.COPPER_BLOCK.weathering().unaffected()));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/raw_iron"))).add(key(Blocks.RAW_IRON_BLOCK));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/raw_gold"))).add(key(Blocks.RAW_GOLD_BLOCK));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/raw_copper"))).add(key(Blocks.RAW_COPPER_BLOCK));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks"))).addTags(
       BlockTags.create(Identifier.parse("c:storage_blocks/raw_iron")),
       BlockTags.create(Identifier.parse("c:storage_blocks/raw_gold")),
       BlockTags.create(Identifier.parse("c:storage_blocks/raw_copper")));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/netherite"))).add(key(Blocks.NETHERITE_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/diamond"))).add(key(Blocks.DIAMOND_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/emerald"))).add(key(Blocks.EMERALD_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/lapis"))).add(key(Blocks.LAPIS_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/quartz"))).add(key(Blocks.QUARTZ_BLOCK));
-    var builder = this.tag(TinkerTags.Blocks.ANVIL_METAL)
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/netherite"))).add(key(Blocks.NETHERITE_BLOCK));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/diamond"))).add(key(Blocks.DIAMOND_BLOCK));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/emerald"))).add(key(Blocks.EMERALD_BLOCK));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/lapis"))).add(key(Blocks.LAPIS_BLOCK));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks/quartz"))).add(key(Blocks.QUARTZ_BLOCK));
+    var builder = this.appender(TinkerTags.Blocks.ANVIL_METAL)
         // tier 3
         .addTag(TinkerMaterials.slimesteel.getBlockTag())
         .addTag(TinkerMaterials.amethystBronze.getBlockTag())
@@ -205,87 +207,87 @@ public class BlockTagProvider extends TagsProvider<Block> {
     }
 
     // allow using wood variants to make tables
-    this.tag(TinkerTags.Blocks.PLANKLIKE)
+    this.appender(TinkerTags.Blocks.PLANKLIKE)
         .addTag(BlockTags.PLANKS)
 .add(key(TinkerMaterials.blazewood.get()), key(TinkerMaterials.nahuatl.get()));
     // things the platform connects to on the sides
-    this.tag(TinkerTags.Blocks.PLATFORM_CONNECTIONS)
+    this.appender(TinkerTags.Blocks.PLATFORM_CONNECTIONS)
       .add(key(Blocks.LEVER), key(Blocks.LADDER), key(Blocks.IRON_BARS), key(TinkerCommons.goldBars.get()), key(Blocks.TRIPWIRE_HOOK), key(Blocks.WALL_TORCH), key(Blocks.SOUL_WALL_TORCH), key(Blocks.REDSTONE_WALL_TORCH), key(Blocks.REDSTONE_WIRE))
       .addTags(BlockTags.create(Identifier.parse("c:glass_panes")), BlockTags.BUTTONS, BlockTags.create(Identifier.parse("c:fences")), BlockTags.WALLS, BlockTags.WALL_SIGNS)
       .addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.parse("architects_palette:nubs")));
 
     // copper platforms
-    var copperPlatforms = this.tag(TinkerTags.Blocks.COPPER_PLATFORMS);
+    var copperPlatforms = this.appender(TinkerTags.Blocks.COPPER_PLATFORMS);
     TinkerCommons.copperPlatform.forEach(block -> copperPlatforms.add(key(block)));
     TinkerCommons.waxedCopperPlatform.forEach(block -> copperPlatforms.add(key(block)));
   }
 
   private void addTools() {
     // vanilla is not tagged, so tag it
-    this.tag(TinkerTags.Blocks.WORKBENCHES)
+    this.appender(TinkerTags.Blocks.WORKBENCHES)
         .add(key(Blocks.CRAFTING_TABLE), key(TinkerTables.craftingStation.get()))
         .addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.parse("forge:workbench"))); // some mods use a non-standard name here, so support it I guess
-    this.tag(TinkerTags.Blocks.TABLES)
+    this.appender(TinkerTags.Blocks.TABLES)
 .add(key(TinkerTables.craftingStation.get()), key(TinkerTables.partBuilder.get()), key(TinkerTables.tinkerStation.get()));
 
     // can harvest crops and sugar cane
-    this.tag(TinkerTags.Blocks.HARVESTABLE_STACKABLE)
+    this.appender(TinkerTags.Blocks.HARVESTABLE_STACKABLE)
 .add(key(Blocks.SUGAR_CANE), key(Blocks.KELP_PLANT));
-    this.tag(TinkerTags.Blocks.HARVESTABLE_CROPS)
+    this.appender(TinkerTags.Blocks.HARVESTABLE_CROPS)
         .add(key(Blocks.NETHER_WART), key(Blocks.SWEET_BERRY_BUSH)) // berry bushes prefer interact, but can do crops if missing player
         .addTag(BlockTags.CROPS)
         .addOptionalTag(TagKey.create(Registries.BLOCK, commonResource("crops")));
-    this.tag(TinkerTags.Blocks.HARVESTABLE_INTERACT)
+    this.appender(TinkerTags.Blocks.HARVESTABLE_INTERACT)
 .add(key(Blocks.SWEET_BERRY_BUSH), key(Blocks.CAVE_VINES), key(Blocks.CAVE_VINES_PLANT));
-    this.tag(TinkerTags.Blocks.HARVESTABLE)
+    this.appender(TinkerTags.Blocks.HARVESTABLE)
         .add(key(Blocks.PUMPKIN), key(Blocks.BEEHIVE), key(Blocks.BEE_NEST))
         .addTag(TinkerTags.Blocks.HARVESTABLE_CROPS)
         .addTag(TinkerTags.Blocks.HARVESTABLE_INTERACT)
         .addTag(TinkerTags.Blocks.HARVESTABLE_STACKABLE);
     // just logs for lumber axe, but modpack makers can add more
-    this.tag(TinkerTags.Blocks.TREE_LOGS).addTag(BlockTags.LOGS);
+    this.appender(TinkerTags.Blocks.TREE_LOGS).addTag(BlockTags.LOGS);
     // blocks that drop gold and should drop more gold
-    this.tag(TinkerTags.Blocks.CHRYSOPHILITE_ORES).addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.parse("c:ores/gold"))).add(key(Blocks.GILDED_BLACKSTONE));
+    this.appender(TinkerTags.Blocks.CHRYSOPHILITE_ORES).addOptionalTag(TagKey.create(Registries.BLOCK, Identifier.parse("c:ores/gold"))).add(key(Blocks.GILDED_BLACKSTONE));
   }
 
 
   private void addWorld() {
     // ores
-    this.tag(TinkerTags.Blocks.ORES_COBALT).add(key(TinkerWorld.cobaltOre.get()));
-    this.tag(BlockTags.create(Identifier.parse("c:ores"))).addTag(TinkerTags.Blocks.ORES_COBALT);
-    this.tag(BlockTags.create(Identifier.parse("c:ores_in_ground/netherrack"))).add(key(TinkerWorld.cobaltOre.get()));
-    this.tag(BlockTags.create(Identifier.parse("c:ore_rates/singular"))).add(key(TinkerWorld.cobaltOre.get()));
-    this.tag(TinkerTags.Blocks.RAW_BLOCK_COBALT).add(key(TinkerWorld.rawCobaltBlock.get()));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks"))).addTag(TinkerTags.Blocks.RAW_BLOCK_COBALT).add(key(TinkerToolParts.fakeStorageBlock.get()));
+    this.appender(TinkerTags.Blocks.ORES_COBALT).add(key(TinkerWorld.cobaltOre.get()));
+    this.appender(BlockTags.create(Identifier.parse("c:ores"))).addTag(TinkerTags.Blocks.ORES_COBALT);
+    this.appender(BlockTags.create(Identifier.parse("c:ores_in_ground/netherrack"))).add(key(TinkerWorld.cobaltOre.get()));
+    this.appender(BlockTags.create(Identifier.parse("c:ore_rates/singular"))).add(key(TinkerWorld.cobaltOre.get()));
+    this.appender(TinkerTags.Blocks.RAW_BLOCK_COBALT).add(key(TinkerWorld.rawCobaltBlock.get()));
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks"))).addTag(TinkerTags.Blocks.RAW_BLOCK_COBALT).add(key(TinkerToolParts.fakeStorageBlock.get()));
 
     // allow the enderman to hold more blocks
-    var endermanHoldable = this.tag(BlockTags.ENDERMAN_HOLDABLE);
+    var endermanHoldable = this.appender(BlockTags.ENDERMAN_HOLDABLE);
     endermanHoldable.addTag(TinkerTags.Blocks.CONGEALED_SLIME).add(key(TinkerSmeltery.grout.get()), key(TinkerSmeltery.netherGrout.get()));
 
     // wood
-    this.tag(TinkerTags.Blocks.SLIMY_LOGS)
+    this.appender(TinkerTags.Blocks.SLIMY_LOGS)
         .addTags(TinkerWorld.greenheart.getLogBlockTag(), TinkerWorld.skyroot.getLogBlockTag(), TinkerWorld.bloodshroom.getLogBlockTag(), TinkerWorld.enderbark.getLogBlockTag());
-    this.tag(TinkerTags.Blocks.SLIMY_PLANKS).add(key(TinkerWorld.greenheart.get()), key(TinkerWorld.skyroot.get()), TinkerWorld.bloodshroom.get(), TinkerWorld.enderbark.get());
-    this.tag(BlockTags.PLANKS).addTag(TinkerTags.Blocks.SLIMY_PLANKS);
-    this.tag(BlockTags.LOGS).addTag(TinkerTags.Blocks.SLIMY_LOGS);
+    this.appender(TinkerTags.Blocks.SLIMY_PLANKS).add(key(TinkerWorld.greenheart.get()), key(TinkerWorld.skyroot.get()), TinkerWorld.bloodshroom.get(), TinkerWorld.enderbark.get());
+    this.appender(BlockTags.PLANKS).addTag(TinkerTags.Blocks.SLIMY_PLANKS);
+    this.appender(BlockTags.LOGS).addTag(TinkerTags.Blocks.SLIMY_LOGS);
     this.addWoodTags(TinkerWorld.greenheart, false);
     this.addWoodTags(TinkerWorld.skyroot, false);
     this.addWoodTags(TinkerWorld.bloodshroom, false);
     this.addWoodTags(TinkerWorld.enderbark, false);
 
     // slime blocks
-    var slimeBlockTagAppender = this.tag(TinkerTags.Blocks.SLIME_BLOCK);
-    var congealedTagAppender = this.tag(TinkerTags.Blocks.CONGEALED_SLIME);
+    var slimeBlockTagAppender = this.appender(TinkerTags.Blocks.SLIME_BLOCK);
+    var congealedTagAppender = this.appender(TinkerTags.Blocks.CONGEALED_SLIME);
     for (SlimeType type : SlimeType.values()) {
       slimeBlockTagAppender.add(key(TinkerWorld.slime.get(type)));
       congealedTagAppender.add(key(TinkerWorld.congealedSlime.get(type)));
     }
 
     // foliage
-    this.tag(TinkerTags.Blocks.SLIMY_VINES).add(key(TinkerWorld.skySlimeVine.get()), key(TinkerWorld.enderSlimeVine.get()));
-    var leavesTagAppender = this.tag(TinkerTags.Blocks.SLIMY_LEAVES);
-    var wartTagAppender = this.tag(BlockTags.WART_BLOCKS);
-    var saplingTagAppender = this.tag(TinkerTags.Blocks.SLIMY_SAPLINGS);
+    this.appender(TinkerTags.Blocks.SLIMY_VINES).add(key(TinkerWorld.skySlimeVine.get()), key(TinkerWorld.enderSlimeVine.get()));
+    var leavesTagAppender = this.appender(TinkerTags.Blocks.SLIMY_LEAVES);
+    var wartTagAppender = this.appender(BlockTags.WART_BLOCKS);
+    var saplingTagAppender = this.appender(TinkerTags.Blocks.SLIMY_SAPLINGS);
     for (FoliageType type : FoliageType.values()) {
       if (type.isNether()) {
         wartTagAppender.add(key(TinkerWorld.slimeLeaves.get(type)));
@@ -295,12 +297,12 @@ public class BlockTagProvider extends TagsProvider<Block> {
         saplingTagAppender.add(key(TinkerWorld.slimeSapling.get(type)));
       }
     }
-    this.tag(BlockTags.LEAVES).addTag(TinkerTags.Blocks.SLIMY_LEAVES);
-    this.tag(SAPLINGS).addTag(TinkerTags.Blocks.SLIMY_SAPLINGS);
+    this.appender(BlockTags.LEAVES).addTag(TinkerTags.Blocks.SLIMY_LEAVES);
+    this.appender(SAPLINGS).addTag(TinkerTags.Blocks.SLIMY_SAPLINGS);
 
-    var slimyGrass = this.tag(TinkerTags.Blocks.SLIMY_GRASS);
-    var slimyNylium = this.tag(TinkerTags.Blocks.SLIMY_NYLIUM);
-    var slimySoil = this.tag(TinkerTags.Blocks.SLIMY_SOIL);
+    var slimyGrass = this.appender(TinkerTags.Blocks.SLIMY_GRASS);
+    var slimyNylium = this.appender(TinkerTags.Blocks.SLIMY_NYLIUM);
+    var slimySoil = this.appender(TinkerTags.Blocks.SLIMY_SOIL);
     for (FoliageType type : FoliageType.values()) {
       (type.isNether() ? slimyNylium : slimyGrass).addTag(type.getGrassBlockTag());
     }
@@ -308,34 +310,34 @@ public class BlockTagProvider extends TagsProvider<Block> {
       slimySoil.addTag(type.getBlockTag());
     }
     TinkerWorld.slimeGrass.forEach((dirtType, blockObj) -> blockObj.forEach((grassType, block) -> {
-      this.tag(grassType.getGrassBlockTag()).add(key(block));
-      this.tag(dirtType.getBlockTag()).add(key(block));
+      this.appender(grassType.getGrassBlockTag()).add(key(block));
+      this.appender(dirtType.getBlockTag()).add(key(block));
     }));
-    TinkerWorld.slimeDirt.forEach((type, block) -> this.tag(type.getBlockTag()).add(key(block)));
-    var enderBarkRoots = this.tag(TinkerTags.Blocks.ENDERBARK_ROOTS).add(key(TinkerWorld.enderbarkRoots.get()));
+    TinkerWorld.slimeDirt.forEach((type, block) -> this.appender(type.getBlockTag()).add(key(block)));
+    var enderBarkRoots = this.appender(TinkerTags.Blocks.ENDERBARK_ROOTS).add(key(TinkerWorld.enderbarkRoots.get()));
     TinkerWorld.slimyEnderbarkRoots.forEach((type, block) -> {
-      this.tag(type.asDirt().getBlockTag()).add(key(block));
+      this.appender(type.asDirt().getBlockTag()).add(key(block));
       enderBarkRoots.add(key(block));
     });
-    this.tag(TinkerTags.Blocks.CREATE_ROOTS).addTag(TinkerTags.Blocks.ENDERBARK_ROOTS);
+    this.appender(TinkerTags.Blocks.CREATE_ROOTS).addTag(TinkerTags.Blocks.ENDERBARK_ROOTS);
     endermanHoldable.addTag(TinkerTags.Blocks.SLIMY_SOIL);
     tagBlocks(BlockTags.SWORD_EFFICIENT, TinkerWorld.slimeTallGrass, TinkerWorld.slimeFern);
     tagBlocks(BlockTags.REPLACEABLE, TinkerWorld.slimeTallGrass, TinkerWorld.slimeFern);
     tagBlocks(BlockTags.REPLACEABLE_BY_TREES, TinkerWorld.slimeTallGrass, TinkerWorld.slimeFern);
     tagBlocks(BlockTags.AZALEA_ROOT_REPLACEABLE, TinkerWorld.slimeTallGrass, TinkerWorld.slimeFern);
 
-    Consumer<Block> flowerPotAppender = b -> this.tag(BlockTags.FLOWER_POTS).add(key(b));
+    Consumer<Block> flowerPotAppender = b -> this.appender(BlockTags.FLOWER_POTS).add(key(b));
     TinkerWorld.pottedSlimeFern.forEach(flowerPotAppender);
     TinkerWorld.pottedSlimeSapling.forEach(flowerPotAppender);
 
-    this.tag(TinkerTags.Blocks.ENDERBARK_LOGS_CAN_GROW_THROUGH)
+    this.appender(TinkerTags.Blocks.ENDERBARK_LOGS_CAN_GROW_THROUGH)
         .addTags(TinkerTags.Blocks.SLIMY_VINES, TinkerTags.Blocks.SLIMY_SAPLINGS, TinkerTags.Blocks.CONGEALED_SLIME, TinkerTags.Blocks.ENDERBARK_ROOTS, TinkerTags.Blocks.SLIMY_LEAVES, TinkerTags.Blocks.SLIMY_LOGS);
-    this.tag(TinkerTags.Blocks.ENDERBARK_ROOTS_CAN_GROW_THROUGH)
+    this.appender(TinkerTags.Blocks.ENDERBARK_ROOTS_CAN_GROW_THROUGH)
         .addTags(TinkerTags.Blocks.SLIMY_VINES, TinkerTags.Blocks.SLIMY_SAPLINGS, TinkerTags.Blocks.CONGEALED_SLIME, TinkerTags.Blocks.ENDERBARK_ROOTS)
 .add(key(Blocks.SNOW));
     // copy of the list of blocks used in vanilla fungus, which really should have been a tag in the first place
     // we use tags so it works with our slimy foliage too
-    this.tag(TinkerTags.Blocks.SLIMY_FUNGUS_CAN_GROW_THROUGH)
+    this.appender(TinkerTags.Blocks.SLIMY_FUNGUS_CAN_GROW_THROUGH)
       .addTags(SAPLINGS, BlockTags.FLOWERS, BlockTags.CROPS, BlockTags.CAVE_VINES)
         .add(key(Blocks.BROWN_MUSHROOM), key(Blocks.RED_MUSHROOM), key(Blocks.SUGAR_CANE), key(Blocks.LILY_PAD), key(Blocks.NETHER_WART), key(Blocks.COCOA), key(Blocks.CHORUS_PLANT), key(Blocks.CHORUS_FLOWER),
              key(Blocks.SWEET_BERRY_BUSH), key(Blocks.WARPED_FUNGUS), key(Blocks.CRIMSON_FUNGUS), key(Blocks.WEEPING_VINES), key(Blocks.WEEPING_VINES_PLANT), key(Blocks.TWISTING_VINES), key(Blocks.TWISTING_VINES_PLANT),
@@ -345,125 +347,125 @@ public class BlockTagProvider extends TagsProvider<Block> {
 
 
     // slime spawns
-    this.tag(TinkerTags.Blocks.SKY_SLIME_SPAWN).add(key(TinkerWorld.skyGeode.getBlock()), key(TinkerWorld.skyGeode.getBudding())).addTag(FoliageType.SKY.getGrassBlockTag());
-    this.tag(TinkerTags.Blocks.EARTH_SLIME_SPAWN).add(key(TinkerWorld.earthGeode.getBlock()), key(TinkerWorld.earthGeode.getBudding())).addTag(FoliageType.EARTH.getGrassBlockTag());
-    this.tag(TinkerTags.Blocks.ENDER_SLIME_SPAWN).add(key(TinkerWorld.enderGeode.getBlock()), key(TinkerWorld.enderGeode.getBudding())).addTag(FoliageType.ENDER.getGrassBlockTag());
+    this.appender(TinkerTags.Blocks.SKY_SLIME_SPAWN).add(key(TinkerWorld.skyGeode.getBlock()), key(TinkerWorld.skyGeode.getBudding())).addTag(FoliageType.SKY.getGrassBlockTag());
+    this.appender(TinkerTags.Blocks.EARTH_SLIME_SPAWN).add(key(TinkerWorld.earthGeode.getBlock()), key(TinkerWorld.earthGeode.getBudding())).addTag(FoliageType.EARTH.getGrassBlockTag());
+    this.appender(TinkerTags.Blocks.ENDER_SLIME_SPAWN).add(key(TinkerWorld.enderGeode.getBlock()), key(TinkerWorld.enderGeode.getBudding())).addTag(FoliageType.ENDER.getGrassBlockTag());
 
     // budding tag
-    tag(TinkerTags.Blocks.BUDDING).add(key(TinkerWorld.earthGeode.getBudding()), key(TinkerWorld.skyGeode.getBudding()), key(TinkerWorld.ichorGeode.getBudding()), key(TinkerWorld.enderGeode.getBudding()));
+    appender(TinkerTags.Blocks.BUDDING).add(key(TinkerWorld.earthGeode.getBudding()), key(TinkerWorld.skyGeode.getBudding()), key(TinkerWorld.ichorGeode.getBudding()), key(TinkerWorld.enderGeode.getBudding()));
 
-    this.tag(BlockTags.GUARDED_BY_PIGLINS)
+    this.appender(BlockTags.GUARDED_BY_PIGLINS)
 .add(key(TinkerTables.castChest.get()), key(TinkerCommons.goldBars.get()), key(TinkerCommons.goldPlatform.get()));
     // piglins are not a fan of zombie piglin corpses
-    this.tag(BlockTags.PIGLIN_REPELLENTS)
+    this.appender(BlockTags.PIGLIN_REPELLENTS)
 .add(key(TinkerWorld.heads.get(TinkerHeadType.ZOMBIFIED_PIGLIN)), key(TinkerWorld.wallHeads.get(TinkerHeadType.ZOMBIFIED_PIGLIN)));
 
     // stone variants
-    this.tag(TinkerTags.Blocks.STONE).add(key(Blocks.STONE), key(Blocks.COBBLESTONE), key(Blocks.MOSSY_COBBLESTONE));
-    this.tag(TinkerTags.Blocks.GRANITE).add(Blocks.GRANITE);
-    this.tag(TinkerTags.Blocks.DIORITE).add(Blocks.DIORITE);
-    this.tag(TinkerTags.Blocks.ANDESITE).add(Blocks.ANDESITE);
-    this.tag(TinkerTags.Blocks.BLACKSTONE).add(Blocks.BLACKSTONE);
-    this.tag(TinkerTags.Blocks.DEEPSLATE).add(key(Blocks.DEEPSLATE), key(Blocks.COBBLED_DEEPSLATE));
-    this.tag(TinkerTags.Blocks.BASALT).add(Blocks.BASALT);
+    this.appender(TinkerTags.Blocks.STONE).add(key(Blocks.STONE), key(Blocks.COBBLESTONE), key(Blocks.MOSSY_COBBLESTONE));
+    this.appender(TinkerTags.Blocks.GRANITE).add(Blocks.GRANITE);
+    this.appender(TinkerTags.Blocks.DIORITE).add(Blocks.DIORITE);
+    this.appender(TinkerTags.Blocks.ANDESITE).add(Blocks.ANDESITE);
+    this.appender(TinkerTags.Blocks.BLACKSTONE).add(Blocks.BLACKSTONE);
+    this.appender(TinkerTags.Blocks.DEEPSLATE).add(key(Blocks.DEEPSLATE), key(Blocks.COBBLED_DEEPSLATE));
+    this.appender(TinkerTags.Blocks.BASALT).add(Blocks.BASALT);
   }
 
   private void addSmeltery() {
     // seared
-    this.tag(TinkerTags.Blocks.SEARED_BRICKS).add(
+    this.appender(TinkerTags.Blocks.SEARED_BRICKS).add(
       TinkerSmeltery.searedBricks.get(),
       TinkerSmeltery.searedFancyBricks.get(),
       TinkerSmeltery.searedTriangleBricks.get());
-    this.tag(TinkerTags.Blocks.SEARED_BLOCKS)
+    this.appender(TinkerTags.Blocks.SEARED_BLOCKS)
         .add(key(TinkerSmeltery.searedStone.get()), key(TinkerSmeltery.searedCrackedBricks.get()), TinkerSmeltery.searedCobble.get(), TinkerSmeltery.searedPaver.get())
         .addTag(TinkerTags.Blocks.SEARED_BRICKS);
-    this.tag(TinkerTags.Blocks.SMELTERY_BRICKS).addTag(TinkerTags.Blocks.SEARED_BLOCKS);
-    this.tag(BlockTags.WALLS).add(TinkerSmeltery.searedBricks.getWall(), TinkerSmeltery.searedCobble.getWall());
+    this.appender(TinkerTags.Blocks.SMELTERY_BRICKS).addTag(TinkerTags.Blocks.SEARED_BLOCKS);
+    this.appender(BlockTags.WALLS).add(TinkerSmeltery.searedBricks.getWall(), TinkerSmeltery.searedCobble.getWall());
 
     // scorched
-    this.tag(TinkerTags.Blocks.SCORCHED_BLOCKS).add(
+    this.appender(TinkerTags.Blocks.SCORCHED_BLOCKS).add(
       TinkerSmeltery.scorchedStone.get(),
       TinkerSmeltery.polishedScorchedStone.get(),
       TinkerSmeltery.scorchedBricks.get(),
       TinkerSmeltery.scorchedRoad.get(),
       TinkerSmeltery.chiseledScorchedBricks.get());
-    this.tag(TinkerTags.Blocks.FOUNDRY_BRICKS).addTag(TinkerTags.Blocks.SCORCHED_BLOCKS);
-    this.tag(BlockTags.FENCES).add(TinkerSmeltery.scorchedBricks.getFence(), TinkerMaterials.blazewood.getFence(), TinkerMaterials.nahuatl.getFence());
+    this.appender(TinkerTags.Blocks.FOUNDRY_BRICKS).addTag(TinkerTags.Blocks.SCORCHED_BLOCKS);
+    this.appender(BlockTags.FENCES).add(TinkerSmeltery.scorchedBricks.getFence(), TinkerMaterials.blazewood.getFence(), TinkerMaterials.nahuatl.getFence());
 
-    this.tag(TinkerTags.Blocks.CISTERN_CONNECTIONS)
+    this.appender(TinkerTags.Blocks.CISTERN_CONNECTIONS)
         // cannot add channels as it requires a block state property to properly detect, look into a way to fix this later
 .add(key(TinkerSmeltery.searedFaucet.get()), key(TinkerSmeltery.scorchedFaucet.get()));
 
     // tanks
-    var searedTankTagAppender = this.tag(TinkerTags.Blocks.SEARED_TANKS);
+    var searedTankTagAppender = this.appender(TinkerTags.Blocks.SEARED_TANKS);
     TinkerSmeltery.searedTank.values().forEach(searedTankTagAppender::accept);
-    var scorchedTankTagAppender = this.tag(TinkerTags.Blocks.SCORCHED_TANKS);
+    var scorchedTankTagAppender = this.appender(TinkerTags.Blocks.SCORCHED_TANKS);
     TinkerSmeltery.scorchedTank.values().forEach(scorchedTankTagAppender::accept);
 
     // gauges
-    this.tag(MantleTags.Blocks.ATTACHED_GAUGES).add(key(TinkerSmeltery.copperGauge.get()), key(TinkerSmeltery.obsidianGauge.get()));
+    this.appender(MantleTags.Blocks.ATTACHED_GAUGES).add(key(TinkerSmeltery.copperGauge.get()), key(TinkerSmeltery.obsidianGauge.get()));
 
     // structure tags
     // melter supports the heater as a tank
-    this.tag(TinkerTags.Blocks.HEATER_CONTROLLERS)
+    this.appender(TinkerTags.Blocks.HEATER_CONTROLLERS)
 .add(key(TinkerSmeltery.searedMelter.get()), key(TinkerSmeltery.scorchedAlloyer.get()));
-    this.tag(TinkerTags.Blocks.FUEL_TANKS)
+    this.appender(TinkerTags.Blocks.FUEL_TANKS)
         .add(TinkerSmeltery.searedHeater.get())
         .addTag(TinkerTags.Blocks.SEARED_TANKS)
         .addTag(TinkerTags.Blocks.SCORCHED_TANKS);
-    this.tag(TinkerTags.Blocks.SMELTERY_TANKS).addTag(TinkerTags.Blocks.SEARED_TANKS);
-    this.tag(TinkerTags.Blocks.FOUNDRY_TANKS).addTag(TinkerTags.Blocks.SCORCHED_TANKS);
-    this.tag(TinkerTags.Blocks.ALLOYER_TANKS)
+    this.appender(TinkerTags.Blocks.SMELTERY_TANKS).addTag(TinkerTags.Blocks.SEARED_TANKS);
+    this.appender(TinkerTags.Blocks.FOUNDRY_TANKS).addTag(TinkerTags.Blocks.SCORCHED_TANKS);
+    this.appender(TinkerTags.Blocks.ALLOYER_TANKS)
         .add(key(TinkerSmeltery.scorchedAlloyer.get()), key(TinkerSmeltery.searedMelter.get()))
         .addTag(TinkerTags.Blocks.SEARED_TANKS)
         .addTag(TinkerTags.Blocks.SCORCHED_TANKS);
 
     // blocks to ignore like air
-    this.tag(TinkerTags.Blocks.STRUCTURE_AIR).add(key(Blocks.LIGHT), key(TinkerCommons.glowBlock.get()));
+    this.appender(TinkerTags.Blocks.STRUCTURE_AIR).add(key(Blocks.LIGHT), key(TinkerCommons.glowBlock.get()));
 
     // smeltery blocks
     // floor allows any basic seared blocks and all IO blocks
-    this.tag(TinkerTags.Blocks.SMELTERY_FLOOR)
+    this.appender(TinkerTags.Blocks.SMELTERY_FLOOR)
         .addTag(TinkerTags.Blocks.SEARED_BLOCKS)
 .add(key(TinkerSmeltery.searedLamp.get()), key(TinkerSmeltery.searedDrain.get()), key(TinkerSmeltery.searedChute.get()), key(TinkerSmeltery.searedDuct.get()));
     // wall allows seared blocks, tanks, glass, and IO
-    this.tag(TinkerTags.Blocks.SMELTERY_WALL)
+    this.appender(TinkerTags.Blocks.SMELTERY_WALL)
         .addTag(TinkerTags.Blocks.SEARED_BLOCKS)
         .addTag(TinkerTags.Blocks.SMELTERY_TANKS)
         .add(key(TinkerSmeltery.searedGlass.get()), key(TinkerSmeltery.searedSoulGlass.get()), TinkerSmeltery.searedTintedGlass.get(),
              TinkerSmeltery.searedLadder.get(), TinkerSmeltery.searedLamp.get(),
              TinkerSmeltery.searedDrain.get(), TinkerSmeltery.searedChute.get(), TinkerSmeltery.searedDuct.get());
     // smeltery allows any of the three
-    this.tag(TinkerTags.Blocks.SMELTERY)
+    this.appender(TinkerTags.Blocks.SMELTERY)
         .addTag(TinkerTags.Blocks.SMELTERY_WALL)
         .addTag(TinkerTags.Blocks.SMELTERY_FLOOR)
         .addTag(TinkerTags.Blocks.SMELTERY_TANKS);
 
     // foundry blocks
     // floor allows any basic seared blocks and all IO blocks
-    this.tag(TinkerTags.Blocks.FOUNDRY_FLOOR)
+    this.appender(TinkerTags.Blocks.FOUNDRY_FLOOR)
         .addTag(TinkerTags.Blocks.SCORCHED_BLOCKS)
 .add(key(TinkerSmeltery.scorchedLamp.get()), key(TinkerSmeltery.scorchedDrain.get()), key(TinkerSmeltery.scorchedChute.get()), key(TinkerSmeltery.scorchedDuct.get()));
     // wall allows seared blocks, tanks, glass, and IO
-    this.tag(TinkerTags.Blocks.FOUNDRY_WALL)
+    this.appender(TinkerTags.Blocks.FOUNDRY_WALL)
         .addTag(TinkerTags.Blocks.SCORCHED_BLOCKS)
         .addTag(TinkerTags.Blocks.FOUNDRY_TANKS)
         .add(key(TinkerSmeltery.scorchedGlass.get()), key(TinkerSmeltery.scorchedSoulGlass.get()), TinkerSmeltery.scorchedTintedGlass.get(),
              TinkerSmeltery.scorchedLadder.get(), TinkerSmeltery.scorchedLamp.get(),
              TinkerSmeltery.scorchedDrain.get(), TinkerSmeltery.scorchedChute.get(), TinkerSmeltery.scorchedDuct.get());
     // foundry allows any of the three
-    this.tag(TinkerTags.Blocks.FOUNDRY)
+    this.appender(TinkerTags.Blocks.FOUNDRY)
         .addTag(TinkerTags.Blocks.FOUNDRY_WALL)
         .addTag(TinkerTags.Blocks.FOUNDRY_FLOOR)
         .addTag(TinkerTags.Blocks.FOUNDRY_TANKS);
 
     // climb seared ladder
-    this.tag(BlockTags.CLIMBABLE).add(key(TinkerSmeltery.searedLadder.get()), key(TinkerSmeltery.scorchedLadder.get()));
-    this.tag(BlockTags.DRAGON_IMMUNE).add(key(TinkerCommons.obsidianPane.get()));
+    this.appender(BlockTags.CLIMBABLE).add(key(TinkerSmeltery.searedLadder.get()), key(TinkerSmeltery.scorchedLadder.get()));
+    this.appender(BlockTags.DRAGON_IMMUNE).add(key(TinkerCommons.obsidianPane.get()));
   }
 
   private void addFluids() {
-    this.tag(BlockTags.STRIDER_WARM_BLOCKS).add(TinkerFluids.magma.getBlock(), TinkerFluids.blazingBlood.getBlock());
+    this.appender(BlockTags.STRIDER_WARM_BLOCKS).add(TinkerFluids.magma.getBlock(), TinkerFluids.blazingBlood.getBlock());
   }
 
   private void addHarvest() {
@@ -473,8 +475,8 @@ public class BlockTagProvider extends TagsProvider<Block> {
     tagBlocks(MINEABLE_WITH_PICKAXE, NEEDS_DIAMOND_TOOL, TinkerCommons.obsidianPane);
     tagBlocks(MINEABLE_WITH_PICKAXE, NEEDS_STONE_TOOL, TinkerCommons.ironPlatform);
     tagBlocks(MINEABLE_WITH_PICKAXE, NEEDS_IRON_TOOL, TinkerCommons.goldBars, TinkerCommons.goldPlatform, TinkerCommons.cobaltPlatform);
-    this.tag(MINEABLE_WITH_PICKAXE).addTag(TinkerTags.Blocks.COPPER_PLATFORMS);
-    this.tag(NEEDS_STONE_TOOL).addTag(TinkerTags.Blocks.COPPER_PLATFORMS);
+    this.appender(MINEABLE_WITH_PICKAXE).addTag(TinkerTags.Blocks.COPPER_PLATFORMS);
+    this.appender(NEEDS_STONE_TOOL).addTag(TinkerTags.Blocks.COPPER_PLATFORMS);
 
     // materials
     tagBlocks(MINEABLE_WITH_AXE, NEEDS_IRON_TOOL, TinkerMaterials.blazewood);
@@ -492,7 +494,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
     TinkerWorld.slimeDirt.forEach((type, block) -> {
       TagKey<Block> tag = harvestTag(type.getHarvestTier());
       if (tag != null) {
-        this.tag(tag).add(block);
+        this.appender(tag).add(block);
       }
     });
     for (DirtType dirt : DirtType.values()) {
@@ -506,7 +508,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
         ToolMaterial tier = dirtLevel == grassLevel ? (tierRank(dirtTier) >= tierRank(grassTier) ? dirtTier : grassTier) : (dirtLevel > grassLevel ? dirtTier : grassTier);
         TagKey<Block> tag = harvestTag(tier);
         if (tag != null) {
-          this.tag(tag).add(TinkerWorld.slimeGrass.get(dirt).get(grass));
+          this.appender(tag).add(TinkerWorld.slimeGrass.get(dirt).get(grass));
         }
       }
     }
@@ -553,31 +555,31 @@ public class BlockTagProvider extends TagsProvider<Block> {
 
     // custom tool harvest
     // mattock works on all shovel and natural axe
-    tag(TinkerTags.Blocks.MINABLE_WITH_MATTOCK).addTags(MINEABLE_WITH_SHOVEL, BlockTags.LOGS).add(
+    appender(TinkerTags.Blocks.MINABLE_WITH_MATTOCK).addTags(MINEABLE_WITH_SHOVEL, BlockTags.LOGS).add(
       Blocks.AZALEA, Blocks.BAMBOO, Blocks.GLOW_LICHEN, Blocks.VINE,
       Blocks.BEE_NEST, Blocks.BEEHIVE,
       Blocks.CARVED_PUMPKIN, Blocks.JACK_O_LANTERN, Blocks.PUMPKIN,
       Blocks.CHORUS_FLOWER, Blocks.CHORUS_PLANT, Blocks.COCOA,
       Blocks.BROWN_MUSHROOM_BLOCK, Blocks.MUSHROOM_STEM, Blocks.RED_MUSHROOM_BLOCK);
     // pickadze is shovel or pickaxe
-    tag(TinkerTags.Blocks.MINABLE_WITH_PICKADZE).addTags(MINEABLE_WITH_SHOVEL, MINEABLE_WITH_PICKAXE);
+    appender(TinkerTags.Blocks.MINABLE_WITH_PICKADZE).addTags(MINEABLE_WITH_SHOVEL, MINEABLE_WITH_PICKAXE);
     // hand axe has a leaf bonus
-    tag(TinkerTags.Blocks.MINABLE_WITH_HAND_AXE).addTags(MINEABLE_WITH_AXE, BlockTags.LEAVES);
+    appender(TinkerTags.Blocks.MINABLE_WITH_HAND_AXE).addTags(MINEABLE_WITH_AXE, BlockTags.LEAVES);
     // scythe/kama does hoe or shear blocks
-    tag(TinkerTags.Blocks.MINABLE_WITH_SHEARS)
+    appender(TinkerTags.Blocks.MINABLE_WITH_SHEARS)
       .add(Blocks.AZALEA, Blocks.COBWEB, Blocks.DRIED_KELP_BLOCK, Blocks.GLOW_LICHEN, Blocks.LILY_PAD, Blocks.REDSTONE_WIRE, Blocks.HANGING_ROOTS,
            Blocks.TRIPWIRE, Blocks.TWISTING_VINES_PLANT, Blocks.TWISTING_VINES, Blocks.VINE, Blocks.WEEPING_VINES_PLANT, Blocks.WEEPING_VINES)
       .addTags(BlockTags.CAVE_VINES, BlockTags.LEAVES, BlockTags.WOOL, SAPLINGS, BlockTags.FLOWERS, BlockTags.CORAL_PLANTS);
     // scythe/kama does hoe or shear blocks
-    tag(TinkerTags.Blocks.MINABLE_WITH_SCYTHE)
+    appender(TinkerTags.Blocks.MINABLE_WITH_SCYTHE)
       .add(Blocks.KELP, Blocks.KELP_PLANT, Blocks.NETHER_WART, Blocks.SMALL_DRIPLEAF, Blocks.SUGAR_CANE)
       .addTags(MINEABLE_WITH_HOE, TinkerTags.Blocks.MINABLE_WITH_SHEARS, TinkerTags.Blocks.MINABLE_WITH_SWORD, BlockTags.CROPS)
       // added by sword effective tag
       .remove(Blocks.PUMPKIN, Blocks.CARVED_PUMPKIN, Blocks.MELON);
     // sword list is filled to best ability, but will be a bit inexact as vanilla uses materials, hopefully putting this tag under forge will get people to tag their blocks
-    tag(TinkerTags.Blocks.MINABLE_WITH_SWORD).add(Blocks.COBWEB, Blocks.MOSS_BLOCK).addTags(BlockTags.SWORD_EFFICIENT);
+    appender(TinkerTags.Blocks.MINABLE_WITH_SWORD).add(Blocks.COBWEB, Blocks.MOSS_BLOCK).addTags(BlockTags.SWORD_EFFICIENT);
     // dagger does hoe or sword blocks
-    tag(TinkerTags.Blocks.MINABLE_WITH_DAGGER).addTags(MINEABLE_WITH_HOE, TinkerTags.Blocks.MINABLE_WITH_SWORD, Tags.Blocks.GLASS_BLOCKS, Tags.Blocks.GLASS_PANES)
+    appender(TinkerTags.Blocks.MINABLE_WITH_DAGGER).addTags(MINEABLE_WITH_HOE, TinkerTags.Blocks.MINABLE_WITH_SWORD, Tags.Blocks.GLASS_BLOCKS, Tags.Blocks.GLASS_PANES)
       .add(Blocks.GLOWSTONE, Blocks.REDSTONE_LAMP, Blocks.SEA_LANTERN, Blocks.BEACON);
 
     // melting pan blacklist, basically anything that feels gross due to unsupported melting recipe
@@ -585,7 +587,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
     tagBlocks(MINEABLE_MELTING_BLACKLIST, TinkerSmeltery.searedTank, TinkerSmeltery.scorchedTank);
 
     // copy of blocks list from FlowingFluid#canHoldFLuid
-    tag(UNREPLACABLE_BY_LIQUID).addTags(BlockTags.SIGNS, BlockTags.DOORS).add(Blocks.LADDER, Blocks.SUGAR_CANE, Blocks.BUBBLE_COLUMN, Blocks.NETHER_PORTAL, Blocks.END_PORTAL, Blocks.END_GATEWAY, Blocks.STRUCTURE_VOID);
+    appender(UNREPLACABLE_BY_LIQUID).addTags(BlockTags.SIGNS, BlockTags.DOORS).add(Blocks.LADDER, Blocks.SUGAR_CANE, Blocks.BUBBLE_COLUMN, Blocks.NETHER_PORTAL, Blocks.END_PORTAL, Blocks.END_GATEWAY, Blocks.STRUCTURE_VOID);
   }
 
   @Override
@@ -596,7 +598,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
   /** Applies a tag to a set of suppliers */
   @SafeVarargs
   private void tagBlocks(TagKey<Block> tag, Supplier<? extends Block>... blocks) {
-    var appender = this.tag(tag);
+    var appender = this.appender(tag);
     for (Supplier<? extends Block> block : blocks) {
       appender.add(key(block.get()));
     }
@@ -604,7 +606,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
 
   /** Applies a tag to a set of suppliers */
   private void tagBlocks(TagKey<Block> tag, GeodeItemObject... blocks) {
-    var appender = this.tag(tag);
+    var appender = this.appender(tag);
     for (GeodeItemObject geode : blocks) {
       appender.add(key(geode.getBlock()));
       appender.add(key(geode.getBudding()));
@@ -624,7 +626,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
   /** Applies a tag to a set of blocks */
   @SafeVarargs
   private void tagBlocks(TagKey<Block> tag, EnumObject<?,? extends Block>... blocks) {
-    var appender = this.tag(tag);
+    var appender = this.appender(tag);
     for (EnumObject<?,? extends Block> block : blocks) {
       block.forEach(b -> appender.add(b));
     }
@@ -639,7 +641,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
 
   /** Applies a set of tags to a block */
   private void tagBlocks(TagKey<Block> tag, BuildingBlockObject... blocks) {
-    var appender = this.tag(tag);
+    var appender = this.appender(tag);
     for (BuildingBlockObject block : blocks) {
       block.values().forEach(appender::accept);
     }
@@ -656,8 +658,8 @@ public class BlockTagProvider extends TagsProvider<Block> {
   @SuppressWarnings("SameParameterValue")
   private void tagLogs(TagKey<Block> tag1, TagKey<Block> tag2, WoodBlockObject... blocks) {
     for (WoodBlockObject block : blocks) {
-      tag(tag1).add(block.getLog(), block.getWood());
-      tag(tag2).add(block.getLog(), block.getWood());
+      appender(tag1).add(block.getLog(), block.getWood());
+      appender(tag2).add(block.getLog(), block.getWood());
     }
   }
 
@@ -673,9 +675,9 @@ public class BlockTagProvider extends TagsProvider<Block> {
         block.getSign(), block.getWallSign(), block.getHangingSign(), block.getWallHangingSign()
       };
       if (remove) {
-        tag(tag).remove(block.get(), update);
+        appender(tag).remove(block.get(), update);
       } else {
-        tag(tag).add(block.get()).add(update);
+        appender(tag).add(block.get()).add(update);
       }
     }
   }
@@ -690,11 +692,11 @@ public class BlockTagProvider extends TagsProvider<Block> {
    * @param metal  Metal object
    */
   private void addMetalTags(MetalItemObject metal, boolean beacon) {
-    this.tag(metal.getBlockTag()).add(key(metal.get()));
+    this.appender(metal.getBlockTag()).add(key(metal.get()));
     if (beacon) {
-      this.tag(BlockTags.BEACON_BASE_BLOCKS).addTag(metal.getBlockTag());
+      this.appender(BlockTags.BEACON_BASE_BLOCKS).addTag(metal.getBlockTag());
     }
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks"))).addTag(metal.getBlockTag());
+    this.appender(BlockTags.create(Identifier.parse("c:storage_blocks"))).addTag(metal.getBlockTag());
   }
 
   /** Adds tags for a glass item object */
@@ -703,11 +705,11 @@ public class BlockTagProvider extends TagsProvider<Block> {
       parentTag.add(block);
       legacyTag.add(block);
       String colorName = color.getSerializedName();
-      this.tag(Tags.Blocks.DYED).add(block);
-      this.tag(BlockTags.create(commonResource("dyed/" + colorName))).add(block);
-      this.tag(BlockTags.create(commonResource(modernPrefix + colorName))).add(block);
+      this.appender(Tags.Blocks.DYED).add(block);
+      this.appender(BlockTags.create(commonResource("dyed/" + colorName))).add(block);
+      this.appender(BlockTags.create(commonResource(modernPrefix + colorName))).add(block);
       if (!modernPrefix.equals(legacyPrefix)) {
-        this.tag(BlockTags.create(commonResource(legacyPrefix + colorName))).add(block);
+        this.appender(BlockTags.create(commonResource(legacyPrefix + colorName))).add(block);
       }
     });
   }
@@ -715,36 +717,36 @@ public class BlockTagProvider extends TagsProvider<Block> {
   /** Adds all tags relevant to the given wood object */
   private void addWoodTags(WoodBlockObject object, boolean doesBurn) {
     // planks, handled by slimy planks tag
-    //this.tag(BlockTags.PLANKS).add(key(object.get()));
-    this.tag(BlockTags.WOODEN_SLABS).add(key(object.getSlab()));
-    this.tag(BlockTags.WOODEN_STAIRS).add(key(object.getStairs()));
+    //this.appender(BlockTags.PLANKS).add(key(object.get()));
+    this.appender(BlockTags.WOODEN_SLABS).add(key(object.getSlab()));
+    this.appender(BlockTags.WOODEN_STAIRS).add(key(object.getStairs()));
     // logs
-    this.tag(object.getLogBlockTag()).add(object.getLog(), object.getStrippedLog(), object.getWood(), object.getStrippedWood());
+    this.appender(object.getLogBlockTag()).add(object.getLog(), object.getStrippedLog(), object.getWood(), object.getStrippedWood());
 
     // doors
-    this.tag(BlockTags.WOODEN_FENCES).add(key(object.getFence()));
-    this.tag(BlockTags.create(Identifier.parse("c:fences/wooden"))).add(key(object.getFence()));
-    this.tag(BlockTags.FENCE_GATES).add(key(object.getFenceGate()));
-    this.tag(BlockTags.create(Identifier.parse("c:fence_gates/wooden"))).add(key(object.getFenceGate()));
-    this.tag(BlockTags.WOODEN_DOORS).add(key(object.getDoor()));
-    this.tag(BlockTags.WOODEN_TRAPDOORS).add(key(object.getTrapdoor()));
+    this.appender(BlockTags.WOODEN_FENCES).add(key(object.getFence()));
+    this.appender(BlockTags.create(Identifier.parse("c:fences/wooden"))).add(key(object.getFence()));
+    this.appender(BlockTags.FENCE_GATES).add(key(object.getFenceGate()));
+    this.appender(BlockTags.create(Identifier.parse("c:fence_gates/wooden"))).add(key(object.getFenceGate()));
+    this.appender(BlockTags.WOODEN_DOORS).add(key(object.getDoor()));
+    this.appender(BlockTags.WOODEN_TRAPDOORS).add(key(object.getTrapdoor()));
     // redstone
-    this.tag(BlockTags.WOODEN_BUTTONS).add(key(object.getButton()));
-    this.tag(BlockTags.WOODEN_PRESSURE_PLATES).add(key(object.getPressurePlate()));
+    this.appender(BlockTags.WOODEN_BUTTONS).add(key(object.getButton()));
+    this.appender(BlockTags.WOODEN_PRESSURE_PLATES).add(key(object.getPressurePlate()));
 
     if (doesBurn) {
       // regular logs is handled by slimy logs tag
-      this.tag(BlockTags.LOGS_THAT_BURN).addTag(object.getLogBlockTag());
+      this.appender(LOGS_THAT_BURN).addTag(object.getLogBlockTag());
     }
 
     // signs
-    this.tag(BlockTags.STANDING_SIGNS).add(key(object.getSign()));
-    this.tag(BlockTags.WALL_SIGNS).add(key(object.getWallSign()));
-    this.tag(BlockTags.CEILING_HANGING_SIGNS).add(key(object.getHangingSign()));
-    this.tag(BlockTags.WALL_HANGING_SIGNS).add(key(object.getWallHangingSign()));
+    this.appender(BlockTags.STANDING_SIGNS).add(key(object.getSign()));
+    this.appender(BlockTags.WALL_SIGNS).add(key(object.getWallSign()));
+    this.appender(BlockTags.CEILING_HANGING_SIGNS).add(key(object.getHangingSign()));
+    this.appender(BlockTags.WALL_HANGING_SIGNS).add(key(object.getWallHangingSign()));
   }
 
-    private BlockTagAppender tag(TagKey<Block> key) {
+    private BlockTagAppender appender(TagKey<Block> key) {
     return new BlockTagAppender(TagAppender.forBuilder(getOrCreateRawBuilder(key)));
   }
 

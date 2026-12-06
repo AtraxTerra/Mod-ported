@@ -51,7 +51,7 @@ public class CommonsClientEvents extends ClientEventBase {
    */
   public static Font unicodeFontRender() {
     if (unicodeRenderer == null) {
-      unicodeRenderer = fontOverSet(Minecraft.getInstance().font, Minecraft.UNIFORM_FONT);
+      unicodeRenderer = fontOverSet(Minecraft.getInstance().font, net.minecraft.resources.Identifier.withDefaultNamespace("uniform"));
     }
     return unicodeRenderer;
   }

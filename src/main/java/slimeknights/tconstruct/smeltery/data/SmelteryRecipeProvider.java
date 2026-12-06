@@ -1741,7 +1741,7 @@ public class SmelteryRecipeProvider extends BaseRecipeProvider implements ISmelt
                                    Blocks.CUT_COPPER_SLAB.waxed().unaffected(), Blocks.CUT_COPPER_SLAB.waxed().exposed(), Blocks.CUT_COPPER_SLAB.waxed().weathered(), Blocks.CUT_COPPER_SLAB.waxed().oxidized()),
                                  TinkerFluids.moltenCopper, FluidValues.NUGGET * 10)
                         .save(consumer, recipeKey(location(metalFolder + "copper/cut_slab")));
-    MeltingRecipeBuilder.melting(Ingredient.of(Blocks.LIGHTNING_ROD), TinkerFluids.moltenCopper, FluidValues.INGOT * 3)
+    MeltingRecipeBuilder.melting(Ingredient.of(Blocks.LIGHTNING_ROD.asList().toArray(new net.minecraft.world.level.block.Block[0])), TinkerFluids.moltenCopper, FluidValues.INGOT * 3)
                         .save(consumer, recipeKey(location(metalFolder + "copper/lightning_rod")));
     MeltingRecipeBuilder.melting(LegacyIngredientType.ofTag(TinkerTags.Items.COPPER_PLATFORMS), TinkerFluids.moltenCopper, FluidValues.NUGGET * 10)
                         .save(consumer, recipeKey(location(metalFolder + "copper/platform")));

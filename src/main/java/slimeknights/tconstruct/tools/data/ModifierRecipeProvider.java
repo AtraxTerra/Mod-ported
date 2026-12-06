@@ -537,7 +537,7 @@ public class ModifierRecipeProvider extends BaseRecipeProvider {
                          .save(consumer, prefix(ModifierIds.padded, upgradeFolder));
     ModifierRecipeBuilder.modifier(TinkerModifiers.severing)
                          .addInput(TinkerTags.Items.WITHER_BONES)
-                         .addInput(Items.LIGHTNING_ROD)
+                         .addInput(Items.LIGHTNING_ROD.weathering().unaffected())
                          .addInput(TinkerTags.Items.WITHER_BONES)
                          .addInput(Items.TNT)
                          .setMaxLevel(3) // max +25% head drop chance, combine with +15% chance from luck
@@ -1539,11 +1539,11 @@ public class ModifierRecipeProvider extends BaseRecipeProvider {
                          .saveSalvage(consumer, prefix(ModifierIds.autosmelt, abilitySalvage))
                          .save(consumer, prefix(ModifierIds.autosmelt, abilityFolder));
     ModifierRecipeBuilder.modifier(ModifierIds.channeling)
-      .addInput(Blocks.LIGHTNING_ROD)
+      .addInput(Blocks.LIGHTNING_ROD.weathering().unaffected())
       .addInput(Blocks.CREEPER_HEAD)
-      .addInput(Blocks.LIGHTNING_ROD)
-      .addInput(Blocks.LIGHTNING_ROD)
-      .addInput(Blocks.LIGHTNING_ROD)
+      .addInput(Blocks.LIGHTNING_ROD.weathering().unaffected())
+      .addInput(Blocks.LIGHTNING_ROD.weathering().unaffected())
+      .addInput(Blocks.LIGHTNING_ROD.weathering().unaffected())
       .setMaxLevel(1).checkTraitLevel()
       .setSlots(SlotType.ABILITY, 1)
       .setTools(CompoundIngredient.of(meleeWeapons, tagIngredient(TinkerTags.Items.FISHING_RODS)))

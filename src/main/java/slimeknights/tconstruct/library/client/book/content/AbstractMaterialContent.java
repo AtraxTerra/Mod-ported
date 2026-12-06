@@ -483,7 +483,7 @@ public abstract class AbstractMaterialContent extends PageContent {
   protected void addDescription(int x, int y, List<BookElement> list) {
     // inspirational quote, or boring description text
     String textKey = getTextKey(materialVariant.getMaterialId());
-    if (I18n.exists(textKey)) {
+    if (net.minecraft.locale.Language.getInstance().has(textKey)) {
       // using forge instead of I18n.format as that prevents % from being interpreted as a format key
       String translated = I18n.get(textKey);
       if (!detailed ) {
