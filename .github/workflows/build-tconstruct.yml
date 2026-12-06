@@ -136,6 +136,54 @@ jobs:
       - name: Build jar
         run: ./gradlew jar -Pmantle_libs=deps/mantle/build/libs --console=plain
 
+      # Gate 2: the dedicated server must reach "Done" with no mixin APPLY failure. It also lists
+      # datapack load errors, which a 26.1 -> 26.2 port surfaces in waves. Report-only for now.
+      - name: Boot the dedicated server
+        id: server_boot
+        continue-on-error: true
+        shell: bash
+        env:
+          GRADLE_EXTRA: -Pmantle_libs=deps/mantle/build/libs
+        run: |
+          chmod +x tools/boot-test.sh
+          tools/boot-test.sh 900
+
+      # Gates 4 and 5: client mixins and the bake gate, on Xvfb with Mesa's software OpenGL.
+      - name: Install Xvfb and software OpenGL
+        if: always() && steps.compile.outcome == 'success'
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-utils
+          xvfb-run -a glxinfo -B | grep -E "OpenGL (renderer|core profile version)" || true
+
+      - name: Boot the client (headless)
+        id: client_boot
+        if: always() && steps.compile.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        env:
+          GRADLE_EXTRA: -Pmantle_libs=deps/mantle/build/libs
+        run: |
+          chmod +x tools/client-boot-test.sh
+          mkdir -p boot-logs
+          cp run/logs/latest.log boot-logs/server-latest.log 2>/dev/null || true
+          cp boot-test.log boot-logs/ 2>/dev/null || true
+          xvfb-run -a -s "-screen 0 1280x720x24" tools/client-boot-test.sh 1500 45
+
+      - name: Upload boot logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tconstruct-boot-logs-${{ github.sha }}
+          path: |
+            boot-logs/
+            client-boot-test.log
+            run/logs/latest.log
+            run/crash-reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload jars
         if: always()
         uses: actions/upload-artifact@v4
