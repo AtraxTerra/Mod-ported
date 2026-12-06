@@ -22,7 +22,7 @@ public class MenuTypeTagProvider extends BuiltinRegistryTagProvider<MenuType<?>>
 
   @Override
   protected void addTags(Provider provider) {
-    tag(MantleTags.MenuTypes.REPLACEABLE).add(
+    values(MantleTags.MenuTypes.REPLACEABLE).add(
       // tool inventory allows really nice switching behavior
       TinkerTools.toolContainer.get(),
       TinkerTables.tinkerChestContainer.get(), TinkerSmeltery.singleItemContainer.get(),
