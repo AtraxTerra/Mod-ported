@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
@@ -52,44 +51,6 @@ public class RenderingHelper {
 
 
   /* Items */
-
-  /**
-   * Renders a single item in a TESR
-   * @param matrices    Matrix stack inst ance
-   * @param buffer      Buffer instance
-   * @param item        Item to render
-   * @param renderItem  Render item for render information
-   * @param light       Model light
-   */
-  public static void renderItem(PoseStack matrices, MultiBufferSource buffer, ItemStack item, RenderItem renderItem, int light) {
-    // if the item says skip, skip
-    if (renderItem.isHidden()) return;
-    // if no stack, skip
-    if (item.isEmpty()) return;
-
-    // start rendering
-    matrices.pushPose();
-    Vector3f center = renderItem.getCenterScaled();
-    matrices.translate(center.x(), center.y(), center.z());
-
-    // scale
-    float scale = renderItem.getSizeScaled();
-    matrices.scale(scale, scale, scale);
-
-    // rotate X, then Y
-    float x = renderItem.getX();
-    if (x != 0) {
-      matrices.mulPose(Axis.XP.rotationDegrees(x));
-    }
-    float y = renderItem.getY();
-    if (y != 0) {
-      matrices.mulPose(Axis.YP.rotationDegrees(y));
-    }
-
-    // render the actual item
-    // Item rendering is submitted through render states in Minecraft 26.1; callers should use the ItemStackRenderState overload.
-    matrices.popPose();
-  }
 
   /**
    * Renders a single item in a TESR using Minecraft 26.1 render state
