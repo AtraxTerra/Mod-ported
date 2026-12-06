@@ -188,20 +188,26 @@ jobs:
       - name: Build jar
         run: ./gradlew jar -Pmantle_libs=deps/mantle/build/libs --console=plain
 
-      # The Paladium compat metals light up on DoHy's common tags: the dev runs get DoHy's published
-      # jar in run/mods (it needs nothing but NeoForge). NTM NEXT is not fetched: its metals are checked
-      # by a second boot that forces the integration materials on.
-      - name: Fetch DoHy for the compat test
+      # The compat metals light up on their mods' common tags: the dev runs get DoHy's published jar and the
+      # NTM NEXT the server runs (with CrankShaft, its one required library) in run/mods.
+      - name: Fetch DoHy and NTM NEXT for the compat test
         shell: bash
         run: |
           mkdir -p run/mods
-          if curl -fsSL -o run/mods/berskar.jar \
-               "https://github.com/AtraxTerra/DoHy-mod-/raw/jar-out/berskar-0.1.0%2Bmc26.2.jar"; then
-            ls -l run/mods
-          else
-            rm -f run/mods/berskar.jar
-            echo "::warning::DoHy jar not downloaded: the Paladium metals stay hidden in this run"
-          fi
+          fetch() {
+            if curl -fsSL -o "run/mods/$1" "$2" && unzip -tq "run/mods/$1" > /dev/null 2>&1; then
+              echo "$1: ok"
+            else
+              rm -f "run/mods/$1"
+              echo "::warning::$1 not downloaded"
+            fi
+          }
+          fetch berskar.jar "https://github.com/AtraxTerra/DoHy-mod-/raw/jar-out/berskar-0.1.0%2Bmc26.2.jar"
+          # the versions on the server (CurseForge files 9690058 and 9690013)
+          fetch hbm-neoforge-1.0.5-mc26.2.jar "https://edge.forgecdn.net/files/9690/58/hbm-neoforge-1.0.5-mc26.2.jar"
+          fetch crankshaft-neoforge-1.7.1-mc26.2.jar \
+            "https://edge.forgecdn.net/files/9690/13/crankshaft-neoforge-1.7.1-mc26.2.jar"
+          ls -l run/mods
 
       # Gate 2: the dedicated server must reach "Done" with no mixin APPLY failure. It also lists
       # datapack load errors, which a 26.1 -> 26.2 port surfaces in waves. Report-only for now.
@@ -215,9 +221,9 @@ jobs:
           chmod +x tools/boot-test.sh tools/compat-check.sh
           tools/boot-test.sh 900
 
-      # The server answers "/tconstruct materials stats" over RCON for a loaded material only. With DoHy and
-      # the option off, the Paladium metals must load (DoHy's tags) and the NTM ones stay out (no NTM).
-      - name: Compat materials with DoHy, NTM absent
+      # The server answers "/tconstruct materials stats" over RCON for a loaded material only. With the option
+      # off, a Paladium metal loads only through DoHy's tags and an NTM one only through NTM's.
+      - name: Compat materials with DoHy and NTM NEXT
         if: always() && steps.compile.outcome == 'success'
         continue-on-error: true
         shell: bash
@@ -225,28 +231,14 @@ jobs:
           GRADLE_EXTRA: -Pmantle_libs=deps/mantle/build/libs
         run: |
           mkdir -p boot-logs
-          cp boot-test.log boot-logs/server-dohy.log 2>/dev/null || true
-          tools/compat-check.sh \
-            "tconstruct:paladium tconstruct:green_paladium tconstruct:titane tconstruct:paladium_amethyst tconstruct:endium" \
-            "tconstruct:titanium tconstruct:desh tconstruct:dura_steel tconstruct:starmetal tconstruct:combine_steel tconstruct:schrabidium" \
-            "Compat materials: DoHy present, NTM absent"
-          cp compat-boot.log boot-logs/compat-dohy.log 2>/dev/null || true
-
-      # Forced on, every integration material loads: that checks the NTM metals' stats and traits without NTM.
-      - name: Compat materials forced on
-        if: always() && steps.compile.outcome == 'success'
-        continue-on-error: true
-        shell: bash
-        env:
-          GRADLE_EXTRA: -Pmantle_libs=deps/mantle/build/libs
-        run: |
-          sed -i 's/forceIntegrationMaterials = false/forceIntegrationMaterials = true/' run/config/tconstruct-common.toml
-          grep -n "forceIntegrationMaterials" run/config/tconstruct-common.toml
-          tools/compat-check.sh \
-            "tconstruct:paladium tconstruct:green_paladium tconstruct:titane tconstruct:paladium_amethyst tconstruct:endium tconstruct:titanium tconstruct:desh tconstruct:dura_steel tconstruct:starmetal tconstruct:combine_steel tconstruct:schrabidium" \
-            "" "Compat materials: all forced on (the NTM metals' stats and traits, without NTM)"
-          cp compat-boot.log boot-logs/compat-forced.log 2>/dev/null || true
-          sed -i 's/forceIntegrationMaterials = true/forceIntegrationMaterials = false/' run/config/tconstruct-common.toml
+          cp boot-test.log boot-logs/server.log 2>/dev/null || true
+          pala="tconstruct:paladium tconstruct:green_paladium tconstruct:titane tconstruct:paladium_amethyst tconstruct:endium"
+          ntm="tconstruct:titanium tconstruct:desh tconstruct:dura_steel tconstruct:starmetal tconstruct:combine_steel tconstruct:schrabidium"
+          loaded=""; absent=""
+          if ls run/mods/berskar.jar > /dev/null 2>&1; then loaded="$pala"; else absent="$pala"; fi
+          if ls run/mods/hbm-*.jar > /dev/null 2>&1; then loaded="$loaded $ntm"; else absent="$absent $ntm"; fi
+          tools/compat-check.sh "$loaded" "$absent" "Compat materials: with the mods in run/mods, option off"
+          cp compat-boot.log boot-logs/compat.log 2>/dev/null || true
 
       # Gates 4 and 5: client mixins and the bake gate, on Xvfb with Mesa's software OpenGL.
       - name: Install Xvfb and software OpenGL
