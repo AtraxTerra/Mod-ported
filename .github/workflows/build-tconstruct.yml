@@ -91,9 +91,9 @@ jobs:
           }
           GRADLE
           # A first port wave with Lombok can leave javac busy for long after it printed its errors:
-          # the errors are what matters, so the compile gets 12 minutes.
+          # the errors are what matters, so the compile gets 7 minutes.
           set -o pipefail
-          timeout 720 ./gradlew --init-script ci-maxerrs.gradle clean compileJava -Pmantle_libs=deps/mantle/build/libs \
+          timeout 420 ./gradlew --init-script ci-maxerrs.gradle clean compileJava -Pmantle_libs=deps/mantle/build/libs \
             --console=plain 2>&1 | tee compile.log
 
       - name: Summarise compile errors

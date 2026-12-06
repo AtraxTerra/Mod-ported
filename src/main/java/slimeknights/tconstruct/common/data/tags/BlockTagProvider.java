@@ -799,9 +799,9 @@ public class BlockTagProvider extends TagsProvider<Block> {
     return 0;
   }
   private static final class BlockTagAppender implements Consumer<Block> {
-    private final TagAppender<ResourceKey<Block>, Block> delegate;
+    private final TagAppender<Block> delegate;
 
-    private BlockTagAppender(TagAppender<ResourceKey<Block>, Block> delegate) {
+    private BlockTagAppender(TagAppender<Block> delegate) {
       this.delegate = delegate;
     }
 

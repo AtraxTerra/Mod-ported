@@ -133,7 +133,7 @@ import static slimeknights.tconstruct.common.TinkerTags.Items.WORN_ARMOR;
 public class ItemTagProvider extends TagsProvider<Item> {
   /** Twlight forest uncrafting table blacklist */
   private static final TagKey<Item> BANNED_UNCRAFTABLE = ItemTags.create(Identifier.fromNamespaceAndPath("twilightforest", "banned_uncraftables"));
-  private final Function<Identifier, TagAppender<ResourceKey<Item>, Item>> MAKE_TAG = identifier -> rawTag(ItemTags.create(identifier));
+  private final Function<Identifier, TagAppender<Item>> MAKE_TAG = identifier -> rawTag(ItemTags.create(identifier));
   private final CompletableFuture<TagsProvider.TagLookup<Block>> blockTags;
 
   public ItemTagProvider(PackOutput output, CompletableFuture<Provider> lookupProvider, CompletableFuture<TagsProvider.TagLookup<Block>> blockTags) {
@@ -890,7 +890,7 @@ public class ItemTagProvider extends TagsProvider<Item> {
     return new ItemTagAppender(rawTag(key));
   }
 
-  private TagAppender<ResourceKey<Item>, Item> rawTag(TagKey<Item> key) {
+  private TagAppender<Item> rawTag(TagKey<Item> key) {
     return TagAppender.forBuilder(getOrCreateRawBuilder(key));
   }
 
@@ -907,9 +907,9 @@ public class ItemTagProvider extends TagsProvider<Item> {
   }
 
   private static final class ItemTagAppender implements Consumer<Item> {
-    private final TagAppender<ResourceKey<Item>, Item> delegate;
+    private final TagAppender<Item> delegate;
 
-    private ItemTagAppender(TagAppender<ResourceKey<Item>, Item> delegate) {
+    private ItemTagAppender(TagAppender<Item> delegate) {
       this.delegate = delegate;
     }
 
