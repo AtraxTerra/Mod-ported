@@ -123,6 +123,8 @@ idea {
 
 apply from: 'fix_models.gradle'
 
+def mantleDir = findProperty('mantle_dir') ?: '../Mantle'
+
 neoForge {
     version = project.neoforge_version
 
@@ -182,13 +184,14 @@ neoForge {
             programArgument '--nogui'
         }
 
+        // -Pmantle_dir=<dir> (CI: deps/mantle), else ../Mantle: Mantle's resources count as existing files
         data {
             serverData()
-            programArguments.addAll '--mod', 'tconstruct', '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file('../Mantle/src/main/resources/').getAbsolutePath(), '--existing', file('../Mantle/src/generated/resources/').getAbsolutePath()
+            programArguments.addAll '--mod', 'tconstruct', '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file("${mantleDir}/src/main/resources/").getAbsolutePath(), '--existing', file("${mantleDir}/src/generated/resources/").getAbsolutePath()
         }
         clientData {
             clientData()
-            programArguments.addAll '--mod', 'tconstruct', '--all', '--output', file('src/generated/client/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file('../Mantle/src/main/resources/').getAbsolutePath(), '--existing', file('../Mantle/src/generated/resources/').getAbsolutePath()
+            programArguments.addAll '--mod', 'tconstruct', '--all', '--output', file('src/generated/client/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file("${mantleDir}/src/main/resources/").getAbsolutePath(), '--existing', file("${mantleDir}/src/generated/resources/").getAbsolutePath()
         }
     }
 
