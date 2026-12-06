@@ -70,6 +70,32 @@ status=0
         echo '```'
         echo "Right after Done:"
         echo '```'; echo "$first"; echo '```'
+        # NTM NEXT: is each ingot in its common tag once the server runs, and does a /reload change the answer?
+        if ls run/mods/hbm-*.jar > /dev/null 2>&1; then
+            echo "NTM NEXT ingots in their tags (an item entity tested with execute if items):"
+            echo '```'
+            python3 -I rcon.py "$PORT" "forceload add 0 0" > /dev/null 2>&1
+            for pair in ingot_titanium:titanium ingot_desh:workers_alloy ingot_dura_steel:dura_steel \
+                        ingot_starmetal:starmetal ingot_combine_steel:cmbsteel ingot_schrabidium:schrabidium ingot_lead:lead; do
+                item="hbm:${pair%%:*}"; tag="c:ingots/${pair#*:}"
+                answer=$(python3 -I rcon.py "$PORT" \
+                  "summon minecraft:item 0 -59 0 {Item:{id:\"$item\",count:1},NoGravity:1b,PickupDelay:32767,Age:-32768,Tags:[\"probe\"]}" \
+                  "execute if items entity @e[type=item,tag=probe,limit=1] contents $item" \
+                  "execute if items entity @e[type=item,tag=probe,limit=1] contents #$tag" \
+                  "kill @e[type=item,tag=probe]" 2>&1 | tr '\n' ' ' | cut -c1-260)
+                echo "$item in #$tag: $answer"
+            done
+            echo '```'
+            python3 -I rcon.py "$PORT" "reload" > /dev/null 2>&1
+            sleep 30
+            echo "After /reload:"
+            echo '```'
+            for id in tconstruct:titanium tconstruct:dura_steel tconstruct:schrabidium; do
+                printf '%s=%s\n' "$id" "$(python3 -I rcon.py "$PORT" "tconstruct materials stats tconstruct:head $id" 2>&1 | head -c 60)"
+            done
+            grep -E "Loaded [0-9]+ materials in" "$LOG" | cut -c1-120
+            echo '```'
+        fi
         for id in $LOADED_EXPECTED $ABSENT_EXPECTED; do
             answer=$(python3 -I rcon.py "$PORT" "tconstruct materials stats tconstruct:head $id" 2>&1 | head -c 400)
             if grep -qiE "unknown|invalid|incorrect|error|<--\[HERE\]" <<< "$answer"; then present=0; else present=1; fi
