@@ -31,11 +31,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # MANTLE_REF while it exists, else the merged port branch: merging the Mantle PR and deleting
+      # its branch does not break this build.
       - name: Check out the Mantle NeoForge 26.2 port
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ env.MANTLE_REF }}
-          path: deps/mantle
+        shell: bash
+        run: |
+          repo="https://github.com/${GITHUB_REPOSITORY}.git"
+          ref="$MANTLE_REF"
+          git ls-remote --exit-code --heads "$repo" "$ref" > /dev/null || ref=port/mantle-neoforge-26.2
+          git clone -q --depth 1 --branch "$ref" "$repo" deps/mantle
+          echo "Mantle from $ref: $(git -C deps/mantle rev-parse --short=8 HEAD)"
 
       - uses: actions/setup-java@v5
         with:
