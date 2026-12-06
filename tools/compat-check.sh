@@ -61,8 +61,11 @@ status=0
     else
         sleep 5
         # a mod can bring tags only with a later reload: ask once right away and once after a minute
-        first=$(for id in $LOADED_EXPECTED $ABSENT_EXPECTED; do
-                  printf '%s=%s\n' "$id" "$(python3 -I rcon.py "$PORT" "tconstruct materials stats tconstruct:head $id" 2>&1 | head -c 60)"; done)
+        declare -A startup
+        for id in $LOADED_EXPECTED $ABSENT_EXPECTED; do
+            startup[$id]=$(python3 -I rcon.py "$PORT" "tconstruct materials stats tconstruct:head $id" 2>&1 | head -c 400)
+        done
+        first=$(for id in $LOADED_EXPECTED $ABSENT_EXPECTED; do printf '%s=%s\n' "$id" "${startup[$id]:0:60}"; done)
         sleep 60
         echo "Material loads in the log (time, count):"
         echo '```'
@@ -72,32 +75,34 @@ status=0
         echo '```'; echo "$first"; echo '```'
         # NTM NEXT: is each ingot in its common tag once the server runs, and does a /reload change the answer?
         if ls run/mods/hbm-*.jar > /dev/null 2>&1; then
-            echo "NTM NEXT ingots in their tags (an item entity tested with execute if items):"
-            echo '```'
-            python3 -I rcon.py "$PORT" "forceload add 0 0" > /dev/null 2>&1
-            for pair in ingot_titanium:titanium ingot_desh:workers_alloy ingot_dura_steel:dura_steel \
-                        ingot_starmetal:starmetal ingot_combine_steel:cmbsteel ingot_schrabidium:schrabidium ingot_lead:lead; do
-                item="hbm:${pair%%:*}"; tag="c:ingots/${pair#*:}"
-                answer=$(python3 -I rcon.py "$PORT" \
-                  "summon minecraft:item 0 -59 0 {Item:{id:\"$item\",count:1},NoGravity:1b,PickupDelay:32767,Age:-32768,Tags:[\"probe\"]}" \
-                  "execute if items entity @e[type=item,tag=probe,limit=1] contents $item" \
-                  "execute if items entity @e[type=item,tag=probe,limit=1] contents #$tag" \
-                  "kill @e[type=item,tag=probe]" 2>&1 | tr '\n' ' ' | cut -c1-260)
-                echo "$item in #$tag: $answer"
-            done
-            echo '```'
+            probe() {
+                python3 -I rcon.py "$PORT" "forceload add 0 0" "setblock 0 -50 0 minecraft:barrel" > /dev/null 2>&1
+                for pair in ingot_titanium:titanium ingot_desh:workers_alloy ingot_dura_steel:dura_steel \
+                            ingot_starmetal:starmetal ingot_combine_steel:cmbsteel ingot_schrabidium:schrabidium \
+                            ingot_lead:lead; do
+                    item="hbm:${pair%%:*}"; tag="c:ingots/${pair#*:}"
+                    answer=$(python3 -I rcon.py "$PORT" \
+                      "item replace block 0 -50 0 container.0 with $item" \
+                      "execute if items block 0 -50 0 container.0 #$tag" 2>&1 | tail -1 | cut -c1-120)
+                    echo "$item in #$tag: $answer"
+                done
+            }
+            echo "NTM NEXT ingots in their tags, in the running server (a barrel tested with execute if items):"
+            echo '```'; probe; echo '```'
             python3 -I rcon.py "$PORT" "reload" > /dev/null 2>&1
             sleep 30
             echo "After /reload:"
             echo '```'
+            probe
             for id in tconstruct:titanium tconstruct:dura_steel tconstruct:schrabidium; do
                 printf '%s=%s\n' "$id" "$(python3 -I rcon.py "$PORT" "tconstruct materials stats tconstruct:head $id" 2>&1 | head -c 60)"
             done
             grep -E "Loaded [0-9]+ materials in" "$LOG" | cut -c1-120
             echo '```'
         fi
+        echo "Verdict on the state right after start (what a server sees until its first /reload):"
         for id in $LOADED_EXPECTED $ABSENT_EXPECTED; do
-            answer=$(python3 -I rcon.py "$PORT" "tconstruct materials stats tconstruct:head $id" 2>&1 | head -c 400)
+            answer="${startup[$id]}"
             if grep -qiE "unknown|invalid|incorrect|error|<--\[HERE\]" <<< "$answer"; then present=0; else present=1; fi
             if grep -qw -- "$id" <<< "$LOADED_EXPECTED"; then
                 [ "$present" -eq 1 ] && echo ":white_check_mark: \`$id\` loaded: ${answer:0:160}" \
