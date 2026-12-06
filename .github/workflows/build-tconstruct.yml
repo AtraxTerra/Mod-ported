@@ -153,13 +153,14 @@ jobs:
         shell: bash
         run: |
           set +o pipefail
+          # A provider that throws does not fail the Gradle task: the started/finished counts tell, and the
+          # whole log is printed with only JDK, loader and Gradle frames filtered out.
           for f in datagen-server.log datagen-client.log; do
             [ -f "$f" ] || continue
-            echo "== $f: problems"
-            grep -nE "ERROR|FATAL|Exception|Caused by|FAILED|[Mm]issing|does not exist|Duplicate" "$f" \
-              | grep -vE "^[0-9]+:[[:space:]]+at " | cut -c1-400 | head -200
-            echo "== $f: tail"
-            tail -60 "$f"
+            started=$(grep -c "Starting provider" "$f"); finished=$(grep -c "finished after" "$f")
+            echo "== $f: $started provider(s) started, $finished finished"
+            grep -vE "^[[:space:]]+at (java\.|jdk\.|net\.neoforged\.(fml|bus|neoforgespi)|cpw\.|org\.spongepowered\.|org\.gradle\.|com\.llamalad7)" "$f" \
+              | grep -vE "^[0-9]+/[0-9]+ downloads|Download .*\.jar" | cut -c1-400 | head -1500
           done
           echo "== changes in src/generated"
           git add -A -N src/generated

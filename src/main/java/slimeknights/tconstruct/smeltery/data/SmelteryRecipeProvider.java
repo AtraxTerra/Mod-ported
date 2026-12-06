@@ -2426,6 +2426,31 @@ public class SmelteryRecipeProvider extends BaseRecipeProvider implements ISmelt
     metal(consumer, TinkerFluids.moltenAllthemodium).optional().ore(Byproduct.DEBRIS).metal().dust().plate().gear().rod().common(TOOLS).common(ARMOR);
     metal(consumer, TinkerFluids.moltenVibranium).optional().ore(Byproduct.DIAMOND).metal().dust().plate().gear().rod().common(TOOLS).common(ARMOR);
     metal(consumer, TinkerFluids.moltenUnobtainium).optional().ore(Byproduct.DIAMOND).metal().dust().plate().gear().rod().common(TOOLS).common(ARMOR);
+    // Paladium (the DoHy mod, namespace palamod). DoHy's tools and armor cost the vanilla amounts of ingots, so they
+    // melt back the same way; an item that does not exist (no endium shovel) simply matches nothing.
+    String pala = "palamod";
+    CommonRecipe[] palaGear = {
+      new ToolItemMelting(3, pala, "pickaxe"), new ToolItemMelting(3, pala, "axe"), new ToolItemMelting(2, pala, "sword"),
+      new ToolItemMelting(1, pala, "shovel"), new ToolItemMelting(5, pala, "helmet"), new ToolItemMelting(8, pala, "chestplate"),
+      new ToolItemMelting(7, pala, "leggings"), new ToolItemMelting(4, pala, "boots")
+    };
+    // the amethyst ingot is c:ingots/amethyst: named after the tag, its recipes sit in metal/amethyst, apart from the gem's
+    fluid(consumer, "amethyst", TinkerFluids.moltenPaladiumAmethyst).castingFolder("smeltery/casting/metal").meltingFolder("smeltery/melting/metal")
+      .optional().ore().metal().common(palaGear);
+    metal(consumer, TinkerFluids.moltenTitane).optional().ore().metal().common(palaGear);
+    metal(consumer, TinkerFluids.moltenPaladium).optional().ore().metal().common(palaGear);
+    metal(consumer, TinkerFluids.moltenGreenPaladium).optional().ore().metal().common(palaGear);
+    // endium ore gives nuggets, so only the ingot, nugget and block melt
+    metal(consumer, TinkerFluids.moltenEndium).optional().metal().common(palaGear);
+    // HBM's Nuclear Tech Mod (NTM NEXT, namespace hbm): desh is c:ingots/workers_alloy, combine steel c:ingots/cmbsteel
+    metal(consumer, TinkerFluids.moltenTitanium).optional().ore(Byproduct.IRON).metal().dust().plate();
+    fluid(consumer, "workers_alloy", TinkerFluids.moltenDesh).castingFolder("smeltery/casting/metal").meltingFolder("smeltery/melting/metal")
+      .optional().metal().dust();
+    metal(consumer, TinkerFluids.moltenDuraSteel).optional().metal().dust().plate();
+    metal(consumer, TinkerFluids.moltenStarmetal).optional().metal().dust();
+    fluid(consumer, "cmbsteel", TinkerFluids.moltenCombineSteel).castingFolder("smeltery/casting/metal").meltingFolder("smeltery/melting/metal")
+      .optional().metal().dust().plate();
+    metal(consumer, TinkerFluids.moltenSchrabidium).optional().ore().metal().dust().plate();
     enderIOGear(consumer, TinkerFluids.moltenEnergeticAlloy, "energized", "energetic_alloy");
     enderIOGear(consumer, TinkerFluids.moltenVibrantAlloy, "vibrant", "vibrant_alloy");
     metal(consumer, TinkerFluids.moltenRefinedObsidian ).optional().metal().common(TOOLS).common(MEKANISM_ARMOR);

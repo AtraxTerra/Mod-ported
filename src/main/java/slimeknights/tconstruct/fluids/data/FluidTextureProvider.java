@@ -125,6 +125,19 @@ public class FluidTextureProvider extends AbstractFluidTextureProvider {
       tintedMolten(TinkerFluids.moltenAllthemodium).color(0xFFF7D848);
       tintedMolten(TinkerFluids.moltenVibranium).color(0xFF35D4C6);
       tintedMolten(TinkerFluids.moltenUnobtainium).color(0xFFD45CFF);
+      // Paladium (palamod)
+      tintedMolten(TinkerFluids.moltenPaladium).color(0xFFFF8A2E);
+      tintedMolten(TinkerFluids.moltenGreenPaladium).color(0xFF6CE8A2);
+      tintedMolten(TinkerFluids.moltenTitane).color(0xFF9A948C);
+      tintedMolten(TinkerFluids.moltenPaladiumAmethyst).color(0xFFE86BF0);
+      tintedMolten(TinkerFluids.moltenEndium).color(0xFF4E4AF5);
+      // NTM NEXT (hbm)
+      tintedMolten(TinkerFluids.moltenTitanium).color(0xFFB2ADA6);
+      tintedMolten(TinkerFluids.moltenDesh).color(0xFFE02020);
+      tintedMolten(TinkerFluids.moltenDuraSteel).color(0xFF3B6B5D);
+      tintedMolten(TinkerFluids.moltenStarmetal).color(0xFF9C9CD0);
+      tintedMolten(TinkerFluids.moltenCombineSteel).color(0xFF3C3C8C);
+      tintedMolten(TinkerFluids.moltenSchrabidium).color(0xFF1AD6D6);
       // mekanism
       compatAlloy(TinkerFluids.moltenRefinedObsidian);
       compatAlloy(TinkerFluids.moltenRefinedGlowstone);

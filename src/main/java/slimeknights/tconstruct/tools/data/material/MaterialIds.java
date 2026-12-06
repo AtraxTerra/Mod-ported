@@ -147,6 +147,23 @@ public final class MaterialIds {
   public static final MaterialId allthemodium = id("allthemodium");
   public static final MaterialId vibranium = id("vibranium");
   public static final MaterialId unobtainium = id("unobtainium");
+  // Paladium (the DoHy mod, namespace palamod): enabled by its c:ingots/<metal> tags
+  public static final MaterialId paladium = id("paladium");
+  public static final MaterialId greenPaladium = id("green_paladium");
+  public static final MaterialId titane = id("titane");
+  /** Paladium's amethyst ingot, a metal: {@code c:ingots/amethyst}. Not the vanilla gem, which is {@link #amethyst} */
+  public static final MaterialId paladiumAmethyst = id("paladium_amethyst");
+  public static final MaterialId endium = id("endium");
+  // HBM's Nuclear Tech Mod (NTM NEXT, namespace hbm)
+  public static final MaterialId titanium = id("titanium");
+  /** Desh, tagged {@code c:ingots/workers_alloy} by NTM */
+  public static final MaterialId desh = id("desh");
+  /** High-speed steel, tagged {@code c:ingots/dura_steel} by NTM */
+  public static final MaterialId duraSteel = id("dura_steel");
+  public static final MaterialId starmetal = id("starmetal");
+  /** Combine steel, tagged {@code c:ingots/cmbsteel} by NTM */
+  public static final MaterialId combineSteel = id("combine_steel");
+  public static final MaterialId schrabidium = id("schrabidium");
   // twilight forest
   public static final MaterialId ironwood = id("ironwood");
   public static final MaterialId steeleaf = id("steeleaf");

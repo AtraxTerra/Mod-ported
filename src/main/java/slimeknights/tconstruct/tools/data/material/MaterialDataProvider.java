@@ -184,6 +184,19 @@ public class MaterialDataProvider extends AbstractMaterialDataProvider {
     addCompatMaterial(MaterialIds.allthemodium, 5, ORDER_COMPAT + ORDER_GENERAL, true, "ingots/allthemodium", "storage_blocks/allthemodium");
     addCompatMaterial(MaterialIds.vibranium,    5, ORDER_COMPAT + ORDER_RANGED,  true, "ingots/vibranium", "storage_blocks/vibranium");
     addCompatMaterial(MaterialIds.unobtainium,  5, ORDER_COMPAT + ORDER_END,     true, "ingots/unobtainium", "storage_blocks/unobtainium");
+    // Paladium (the DoHy mod, namespace palamod): its amethyst ingot is c:ingots/amethyst
+    addCompatMaterial(MaterialIds.paladiumAmethyst, 3, ORDER_COMPAT + ORDER_GENERAL, false, "ingots/amethyst");
+    addCompatMetalMaterial(MaterialIds.titane,        3, ORDER_COMPAT + ORDER_GENERAL);
+    addCompatMetalMaterial(MaterialIds.paladium,      4, ORDER_COMPAT + ORDER_GENERAL);
+    addCompatMetalMaterial(MaterialIds.greenPaladium, 4, ORDER_COMPAT + ORDER_HARVEST);
+    addCompatMetalMaterial(MaterialIds.endium,        4, ORDER_COMPAT + ORDER_END);
+    // HBM's Nuclear Tech Mod (NTM NEXT): desh is c:ingots/workers_alloy, combine steel c:ingots/cmbsteel
+    addCompatMetalMaterial(MaterialIds.titanium,  3, ORDER_COMPAT + ORDER_GENERAL);
+    addCompatMaterial(MaterialIds.desh,           3, ORDER_COMPAT + ORDER_GENERAL, false, "ingots/workers_alloy");
+    addCompatMetalMaterial(MaterialIds.duraSteel, 3, ORDER_COMPAT + ORDER_HARVEST);
+    addCompatMetalMaterial(MaterialIds.starmetal, 4, ORDER_COMPAT + ORDER_HARVEST);
+    addCompatMaterial(MaterialIds.combineSteel,   4, ORDER_COMPAT + ORDER_WEAPON, false, "ingots/cmbsteel");
+    addCompatMetalMaterial(MaterialIds.schrabidium, 4, ORDER_COMPAT + ORDER_WEAPON);
 
     // slimesuit
     addMaterial(MaterialIds.clay,  2, ORDER_REPAIR + 5, true);

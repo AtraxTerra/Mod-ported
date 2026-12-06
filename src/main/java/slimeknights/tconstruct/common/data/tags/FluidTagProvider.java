@@ -111,6 +111,18 @@ public class FluidTagProvider extends FluidTagsProvider {
     fluidTag(TinkerFluids.moltenAllthemodium);
     fluidTag(TinkerFluids.moltenVibranium);
     fluidTag(TinkerFluids.moltenUnobtainium);
+    // Paladium (palamod) and NTM NEXT (hbm) compat metals
+    fluidTag(TinkerFluids.moltenPaladium);
+    fluidTag(TinkerFluids.moltenGreenPaladium);
+    fluidTag(TinkerFluids.moltenTitane);
+    fluidTag(TinkerFluids.moltenPaladiumAmethyst);
+    fluidTag(TinkerFluids.moltenEndium);
+    fluidTag(TinkerFluids.moltenTitanium);
+    fluidTag(TinkerFluids.moltenDesh);
+    fluidTag(TinkerFluids.moltenDuraSteel);
+    fluidTag(TinkerFluids.moltenStarmetal);
+    fluidTag(TinkerFluids.moltenCombineSteel);
+    fluidTag(TinkerFluids.moltenSchrabidium);
     // mekanism compat alloys
     fluidTag(TinkerFluids.moltenRefinedGlowstone);
     fluidTag(TinkerFluids.moltenRefinedObsidian);
@@ -242,7 +254,12 @@ public class FluidTagProvider extends FluidTagsProvider {
         // cosmere alloys
         TinkerFluids.moltenNicrosil.getTag(), TinkerFluids.moltenDuralumin.getTag(), TinkerFluids.moltenBendalloy.getTag(),
         // Twilight alloys
-        TinkerFluids.moltenSteeleaf.getTag()
+        TinkerFluids.moltenSteeleaf.getTag(),
+        // Paladium (palamod) and NTM NEXT (hbm)
+        TinkerFluids.moltenPaladium.getTag(), TinkerFluids.moltenGreenPaladium.getTag(), TinkerFluids.moltenTitane.getTag(),
+        TinkerFluids.moltenPaladiumAmethyst.getTag(), TinkerFluids.moltenEndium.getTag(),
+        TinkerFluids.moltenTitanium.getTag(), TinkerFluids.moltenDesh.getTag(), TinkerFluids.moltenDuraSteel.getTag(),
+        TinkerFluids.moltenStarmetal.getTag(), TinkerFluids.moltenCombineSteel.getTag(), TinkerFluids.moltenSchrabidium.getTag()
     );
 
     this.tag(TinkerTags.Fluids.LARGE_GEM_TOOLTIPS).addTags(TinkerFluids.moltenEmerald.getTag(), TinkerFluids.moltenDiamond.getTag());
