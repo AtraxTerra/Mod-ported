@@ -23,6 +23,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 import java.util.EnumMap;
 import java.util.Map;
+import net.minecraft.world.entity.EntityTypes;
 
 /**
  * Capability to make it easy for modifiers to store common data on the player, primarily used for armor
@@ -52,7 +53,7 @@ public class EquipmentChangeWatcher {
 
   /** Registers the capability */
   private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-    event.registerEntity(CAPABILITY, EntityType.PLAYER, (entity, ctx) -> new PlayerLastEquipment((Player) entity));
+    event.registerEntity(CAPABILITY, EntityTypes.PLAYER, (entity, ctx) -> new PlayerLastEquipment((Player) entity));
   }
 
   /** Serverside modifier hooks */

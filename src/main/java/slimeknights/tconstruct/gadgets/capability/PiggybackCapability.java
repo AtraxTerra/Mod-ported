@@ -11,6 +11,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import slimeknights.tconstruct.TConstruct;
+import net.minecraft.world.entity.EntityTypes;
 
 /** Capability logic */
 public class PiggybackCapability {
@@ -29,6 +30,6 @@ public class PiggybackCapability {
 
   /** Registers the capability with the event bus */
   private static void register(RegisterCapabilitiesEvent event) {
-    event.registerEntity(PIGGYBACK, EntityType.PLAYER, (Entity entity, Void ctx) -> entity instanceof Player player ? new PiggybackHandler(player) : null);
+    event.registerEntity(PIGGYBACK, EntityTypes.PLAYER, (Entity entity, Void ctx) -> entity instanceof Player player ? new PiggybackHandler(player) : null);
   }
 }

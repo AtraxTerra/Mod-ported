@@ -189,7 +189,7 @@ public class ItemTagProvider extends TagsProvider<Item> {
       ItemTags.create(Identifier.parse("c:raw_materials/copper")));
     this.tag(ItemTags.create(Identifier.parse("c:storage_blocks/iron"))).add(Items.IRON_BLOCK);
     this.tag(ItemTags.create(Identifier.parse("c:storage_blocks/gold"))).add(Items.GOLD_BLOCK);
-    this.tag(ItemTags.create(Identifier.parse("c:storage_blocks/copper"))).add(Items.COPPER_BLOCK);
+    this.tag(ItemTags.create(Identifier.parse("c:storage_blocks/copper"))).add(Items.COPPER_BLOCK.weathering().unaffected());
     this.tag(ItemTags.create(Identifier.parse("c:storage_blocks/raw_iron"))).add(Items.RAW_IRON_BLOCK);
     this.tag(ItemTags.create(Identifier.parse("c:storage_blocks/raw_gold"))).add(Items.RAW_GOLD_BLOCK);
     this.tag(ItemTags.create(Identifier.parse("c:storage_blocks/raw_copper"))).add(Items.RAW_COPPER_BLOCK);
@@ -580,10 +580,10 @@ public class ItemTagProvider extends TagsProvider<Item> {
     this.tag(TinkerTags.Items.FIREBALLS).add(Items.FIRE_CHARGE);
     this.tag(TinkerTags.Items.TOOL_INVENTORY_BLACKLIST)
         .add(Items.BUNDLE, Items.SHULKER_BOX,
-             Items.WHITE_SHULKER_BOX, Items.ORANGE_SHULKER_BOX, Items.MAGENTA_SHULKER_BOX, Items.LIGHT_BLUE_SHULKER_BOX,
-             Items.YELLOW_SHULKER_BOX, Items.LIME_SHULKER_BOX, Items.PINK_SHULKER_BOX, Items.GRAY_SHULKER_BOX,
-             Items.LIGHT_GRAY_SHULKER_BOX, Items.CYAN_SHULKER_BOX, Items.PURPLE_SHULKER_BOX, Items.BLUE_SHULKER_BOX,
-             Items.BROWN_SHULKER_BOX, Items.GREEN_SHULKER_BOX, Items.RED_SHULKER_BOX, Items.BLACK_SHULKER_BOX);
+             Items.DYED_SHULKER_BOX.white(), Items.DYED_SHULKER_BOX.orange(), Items.DYED_SHULKER_BOX.magenta(), Items.DYED_SHULKER_BOX.lightBlue(),
+             Items.DYED_SHULKER_BOX.yellow(), Items.DYED_SHULKER_BOX.lime(), Items.DYED_SHULKER_BOX.pink(), Items.DYED_SHULKER_BOX.gray(),
+             Items.DYED_SHULKER_BOX.lightGray(), Items.DYED_SHULKER_BOX.cyan(), Items.DYED_SHULKER_BOX.purple(), Items.DYED_SHULKER_BOX.blue(),
+             Items.DYED_SHULKER_BOX.brown(), Items.DYED_SHULKER_BOX.green(), Items.DYED_SHULKER_BOX.red(), Items.DYED_SHULKER_BOX.black());
     this.tag(TinkerTags.Items.THROWABLE)
       .add(Items.SNOWBALL, Items.EGG, Items.ENDER_PEARL, Items.SPLASH_POTION, Items.LINGERING_POTION, Items.EXPERIENCE_BOTTLE, Items.ENDER_EYE, Items.FIREWORK_ROCKET)
       .add(TinkerGadgets.efln.get(), TinkerGadgets.flintShuriken.get(), TinkerGadgets.quartzShuriken.get(), TinkerGadgets.glowBall.get())

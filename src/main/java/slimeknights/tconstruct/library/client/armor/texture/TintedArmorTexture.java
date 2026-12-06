@@ -2,9 +2,8 @@ package slimeknights.tconstruct.library.client.armor.texture;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.blaze3d.vertex.VertexMultiConsumer;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import slimeknights.tconstruct.library.client.armor.AbstractArmorModel;
@@ -60,14 +59,19 @@ public class TintedArmorTexture implements ArmorTexture {
   }
 
   @Override
-  public void renderTexture(Model model, PoseStack matrices, MultiBufferSource bufferSource, int packedLight, int packedOverlay, float red, float green, float blue, float alpha, boolean hasGlint) {
-    VertexConsumer buffer = bufferSource.getBuffer(RenderTypes.armorCutoutNoCull(texture));
+  public void renderTexture(Model model, PoseStack matrices, SubmitNodeCollector collector, int packedLight, int packedOverlay, float red, float green, float blue, float alpha, boolean hasGlint) {
+    int light = luminosity > 0 ? applyLuminosity(packedLight, luminosity) : packedLight;
+    // drawn later, from what is submitted: the model is shared, so its pose is put back at draw time
+    Runnable pose = AbstractArmorModel.snapshot(model);
+    collector.submitCustomGeometry(matrices, RenderTypes.armorCutoutNoCull(texture), (last, buffer) -> {
+      pose.run();
+      AbstractArmorModel.renderColored(model, AbstractArmorModel.local(last), buffer, light, packedOverlay, color, red, green, blue, alpha);
+    });
     if (hasGlint) {
-      buffer = VertexMultiConsumer.create(buffer, bufferSource.getBuffer(RenderTypes.armorEntityGlint()));
+      collector.submitCustomGeometry(matrices, RenderTypes.armorEntityGlint(), (last, buffer) -> {
+        pose.run();
+        AbstractArmorModel.renderColored(model, AbstractArmorModel.local(last), buffer, light, packedOverlay, color, red, green, blue, alpha);
+      });
     }
-    if (luminosity > 0) {
-      packedLight = applyLuminosity(packedLight, luminosity);
-    }
-    AbstractArmorModel.renderColored(model, matrices, buffer, packedLight, packedOverlay, color, red, green, blue, alpha);
   }
 }

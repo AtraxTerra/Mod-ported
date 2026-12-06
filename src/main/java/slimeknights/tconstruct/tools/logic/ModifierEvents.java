@@ -99,6 +99,7 @@ import slimeknights.tconstruct.tools.modules.ranged.RestrictAngleModule;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.world.entity.EntityTypes;
 
 /** Events to implement modifier specific behaviors, such as those defined by {@link TinkerDataKeys}. General hooks will typically be in {@link ToolEvents} */
 public class ModifierEvents {
@@ -465,7 +466,7 @@ public class ModifierEvents {
                 if (projectile instanceof AbstractHurtingProjectile hurting) {
                   hurting.setDeltaMovement(reboundAngle.normalize().scale(0.1));
                 }
-                if (target.getType() == EntityType.PLAYER) {
+                if (target.getType() == EntityTypes.PLAYER) {
                   TinkerNetwork.getInstance().sendVanillaPacket(new ClientboundSetEntityMotionPacket(projectile), target);
                 }
                 level.playSound(null, target.blockPosition(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.PLAYERS, 1.0F, 1.5F + level.getRandom().nextFloat() * 0.4F);

@@ -29,6 +29,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import net.minecraft.world.entity.EntityTypes;
 
 /** Module causing a lighting strike at the target position */
 public record ChannelingModule(float clearChance, float rainChance, float thunderChance, boolean allowMelee) implements ModifierModule, MeleeHitModifierHook, MonsterMeleeHitModifierHook.RedirectAfter, LauncherHitModifierHook {
@@ -65,7 +66,7 @@ public record ChannelingModule(float clearChance, float rainChance, float thunde
       }
       // if the chance passes, spawn lightning
       if (chance >= 1 || level.getRandom().nextFloat() < chance) {
-        LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
+        LightningBolt lightning = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.TRIGGERED);
         if (lightning != null) {
           lightning.snapTo(Vec3.atBottomCenterOf(target));
           if (attacker instanceof ServerPlayer player) {

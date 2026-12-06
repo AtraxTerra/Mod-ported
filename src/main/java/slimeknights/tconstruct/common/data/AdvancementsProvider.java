@@ -13,7 +13,7 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.advancements.predicates.ContextAwarePredicate;
 import net.minecraft.advancements.predicates.DataComponentMatchers;
-import net.minecraft.advancements.predicates.EntityPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.NbtPredicate;
@@ -108,6 +108,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
+import net.minecraft.world.entity.EntityTypes;
 
 @SuppressWarnings("removal")
 public class AdvancementsProvider extends GenericDataProvider {
@@ -432,7 +433,7 @@ public class AdvancementsProvider extends GenericDataProvider {
     builder(TinkerGadgets.piggyBackpack, resource("world/piggybackpack"), tinkersGadgetry, AdvancementType.GOAL, builder ->
       builder.addCriterion("used_pack", PlayerInteractTrigger.TriggerInstance.itemUsedOnEntity(
         ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, TinkerGadgets.piggyBackpack.asItem()),
-        Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().of(BuiltInRegistries.ENTITY_TYPE, EntityType.PIG).build())))));
+        Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().of(BuiltInRegistries.ENTITY_TYPE, EntityTypes.PIG).build())))));
     AdvancementHolder slimesuit = builder(TinkerTools.slimesuit.get(ArmorType.CHESTPLATE), resource("world/slimesuit"), skyslimeIsland, AdvancementType.GOAL, builder ->
       TinkerTools.slimesuit.forEach((type, armor) -> builder.addCriterion("crafted_" + type.getName(), hasItem(armor))));
     builder(TinkerTools.slimesuit.get(ArmorType.HELMET),

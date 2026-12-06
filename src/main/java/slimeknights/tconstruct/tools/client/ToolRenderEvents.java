@@ -3,9 +3,8 @@ package slimeknights.tconstruct.tools.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.state.level.BlockBreakingRenderState;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
@@ -103,18 +102,18 @@ public class ToolRenderEvents {
   private record ExtraOutline(BlockPos pos, VoxelShape shape) {}
 
   private record AoeOutlineRenderer(List<ExtraOutline> outlines, Vec3 camera) implements CustomBlockOutlineRenderer {
+    /** Minecraft 26.2: called once, outlines are submitted to the collector (the translucent pass is a flag of the submit) */
     @Override
-    public boolean render(BlockOutlineRenderState renderState, MultiBufferSource.BufferSource buffer, PoseStack poseStack, boolean translucentPass, LevelRenderState levelRenderState) {
-      if (translucentPass != renderState.isTranslucent()) {
-        return false;
-      }
-
-      VertexConsumer vertexBuilder = buffer.getBuffer(RenderTypes.lines());
-      int color = renderState.highContrast() ? 0xFFFFFFFF : 0xFF000000;
-      float alpha = renderState.highContrast() ? 1.0F : 0.4F;
+    public boolean render(BlockOutlineRenderState renderState, SubmitNodeCollector collector, PoseStack poseStack, LevelRenderState levelRenderState) {
+      // black at 40 % like the vanilla outline, white in high contrast
+      int color = renderState.highContrast() ? 0xFFFFFFFF : 0x66000000;
+      float width = Minecraft.getInstance().gameRenderer.gameRenderState().windowRenderState.appropriateLineWidth;
       for (ExtraOutline outline : outlines) {
         BlockPos pos = outline.pos();
-        ShapeRenderer.renderShape(poseStack, vertexBuilder, outline.shape(), pos.getX() - camera.x(), pos.getY() - camera.y(), pos.getZ() - camera.z(), color, alpha);
+        poseStack.pushPose();
+        poseStack.translate(pos.getX() - camera.x(), pos.getY() - camera.y(), pos.getZ() - camera.z());
+        collector.submitShapeOutline(poseStack, outline.shape(), RenderTypes.lines(), color, width, renderState.isTranslucent());
+        poseStack.popPose();
       }
       return false;
     }

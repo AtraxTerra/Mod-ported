@@ -21,30 +21,31 @@ import slimeknights.tconstruct.tools.TinkerModifiers;
 import slimeknights.mantle.recipe.container.IEmptyContainer;
 
 import java.util.Map;
+import net.minecraft.world.entity.EntityTypes;
 
 public class SheepShearingRecipe extends SeveringRecipe {
   public static final Map<DyeColor,ItemLike> WOOL_BY_COLOR = Util.make(Maps.newEnumMap(DyeColor.class), map -> {
-    map.put(DyeColor.WHITE, Blocks.WHITE_WOOL);
-    map.put(DyeColor.ORANGE, Blocks.ORANGE_WOOL);
-    map.put(DyeColor.MAGENTA, Blocks.MAGENTA_WOOL);
-    map.put(DyeColor.LIGHT_BLUE, Blocks.LIGHT_BLUE_WOOL);
-    map.put(DyeColor.YELLOW, Blocks.YELLOW_WOOL);
-    map.put(DyeColor.LIME, Blocks.LIME_WOOL);
-    map.put(DyeColor.PINK, Blocks.PINK_WOOL);
-    map.put(DyeColor.GRAY, Blocks.GRAY_WOOL);
-    map.put(DyeColor.LIGHT_GRAY, Blocks.LIGHT_GRAY_WOOL);
-    map.put(DyeColor.CYAN, Blocks.CYAN_WOOL);
-    map.put(DyeColor.PURPLE, Blocks.PURPLE_WOOL);
-    map.put(DyeColor.BLUE, Blocks.BLUE_WOOL);
-    map.put(DyeColor.BROWN, Blocks.BROWN_WOOL);
-    map.put(DyeColor.GREEN, Blocks.GREEN_WOOL);
-    map.put(DyeColor.RED, Blocks.RED_WOOL);
-    map.put(DyeColor.BLACK, Blocks.BLACK_WOOL);
+    map.put(DyeColor.WHITE, Blocks.WOOL.white());
+    map.put(DyeColor.ORANGE, Blocks.WOOL.orange());
+    map.put(DyeColor.MAGENTA, Blocks.WOOL.magenta());
+    map.put(DyeColor.LIGHT_BLUE, Blocks.WOOL.lightBlue());
+    map.put(DyeColor.YELLOW, Blocks.WOOL.yellow());
+    map.put(DyeColor.LIME, Blocks.WOOL.lime());
+    map.put(DyeColor.PINK, Blocks.WOOL.pink());
+    map.put(DyeColor.GRAY, Blocks.WOOL.gray());
+    map.put(DyeColor.LIGHT_GRAY, Blocks.WOOL.lightGray());
+    map.put(DyeColor.CYAN, Blocks.WOOL.cyan());
+    map.put(DyeColor.PURPLE, Blocks.WOOL.purple());
+    map.put(DyeColor.BLUE, Blocks.WOOL.blue());
+    map.put(DyeColor.BROWN, Blocks.WOOL.brown());
+    map.put(DyeColor.GREEN, Blocks.WOOL.green());
+    map.put(DyeColor.RED, Blocks.WOOL.red());
+    map.put(DyeColor.BLACK, Blocks.WOOL.black());
   });
   public static final RecordLoadable<SheepShearingRecipe> LOADER = RecordLoadable.create(ContextKey.ID.requiredField(), BASE_CHANCE_FIELD, LOOTING_BONUS_FIELD, SheepShearingRecipe::new);
 
   public SheepShearingRecipe(Identifier id, float baseChance, float lootingBonus) {
-    super(id, EntityIngredient.of(EntityType.SHEEP), ItemOutput.fromItem(Blocks.WHITE_WOOL, 2), baseChance, lootingBonus);
+    super(id, EntityIngredient.of(EntityTypes.SHEEP), ItemOutput.fromItem(Blocks.WOOL.white(), 2), baseChance, lootingBonus);
   }
 
   @Override

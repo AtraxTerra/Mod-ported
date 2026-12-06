@@ -35,6 +35,7 @@ import slimeknights.tconstruct.tools.modifiers.traits.skull.SelfDestructiveModif
 import slimeknights.tconstruct.world.TinkerWorld;
 
 import javax.annotation.Nullable;
+import net.minecraft.world.entity.EntityTypes;
 
 /** Handles registration for all status effects and potions in the mod */
 public class TinkerEffects extends TinkerModule {
@@ -101,20 +102,21 @@ public class TinkerEffects extends TinkerModule {
     if (strong != null) {
       event.getBuilder().addMix(normal, Items.GLOWSTONE_DUST, BuiltInRegistries.POTION.wrapAsHolder(strong));
     }
-  }
+  }
+
 
   /** Checks if the given entity can be hit considering enderman enderference */
   public static boolean canHitWithProjectile(@Nullable LivingEntity living) {
-    return living == null || living.getType() != EntityType.ENDERMAN || living.hasEffect(holder(enderference));
+    return living == null || living.getType() != EntityTypes.ENDERMAN || living.hasEffect(holder(enderference));
   }
 
   /** Checks if the given entity needs special casing for enderference */
   public static boolean needsEnderferenceOverride(@Nullable Entity entity) {
-    return entity != null && entity.getType() == EntityType.ENDERMAN && entity instanceof LivingEntity living && living.hasEffect(holder(enderference));
+    return entity != null && entity.getType() == EntityTypes.ENDERMAN && entity instanceof LivingEntity living && living.hasEffect(holder(enderference));
   }
 
   /** Checks if the given entity needs special casing for enderference */
   public static boolean needsEnderferenceOverride(@Nullable LivingEntity living) {
-    return living != null && living.getType() == EntityType.ENDERMAN && living.hasEffect(holder(enderference));
+    return living != null && living.getType() == EntityTypes.ENDERMAN && living.hasEffect(holder(enderference));
   }
 }

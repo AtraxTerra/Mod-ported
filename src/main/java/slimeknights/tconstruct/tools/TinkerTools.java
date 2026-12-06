@@ -173,6 +173,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import static slimeknights.tconstruct.TConstruct.getResource;
+import net.minecraft.world.entity.EntityTypes;
 
 /**
  * Contains all complete tool items
@@ -349,7 +350,7 @@ public final class TinkerTools extends TinkerModule {
             player.stopUsingItem();
           }
         }
-      }, EntityType.PLAYER);
+      }, EntityTypes.PLAYER);
     });
     ModifierHooks.init();
     ToolHooks.init();

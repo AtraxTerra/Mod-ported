@@ -62,6 +62,8 @@ import static slimeknights.tconstruct.common.TinkerTags.Blocks.UNREPLACABLE_BY_L
 
 @SuppressWarnings({"unchecked", "SameParameterValue", "removal"})
 public class BlockTagProvider extends TagsProvider<Block> {
+  /** minecraft:saplings: Minecraft 26.2 keeps the item tag constant only */
+  private static final TagKey<Block> SAPLINGS = TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace("saplings"));
 
   public BlockTagProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
     super(output, Registries.BLOCK, lookupProvider);
@@ -100,10 +102,10 @@ public class BlockTagProvider extends TagsProvider<Block> {
     var silicaPanes = tag(TinkerTags.Blocks.GLASS_PANES_SILICA);
     silicaPanes.add(
       key(Blocks.GLASS_PANE), key(TinkerCommons.clearGlassPane.get()),
-      key(Blocks.BLACK_STAINED_GLASS_PANE), key(Blocks.BLUE_STAINED_GLASS_PANE), key(Blocks.BROWN_STAINED_GLASS_PANE), key(Blocks.CYAN_STAINED_GLASS_PANE),
-      key(Blocks.GRAY_STAINED_GLASS_PANE), key(Blocks.GREEN_STAINED_GLASS_PANE), key(Blocks.LIGHT_BLUE_STAINED_GLASS_PANE), key(Blocks.LIGHT_GRAY_STAINED_GLASS_PANE),
-      key(Blocks.LIME_STAINED_GLASS_PANE), key(Blocks.MAGENTA_STAINED_GLASS_PANE), key(Blocks.ORANGE_STAINED_GLASS_PANE), key(Blocks.PINK_STAINED_GLASS_PANE),
-      key(Blocks.PURPLE_STAINED_GLASS_PANE), key(Blocks.RED_STAINED_GLASS_PANE), key(Blocks.WHITE_STAINED_GLASS_PANE), key(Blocks.YELLOW_STAINED_GLASS_PANE));
+      key(Blocks.STAINED_GLASS_PANE.black()), key(Blocks.STAINED_GLASS_PANE.blue()), key(Blocks.STAINED_GLASS_PANE.brown()), key(Blocks.STAINED_GLASS_PANE.cyan()),
+      key(Blocks.STAINED_GLASS_PANE.gray()), key(Blocks.STAINED_GLASS_PANE.green()), key(Blocks.STAINED_GLASS_PANE.lightBlue()), key(Blocks.STAINED_GLASS_PANE.lightGray()),
+      key(Blocks.STAINED_GLASS_PANE.lime()), key(Blocks.STAINED_GLASS_PANE.magenta()), key(Blocks.STAINED_GLASS_PANE.orange()), key(Blocks.STAINED_GLASS_PANE.pink()),
+      key(Blocks.STAINED_GLASS_PANE.purple()), key(Blocks.STAINED_GLASS_PANE.red()), key(Blocks.STAINED_GLASS_PANE.white()), key(Blocks.STAINED_GLASS_PANE.yellow()));
     this.tag(BlockTags.create(Identifier.parse("c:glass/colorless"))).add(key(TinkerCommons.clearGlass.get()));
     this.tag(BlockTags.create(Identifier.parse("c:glass_panes/colorless"))).add(key(TinkerCommons.clearGlassPane.get()));
     addGlass(TinkerCommons.clearStainedGlass, "glass_blocks/", "glass/", tag(Tags.Blocks.GLASS_BLOCKS_CHEAP), tag(BlockTags.create(Identifier.parse("c:glass/stained"))));
@@ -169,7 +171,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
 
     this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/iron"))).add(key(Blocks.IRON_BLOCK));
     this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/gold"))).add(key(Blocks.GOLD_BLOCK));
-    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/copper"))).add(key(Blocks.COPPER_BLOCK));
+    this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/copper"))).add(key(Blocks.COPPER_BLOCK.weathering().unaffected()));
     this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/raw_iron"))).add(key(Blocks.RAW_IRON_BLOCK));
     this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/raw_gold"))).add(key(Blocks.RAW_GOLD_BLOCK));
     this.tag(BlockTags.create(Identifier.parse("c:storage_blocks/raw_copper"))).add(key(Blocks.RAW_COPPER_BLOCK));
@@ -294,7 +296,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
       }
     }
     this.tag(BlockTags.LEAVES).addTag(TinkerTags.Blocks.SLIMY_LEAVES);
-    this.tag(BlockTags.SAPLINGS).addTag(TinkerTags.Blocks.SLIMY_SAPLINGS);
+    this.tag(SAPLINGS).addTag(TinkerTags.Blocks.SLIMY_SAPLINGS);
 
     var slimyGrass = this.tag(TinkerTags.Blocks.SLIMY_GRASS);
     var slimyNylium = this.tag(TinkerTags.Blocks.SLIMY_NYLIUM);
@@ -334,7 +336,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
     // copy of the list of blocks used in vanilla fungus, which really should have been a tag in the first place
     // we use tags so it works with our slimy foliage too
     this.tag(TinkerTags.Blocks.SLIMY_FUNGUS_CAN_GROW_THROUGH)
-      .addTags(BlockTags.SAPLINGS, BlockTags.FLOWERS, BlockTags.CROPS, BlockTags.CAVE_VINES)
+      .addTags(SAPLINGS, BlockTags.FLOWERS, BlockTags.CROPS, BlockTags.CAVE_VINES)
         .add(key(Blocks.BROWN_MUSHROOM), key(Blocks.RED_MUSHROOM), key(Blocks.SUGAR_CANE), key(Blocks.LILY_PAD), key(Blocks.NETHER_WART), key(Blocks.COCOA), key(Blocks.CHORUS_PLANT), key(Blocks.CHORUS_FLOWER),
              key(Blocks.SWEET_BERRY_BUSH), key(Blocks.WARPED_FUNGUS), key(Blocks.CRIMSON_FUNGUS), key(Blocks.WEEPING_VINES), key(Blocks.WEEPING_VINES_PLANT), key(Blocks.TWISTING_VINES), key(Blocks.TWISTING_VINES_PLANT),
              key(Blocks.SPORE_BLOSSOM), key(Blocks.MOSS_CARPET), key(Blocks.BIG_DRIPLEAF), key(Blocks.BIG_DRIPLEAF_STEM), key(Blocks.SMALL_DRIPLEAF),
@@ -565,7 +567,7 @@ public class BlockTagProvider extends TagsProvider<Block> {
     tag(TinkerTags.Blocks.MINABLE_WITH_SHEARS)
       .add(Blocks.AZALEA, Blocks.COBWEB, Blocks.DRIED_KELP_BLOCK, Blocks.GLOW_LICHEN, Blocks.LILY_PAD, Blocks.REDSTONE_WIRE, Blocks.HANGING_ROOTS,
            Blocks.TRIPWIRE, Blocks.TWISTING_VINES_PLANT, Blocks.TWISTING_VINES, Blocks.VINE, Blocks.WEEPING_VINES_PLANT, Blocks.WEEPING_VINES)
-      .addTags(BlockTags.CAVE_VINES, BlockTags.LEAVES, BlockTags.WOOL, BlockTags.SAPLINGS, BlockTags.FLOWERS, BlockTags.CORAL_PLANTS);
+      .addTags(BlockTags.CAVE_VINES, BlockTags.LEAVES, BlockTags.WOOL, SAPLINGS, BlockTags.FLOWERS, BlockTags.CORAL_PLANTS);
     // scythe/kama does hoe or shear blocks
     tag(TinkerTags.Blocks.MINABLE_WITH_SCYTHE)
       .add(Blocks.KELP, Blocks.KELP_PLANT, Blocks.NETHER_WART, Blocks.SMALL_DRIPLEAF, Blocks.SUGAR_CANE)

@@ -109,6 +109,8 @@ import java.lang.reflect.Field;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 
 /**
  * Contains blocks and items relevant to structures and world gen
@@ -352,7 +354,7 @@ public final class TinkerWorld extends TinkerModule {
 
   @SubscribeEvent
   void registerSpawnPlacement(RegisterSpawnPlacementsEvent event) {
-    event.register(EntityType.SLIME, null, null, new SlimePlacementPredicate<>(TinkerTags.Blocks.EARTH_SLIME_SPAWN), Operation.OR);
+    event.register(EntityTypes.SLIME, null, null, new SlimePlacementPredicate<>(TinkerTags.Blocks.EARTH_SLIME_SPAWN), Operation.OR);
     event.register(skySlimeEntity.get(),   SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new SlimePlacementPredicate<>(TinkerTags.Blocks.SKY_SLIME_SPAWN), Operation.OR);
     event.register(enderSlimeEntity.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new SlimePlacementPredicate<>(TinkerTags.Blocks.ENDER_SLIME_SPAWN), Operation.OR);
     event.register(terracubeEntity.get(),  SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, TerracubeEntity::canSpawnHere, Operation.OR);
@@ -361,8 +363,8 @@ public final class TinkerWorld extends TinkerModule {
 
   @SubscribeEvent
   void addBlockEntityBlocks(BlockEntityTypeAddBlocksEvent event) {
-    heads.forEach((type, head) -> event.modify(BlockEntityType.SKULL, head));
-    wallHeads.forEach((type, head) -> event.modify(BlockEntityType.SKULL, wallHeads.get(type)));
+    heads.forEach((type, head) -> event.modify(BlockEntityTypes.SKULL, head));
+    wallHeads.forEach((type, head) -> event.modify(BlockEntityTypes.SKULL, wallHeads.get(type)));
   }
 
   @SubscribeEvent
