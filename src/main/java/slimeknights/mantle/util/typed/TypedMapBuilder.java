@@ -1,0 +1,38 @@
+package slimeknights.mantle.util.typed;
+
+import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import slimeknights.mantle.util.typed.TypedMap.Key;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+/** Builder for a typed map, ensures key value pairs are consistent */
+@SuppressWarnings("unused")
+public class TypedMapBuilder {
+  private final Map<Key<?>,Object> builder = new HashMap<>();
+
+  public static TypedMapBuilder builder() {
+    return new TypedMapBuilder();
+  }
+
+  public TypedMapBuilder putAll(TypedMap map) {
+    for (Key<?> key : map.keySet()) {
+      builder.put(key, Objects.requireNonNull(map.get(key)));
+    }
+    return this;
+  }
+
+  @CanIgnoreReturnValue
+  public <K> TypedMapBuilder put(Key<K> key, K value) {
+    builder.put(key, value);
+    return this;
+  }
+
+  public TypedMap build() {
+    if (builder.isEmpty()) {
+      return TypedMap.EMPTY;
+    }
+    return new BackedTypedMap(Map.copyOf(builder));
+  }
+}
