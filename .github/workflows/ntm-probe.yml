@@ -1,0 +1,33 @@
+name: ntm-probe
+# Temporary: what NTM NEXT 1.0.5 (the server's) and 1.0.6 put in their common ingot tags.
+on:
+  push:
+    branches: [tmp/ntm-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tags of NTM NEXT
+        shell: bash
+        run: |
+          curl -fsSL -o hbm105.jar https://edge.forgecdn.net/files/9690/58/hbm-neoforge-1.0.5-mc26.2.jar
+          curl -fsSL -o hbm106.jar https://edge.forgecdn.net/files/10021/655/hbm-neoforge-1.0.6-mc26.2.jar
+          for jar in hbm105.jar hbm106.jar; do
+            echo "===== $jar"
+            unzip -l "$jar" | grep -cE "data/c/tags/item/" || true
+            for t in titanium workers_alloy starmetal cmbsteel schrabidium dura_steel lead uranium aluminum steel; do
+              f="data/c/tags/item/ingots/$t.json"
+              printf '%s: ' "$t"; unzip -p "$jar" "$f" 2>/dev/null | tr -d ' \n' || printf 'ABSENT'; echo
+            done
+            echo "--- other files naming c:ingots/titanium or replace:true in c tags"
+            unzip -l "$jar" | awk '{print $4}' | grep -E "^data/.*/tags/.*\.json$" > files.txt
+            while read -r f; do
+              body=$(unzip -p "$jar" "$f" | tr -d ' \n')
+              case "$body" in *'"replace":true'*) echo "REPLACE $f $body" | cut -c1-300;; esac
+              case "$f:$body" in *'ingots/titanium'*) echo "MENTION $f" ;; esac
+            done < files.txt | head -40
+            echo "--- item ids with titanium ingot"
+            unzip -l "$jar" | awk '{print $4}' | grep -E "assets/hbm/(models/item|items)/.*(ingot_titanium|ingot_desh|ingot_dura_steel|ingot_schrabidium)" | head
+          done
