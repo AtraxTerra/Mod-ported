@@ -325,12 +325,34 @@ public final class TinkerFluids extends TinkerModule {
   }
 
   void registerBrewing(RegisterBrewingRecipesEvent event) {
-    event.getBuilder().addRecipe(new BrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(Items.GUNPOWDER), new ItemStack(splashBottle.get())));
-    event.getBuilder().addRecipe(new BrewingRecipe(Ingredient.of(splashBottle.get()), Ingredient.of(Items.DRAGON_BREATH), new ItemStack(lingeringBottle.get())));
+    // no ItemStack here: Create runs the brewing bootstrap while recipes load, before item components are bound,
+    // and a stack built then stops the server ("Components not bound yet"). The outputs are built when brewing.
+    event.getBuilder().addRecipe(new LazyBrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(Items.GUNPOWDER), splashBottle));
+    event.getBuilder().addRecipe(new LazyBrewingRecipe(Ingredient.of(splashBottle.get()), Ingredient.of(Items.DRAGON_BREATH), lingeringBottle));
     for (SlimeType type : SlimeType.values()) {
-      event.getBuilder().addRecipe(new BrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(TinkerWorld.congealedSlime.get(type)), new ItemStack(slimeBottle.get(type))));
+      event.getBuilder().addRecipe(new LazyBrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(TinkerWorld.congealedSlime.get(type)), slimeBottle.get(type)));
     }
-    event.getBuilder().addRecipe(new BrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(Blocks.MAGMA_BLOCK), new ItemStack(magmaBottle.get())));
+    event.getBuilder().addRecipe(new LazyBrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(Blocks.MAGMA_BLOCK), magmaBottle));
+  }
+
+  /** A brewing recipe that builds its output stack only when asked, never while it is registered */
+  private static class LazyBrewingRecipe extends BrewingRecipe {
+    private final ItemLike result;
+
+    LazyBrewingRecipe(Ingredient input, Ingredient ingredient, ItemLike result) {
+      super(input, ingredient, ItemStack.EMPTY);
+      this.result = result;
+    }
+
+    @Override
+    public ItemStack getOutput() {
+      return new ItemStack(result);
+    }
+
+    @Override
+    public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
+      return isInput(input) && isIngredient(ingredient) ? new ItemStack(result) : ItemStack.EMPTY;
+    }
   }
 
   @SubscribeEvent

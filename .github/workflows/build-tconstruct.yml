@@ -189,8 +189,9 @@ jobs:
         run: ./gradlew jar -Pmantle_libs=deps/mantle/build/libs --console=plain
 
       # The compat metals light up on their mods' common tags: the dev runs get DoHy's published jar and the
-      # NTM NEXT the server runs (with CrankShaft, its one required library) in run/mods.
-      - name: Fetch DoHy and NTM NEXT for the compat test
+      # NTM NEXT the server runs (with CrankShaft, its one required library) in run/mods, and the Create Fly
+      # and Steam 'n' Rails of the server, whose hooks run while recipes load.
+      - name: Fetch DoHy, NTM NEXT and Create Fly for the compat test
         shell: bash
         run: |
           mkdir -p run/mods
@@ -207,6 +208,11 @@ jobs:
           fetch hbm-neoforge-1.0.5-mc26.2.jar "https://edge.forgecdn.net/files/9690/58/hbm-neoforge-1.0.5-mc26.2.jar"
           fetch crankshaft-neoforge-1.7.1-mc26.2.jar \
             "https://edge.forgecdn.net/files/9690/13/crankshaft-neoforge-1.7.1-mc26.2.jar"
+          # Create Fly and Steam 'n' Rails, as on the server: Create runs the brewing bootstrap while recipes load
+          fetch create-fly-26.2-neoforge-6.0.9-1.jar \
+            "https://github.com/AtraxTerra/Mod-ported/releases/download/server-latest/create-fly-26.2-neoforge-6.0.9-1.jar"
+          fetch Steam_Rails-1.7.3.4+neoforge-mc26.2.jar \
+            "https://github.com/AtraxTerra/Mod-ported/releases/download/snr-latest/Steam_Rails-1.7.3.4%2Bneoforge-mc26.2.jar"
           ls -l run/mods
 
       # Gate 2: the dedicated server must reach "Done" with no mixin APPLY failure. It also lists
