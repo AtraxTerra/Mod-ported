@@ -230,6 +230,20 @@ public final class TinkerFluids extends TinkerModule {
   // twilight
   public static final FlowingFluidObject<? extends FlowingFluid> moltenSteeleaf = FLUIDS.registerMetal("molten_steeleaf").type(hot("molten_steeleaf").temperature(1234).lightLevel(10)).block(createBurning(MapColor.COLOR_GREEN, 10, 10, 6f)).bucket().flowing();
   public static final FlowingFluidObject<? extends FlowingFluid> fieryLiquid = FLUIDS.register("fiery_liquid").type(hot("fiery_liquid").temperature(1800).lightLevel(15)).block(createBurning(MapColor.CRIMSON_HYPHAE, 15, 20, 6f)).tickRate(30).bucket().flowing();
+  // Paladium (the DoHy mod, namespace palamod). Up to 1300 they melt with lava; green paladium and endium
+  // need blazing blood, like the end-game alloys.
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenPaladium = FLUIDS.registerMetal("molten_paladium").type(hot("molten_paladium").temperature(1300).lightLevel(12)).block(createBurning(MapColor.COLOR_ORANGE, 12, 10, 7f)).bucket().commonTag().flowing();
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenGreenPaladium = FLUIDS.registerMetal("molten_green_paladium").type(hot("molten_green_paladium").temperature(1350).lightLevel(13)).block(createBurning(MapColor.EMERALD, 13, 10, 7f)).bucket().commonTag().flowing();
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenTitane = FLUIDS.registerMetal("molten_titane").type(hot("molten_titane").temperature(1275).lightLevel(10)).block(createBurning(MapColor.METAL, 10, 10, 6f)).bucket().commonTag().flowing();
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenPaladiumAmethyst = FLUIDS.registerMetal("molten_paladium_amethyst").type(hot("molten_paladium_amethyst").temperature(1250).lightLevel(12)).block(createBurning(MapColor.COLOR_MAGENTA, 12, 10, 6f)).bucket().commonTag().flowing();
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenEndium = FLUIDS.registerMetal("molten_endium").type(hot("molten_endium").temperature(1600).lightLevel(14)).block(createBurning(MapColor.COLOR_BLUE, 14, 10, 8f)).bucket().commonTag().flowing();
+  // HBM's Nuclear Tech Mod (NTM NEXT, namespace hbm): titanium and desh melt with lava, the rest need blazing blood
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenTitanium = FLUIDS.registerMetal("molten_titanium").type(hot("molten_titanium").temperature(1290).lightLevel(11)).block(createBurning(MapColor.METAL, 11, 10, 6f)).bucket().commonTag().flowing();
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenDesh = FLUIDS.registerMetal("molten_desh").type(hot("molten_desh").temperature(1300).lightLevel(12)).block(createBurning(MapColor.COLOR_RED, 12, 10, 6f)).bucket().commonTag().flowing();
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenDuraSteel = FLUIDS.registerMetal("molten_dura_steel").type(hot("molten_dura_steel").temperature(1350).lightLevel(11)).block(createBurning(MapColor.COLOR_CYAN, 11, 10, 7f)).bucket().commonTag().flowing();
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenStarmetal = FLUIDS.registerMetal("molten_starmetal").type(hot("molten_starmetal").temperature(1500).lightLevel(14)).block(createBurning(MapColor.COLOR_LIGHT_BLUE, 14, 10, 8f)).bucket().commonTag().flowing();
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenCombineSteel = FLUIDS.registerMetal("molten_combine_steel").type(hot("molten_combine_steel").temperature(1550).lightLevel(12)).block(createBurning(MapColor.TERRACOTTA_BLUE, 12, 10, 8f)).bucket().commonTag().flowing();
+  public static final FlowingFluidObject<? extends FlowingFluid> moltenSchrabidium = FLUIDS.registerMetal("molten_schrabidium").type(hot("molten_schrabidium").temperature(1750).lightLevel(15)).block(createBurning(MapColor.DIAMOND, 15, 10, 10f)).bucket().commonTag().flowing();
 
   // fluid data serializer
   public static final FluidDataSerializer FLUID_DATA_SERIALIZER = new FluidDataSerializer();
@@ -311,12 +325,34 @@ public final class TinkerFluids extends TinkerModule {
   }
 
   void registerBrewing(RegisterBrewingRecipesEvent event) {
-    event.getBuilder().addRecipe(new BrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(Items.GUNPOWDER), new ItemStack(splashBottle.get())));
-    event.getBuilder().addRecipe(new BrewingRecipe(Ingredient.of(splashBottle.get()), Ingredient.of(Items.DRAGON_BREATH), new ItemStack(lingeringBottle.get())));
+    // no ItemStack here: Create runs the brewing bootstrap while recipes load, before item components are bound,
+    // and a stack built then stops the server ("Components not bound yet"). The outputs are built when brewing.
+    event.getBuilder().addRecipe(new LazyBrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(Items.GUNPOWDER), splashBottle));
+    event.getBuilder().addRecipe(new LazyBrewingRecipe(Ingredient.of(splashBottle.get()), Ingredient.of(Items.DRAGON_BREATH), lingeringBottle));
     for (SlimeType type : SlimeType.values()) {
-      event.getBuilder().addRecipe(new BrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(TinkerWorld.congealedSlime.get(type)), new ItemStack(slimeBottle.get(type))));
+      event.getBuilder().addRecipe(new LazyBrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(TinkerWorld.congealedSlime.get(type)), slimeBottle.get(type)));
     }
-    event.getBuilder().addRecipe(new BrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(Blocks.MAGMA_BLOCK), new ItemStack(magmaBottle.get())));
+    event.getBuilder().addRecipe(new LazyBrewingRecipe(Ingredient.of(Items.GLASS_BOTTLE), Ingredient.of(Blocks.MAGMA_BLOCK), magmaBottle));
+  }
+
+  /** A brewing recipe that builds its output stack only when asked, never while it is registered */
+  private static class LazyBrewingRecipe extends BrewingRecipe {
+    private final ItemLike result;
+
+    LazyBrewingRecipe(Ingredient input, Ingredient ingredient, ItemLike result) {
+      super(input, ingredient, ItemStack.EMPTY);
+      this.result = result;
+    }
+
+    @Override
+    public ItemStack getOutput() {
+      return new ItemStack(result);
+    }
+
+    @Override
+    public ItemStack getOutput(ItemStack input, ItemStack ingredient) {
+      return isInput(input) && isIngredient(ingredient) ? new ItemStack(result) : ItemStack.EMPTY;
+    }
   }
 
   @SubscribeEvent
@@ -426,6 +462,18 @@ public final class TinkerFluids extends TinkerModule {
       DispenserBlock.registerBehavior(moltenBendalloy, dispenseBucket);
       DispenserBlock.registerBehavior(moltenSteeleaf, dispenseBucket);
       DispenserBlock.registerBehavior(fieryLiquid, dispenseBucket);
+      // Paladium and NTM
+      DispenserBlock.registerBehavior(moltenPaladium, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenGreenPaladium, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenTitane, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenPaladiumAmethyst, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenEndium, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenTitanium, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenDesh, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenDuraSteel, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenStarmetal, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenCombineSteel, dispenseBucket);
+      DispenserBlock.registerBehavior(moltenSchrabidium, dispenseBucket);
     });
   }
 
@@ -536,6 +584,18 @@ public final class TinkerFluids extends TinkerModule {
     acceptMolten(output, moltenBendalloy);
     acceptCompat(output, moltenSteeleaf, MaterialIds.steeleaf);
     acceptCompat(output, fieryLiquid, "fiery", MaterialIds.fiery);
+    // Paladium (palamod) and NTM (hbm)
+    acceptCompat(output, moltenPaladium, "paladium", MaterialIds.paladium);
+    acceptCompat(output, moltenGreenPaladium, "green_paladium", MaterialIds.greenPaladium);
+    acceptCompat(output, moltenTitane, "titane", MaterialIds.titane);
+    acceptCompat(output, moltenPaladiumAmethyst, "amethyst", MaterialIds.paladiumAmethyst);
+    acceptCompat(output, moltenEndium, "endium", MaterialIds.endium);
+    acceptCompat(output, moltenTitanium, "titanium", MaterialIds.titanium);
+    acceptCompat(output, moltenDesh, "workers_alloy", MaterialIds.desh);
+    acceptCompat(output, moltenDuraSteel, "dura_steel", MaterialIds.duraSteel);
+    acceptCompat(output, moltenStarmetal, "starmetal", MaterialIds.starmetal);
+    acceptCompat(output, moltenCombineSteel, "cmbsteel", MaterialIds.combineSteel);
+    acceptCompat(output, moltenSchrabidium, "schrabidium", MaterialIds.schrabidium);
     BuiltInRegistries.POTION.listElements().forEachOrdered(holder ->
       output.accept(PotionFluidType.potionBucket(holder.getKey())));
 

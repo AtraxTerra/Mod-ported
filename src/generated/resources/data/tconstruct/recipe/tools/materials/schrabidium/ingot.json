@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/schrabidium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/schrabidium/ingot",
+  "ingredient": "#c:ingots/schrabidium",
+  "material": "tconstruct:schrabidium",
+  "needed": 1,
+  "value": 1
+}

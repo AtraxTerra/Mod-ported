@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:dusts/starmetal"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/starmetal/dust",
+  "ingredient": "#c:dusts/starmetal",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_starmetal"
+  },
+  "temperature": 1200,
+  "time": 54
+}

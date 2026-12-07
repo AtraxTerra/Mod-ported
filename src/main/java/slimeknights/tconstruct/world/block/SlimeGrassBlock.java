@@ -141,7 +141,7 @@ public class SlimeGrassBlock extends SnowyBlock implements BonemealableBlock {
     }
     // Match vanilla's light opacity check. The 26.1 API exposes the shape-aware
     // LightEngine overload instead of the older Level/BlockPos overload.
-    return LightEngine.getLightBlockInto(targetState, aboveState, Direction.UP, aboveState.getLightDampening()) < LightEngine.MAX_LEVEL;
+    return LightEngine.getLightDampeningInto(targetState, aboveState, Direction.UP, aboveState.getLightDampening()) < LightEngine.MAX_LEVEL;
   }
 
   /** Checks if the grass at the given position can spread */

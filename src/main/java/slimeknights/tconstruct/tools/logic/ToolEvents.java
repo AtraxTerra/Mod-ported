@@ -97,6 +97,7 @@ import com.google.common.collect.MapMaker;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import net.minecraft.world.entity.EntityTypes;
 
 /**
  * Event subscriber for tool events
@@ -519,8 +520,8 @@ public class ToolEvents {
     }
 
     // when damaging ender dragons, may drop scales - must be player caused explosion, end crystals and TNT are examples
-    if (amount > 0 && Config.COMMON.dropDragonScales.get() && entity.getType() == EntityType.ENDER_DRAGON && event.getNewDamage() > 0
-        && source.is(DamageTypeTags.IS_EXPLOSION) && source.getEntity() != null && source.getEntity().getType() == EntityType.PLAYER) {
+    if (amount > 0 && Config.COMMON.dropDragonScales.get() && entity.getType() == EntityTypes.ENDER_DRAGON && event.getNewDamage() > 0
+        && source.is(DamageTypeTags.IS_EXPLOSION) && source.getEntity() != null && source.getEntity().getType() == EntityTypes.PLAYER) {
       // drops 1 - 8 scales
       ModifierUtil.dropItem(entity, new ItemStack(TinkerModifiers.dragonScale, 1 + entity.level().getRandom().nextInt(8)));
     }

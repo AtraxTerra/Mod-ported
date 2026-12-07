@@ -215,6 +215,26 @@ public class MaterialTraitsDataProvider extends AbstractMaterialTraitDataProvide
     addDefaultTraits(MaterialIds.allthemodium, ModifierIds.modiumForged);
     addDefaultTraits(MaterialIds.vibranium, ModifierIds.modiumForged);
     addDefaultTraits(MaterialIds.unobtainium, ModifierIds.modiumForged);
+    // Paladium (palamod)
+    addDefaultTraits(MaterialIds.paladiumAmethyst, ModifierIds.crystalbound);
+    addTraits(MaterialIds.paladiumAmethyst, ARMOR, ModifierIds.magicProtection);
+    addDefaultTraits(MaterialIds.titane, ModifierIds.dense);
+    addDefaultTraits(MaterialIds.paladium, ModifierIds.enhanced);
+    addTraits(MaterialIds.paladium, ARMOR, ModifierIds.revitalizing);
+    addDefaultTraits(MaterialIds.greenPaladium, ModifierIds.maintained);
+    addTraits(MaterialIds.greenPaladium, ARMOR, ModifierIds.kinetic);
+    addDefaultTraits(MaterialIds.endium, ModifierIds.enderference);
+    addTraits(MaterialIds.endium, ARMOR, ModifierIds.enderclearance);
+    // NTM NEXT (hbm)
+    addDefaultTraits(MaterialIds.titanium, ModifierIds.lightweight);
+    addDefaultTraits(MaterialIds.desh, ModifierIds.solid);
+    addDefaultTraits(MaterialIds.duraSteel, TinkerModifiers.momentum);
+    addTraits(MaterialIds.duraSteel, ARMOR, ModifierIds.projectileProtection);
+    addDefaultTraits(MaterialIds.starmetal, ModifierIds.magnetic);
+    addDefaultTraits(MaterialIds.combineSteel, ModifierIds.valiant);
+    addTraits(MaterialIds.combineSteel, ARMOR, ModifierIds.stalwart);
+    addDefaultTraits(MaterialIds.schrabidium, ModifierIds.decay);
+    addTraits(MaterialIds.schrabidium, ARMOR, ModifierIds.warded);
 
     // slimesuit slime
     addTraits(MaterialIds.earthslime, SlimeStats.ID, ModifierIds.overgrowth, TinkerModifiers.overslime.getId());

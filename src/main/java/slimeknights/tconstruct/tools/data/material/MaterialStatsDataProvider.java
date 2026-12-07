@@ -338,6 +338,53 @@ public class MaterialStatsDataProvider extends AbstractMaterialStatsDataProvider
                      new HeadMaterialStats(32767, 25.0f, UNOBTAINIUM, 35.0f),
                      HandleMaterialStats.multipliers().durability(1.75f).miningSpeed(1.35f).attackSpeed(1.15f).attackDamage(1.50f).build(),
                      StatlessMaterialStats.BINDING);
+    // Paladium (palamod): about 80% of the DoHy tools of the same metal (durability, efficiency, damage),
+    // which keeps them worth making next to those before any modifier
+    addMaterialStats(MaterialIds.paladiumAmethyst,
+                     new HeadMaterialStats(1600, 16.0f, DIAMOND, 2.5f),
+                     HandleMaterialStats.multipliers().durability(1.05f).miningSpeed(1.05f).build(),
+                     StatlessMaterialStats.BINDING);
+    addMaterialStats(MaterialIds.titane,
+                     new HeadMaterialStats(2400, 18.5f, DIAMOND, 3.0f),
+                     HandleMaterialStats.multipliers().durability(1.15f).attackSpeed(0.95f).build(),
+                     StatlessMaterialStats.BINDING);
+    addMaterialStats(MaterialIds.paladium,
+                     new HeadMaterialStats(4000, 22.5f, DIAMOND, 4.75f),
+                     HandleMaterialStats.multipliers().durability(1.1f).miningSpeed(1.05f).attackDamage(1.1f).build(),
+                     StatlessMaterialStats.BINDING);
+    addMaterialStats(MaterialIds.greenPaladium,
+                     new HeadMaterialStats(4000, 28.0f, DIAMOND, 4.75f),
+                     HandleMaterialStats.multipliers().miningSpeed(1.15f).attackSpeed(1.05f).build(),
+                     StatlessMaterialStats.BINDING);
+    addMaterialStats(MaterialIds.endium,
+                     new HeadMaterialStats(4000, 32.0f, NETHERITE, 5.75f),
+                     HandleMaterialStats.multipliers().durability(1.2f).miningSpeed(1.1f).attackDamage(1.15f).build(),
+                     StatlessMaterialStats.BINDING);
+    // NTM NEXT (hbm): about 80% of NTM's own tool tiers; desh, unbreakable there, gets durability instead
+    addMaterialStats(MaterialIds.titanium,
+                     new HeadMaterialStats(800, 7.5f, DIAMOND, 2.5f),
+                     HandleMaterialStats.multipliers().durability(0.95f).attackSpeed(1.1f).build(),
+                     StatlessMaterialStats.BINDING);
+    addMaterialStats(MaterialIds.desh,
+                     new HeadMaterialStats(2500, 6.5f, IRON, 2.5f),
+                     HandleMaterialStats.multipliers().durability(1.25f).miningSpeed(0.9f).build(),
+                     StatlessMaterialStats.BINDING);
+    addMaterialStats(MaterialIds.duraSteel,
+                     new HeadMaterialStats(1200, 10.0f, DIAMOND, 2.75f),
+                     HandleMaterialStats.multipliers().durability(0.95f).miningSpeed(1.15f).build(),
+                     StatlessMaterialStats.BINDING);
+    addMaterialStats(MaterialIds.starmetal,
+                     new HeadMaterialStats(2400, 16.0f, DIAMOND, 3.5f),
+                     HandleMaterialStats.multipliers().durability(1.1f).miningSpeed(1.1f).attackSpeed(1.05f).build(),
+                     StatlessMaterialStats.BINDING);
+    addMaterialStats(MaterialIds.combineSteel,
+                     new HeadMaterialStats(6800, 32.0f, DIAMOND, 4.5f),
+                     HandleMaterialStats.multipliers().durability(1.2f).attackSpeed(0.95f).attackDamage(1.15f).build(),
+                     StatlessMaterialStats.BINDING);
+    addMaterialStats(MaterialIds.schrabidium,
+                     new HeadMaterialStats(8000, 40.0f, NETHERITE, 6.0f),
+                     HandleMaterialStats.multipliers().durability(1.25f).miningSpeed(1.15f).attackDamage(1.2f).build(),
+                     StatlessMaterialStats.BINDING);
   }
 
   private void addRanged() {
@@ -556,6 +603,41 @@ public class MaterialStatsDataProvider extends AbstractMaterialStatsDataProvider
     addMaterialStats(MaterialIds.unobtainium,
                      new LimbMaterialStats(32767, 0.55f, 0.70f, 0.25f),
                      new GripMaterialStats(0.40f, 0.25f, 35.0f));
+    // Paladium (palamod)
+    addMaterialStats(MaterialIds.paladiumAmethyst,
+                     new LimbMaterialStats(1600, 0.05f, 0.1f, 0.05f),
+                     new GripMaterialStats(0.1f, 0.05f, 2.5f));
+    addMaterialStats(MaterialIds.titane,
+                     new LimbMaterialStats(2400, 0.0f, 0.15f, 0.05f),
+                     new GripMaterialStats(0.15f, 0.0f, 3.0f));
+    addMaterialStats(MaterialIds.paladium,
+                     new LimbMaterialStats(4000, 0.1f, 0.2f, 0.1f),
+                     new GripMaterialStats(0.2f, 0.1f, 4.75f));
+    addMaterialStats(MaterialIds.greenPaladium,
+                     new LimbMaterialStats(4000, 0.25f, 0.15f, 0.1f),
+                     new GripMaterialStats(0.2f, 0.15f, 4.5f));
+    addMaterialStats(MaterialIds.endium,
+                     new LimbMaterialStats(4000, 0.2f, 0.25f, 0.15f),
+                     new GripMaterialStats(0.25f, 0.15f, 5.75f));
+    // NTM NEXT (hbm)
+    addMaterialStats(MaterialIds.titanium,
+                     new LimbMaterialStats(800, 0.15f, 0.05f, 0.05f),
+                     new GripMaterialStats(0.05f, 0.1f, 2.5f));
+    addMaterialStats(MaterialIds.desh,
+                     new LimbMaterialStats(2500, -0.1f, 0.1f, 0.0f),
+                     new GripMaterialStats(0.2f, -0.05f, 2.5f));
+    addMaterialStats(MaterialIds.duraSteel,
+                     new LimbMaterialStats(1200, 0.2f, 0.05f, 0.0f),
+                     new GripMaterialStats(0.05f, 0.05f, 2.75f));
+    addMaterialStats(MaterialIds.starmetal,
+                     new LimbMaterialStats(2400, 0.1f, 0.2f, 0.15f),
+                     new GripMaterialStats(0.15f, 0.1f, 3.5f));
+    addMaterialStats(MaterialIds.combineSteel,
+                     new LimbMaterialStats(6800, 0.05f, 0.25f, 0.1f),
+                     new GripMaterialStats(0.25f, 0.05f, 4.5f));
+    addMaterialStats(MaterialIds.schrabidium,
+                     new LimbMaterialStats(8000, 0.25f, 0.3f, 0.2f),
+                     new GripMaterialStats(0.3f, 0.2f, 6.0f));
   }
 
   private void addAmmo() {
@@ -611,6 +693,18 @@ public class MaterialStatsDataProvider extends AbstractMaterialStatsDataProvider
     addMaterialStats(MaterialIds.allthemodium, StatlessMaterialStats.ARROW_HEAD);
     addMaterialStats(MaterialIds.vibranium, StatlessMaterialStats.ARROW_HEAD);
     addMaterialStats(MaterialIds.unobtainium, StatlessMaterialStats.ARROW_HEAD);
+    // Paladium (palamod) and NTM
+    addMaterialStats(MaterialIds.paladiumAmethyst, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.titane, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.paladium, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.greenPaladium, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.endium, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.titanium, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.desh, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.duraSteel, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.starmetal, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.combineSteel, StatlessMaterialStats.ARROW_HEAD);
+    addMaterialStats(MaterialIds.schrabidium, StatlessMaterialStats.ARROW_HEAD);
     addMaterialStats(MaterialIds.blazewood, StatlessMaterialStats.ARROW_SHAFT);
     addMaterialStats(MaterialIds.blazingBone, StatlessMaterialStats.ARROW_SHAFT);
     addMaterialStats(MaterialIds.knightly, StatlessMaterialStats.ARROW_HEAD);
@@ -706,6 +800,19 @@ public class MaterialStatsDataProvider extends AbstractMaterialStatsDataProvider
     addArmorShieldStats(MaterialIds.allthemodium, PlatingMaterialStats.builder().durabilityFactor(2048).armor(4, 9, 7, 4).toughness(5).knockbackResistance(0.5f), StatlessMaterialStats.MAILLE);
     addArmorShieldStats(MaterialIds.vibranium,    PlatingMaterialStats.builder().durabilityFactor(2048).armor(6, 11, 9, 6).toughness(9).knockbackResistance(0.8f), StatlessMaterialStats.MAILLE);
     addArmorShieldStats(MaterialIds.unobtainium,  PlatingMaterialStats.builder().durabilityFactor(2048).armor(8, 13, 11, 8).toughness(15).knockbackResistance(1.0f), StatlessMaterialStats.MAILLE);
+    // Paladium (palamod)
+    addArmorShieldStats(MaterialIds.paladiumAmethyst, PlatingMaterialStats.builder().durabilityFactor(40).armor(3, 6, 8, 3).toughness(2.0f), StatlessMaterialStats.MAILLE);
+    addArmorShieldStats(MaterialIds.titane, PlatingMaterialStats.builder().durabilityFactor(50).armor(3, 6, 8, 3).toughness(2.5f), StatlessMaterialStats.MAILLE);
+    addArmorShieldStats(MaterialIds.paladium, PlatingMaterialStats.builder().durabilityFactor(70).armor(3, 7, 9, 3).toughness(3.5f), StatlessMaterialStats.MAILLE);
+    addArmorShieldStats(MaterialIds.greenPaladium, PlatingMaterialStats.builder().durabilityFactor(65).armor(3, 7, 9, 3).toughness(3.0f).knockbackResistance(0.05f), StatlessMaterialStats.MAILLE);
+    addArmorShieldStats(MaterialIds.endium, PlatingMaterialStats.builder().durabilityFactor(90).armor(4, 8, 10, 4).toughness(4.0f).knockbackResistance(0.1f), StatlessMaterialStats.MAILLE);
+    // NTM NEXT (hbm)
+    addArmorShieldStats(MaterialIds.titanium, PlatingMaterialStats.builder().durabilityFactor(33).armor(2, 5, 7, 2).toughness(1.5f), StatlessMaterialStats.MAILLE);
+    addArmorShieldStats(MaterialIds.desh, PlatingMaterialStats.builder().durabilityFactor(45).armor(2, 6, 7, 2).toughness(2.0f), StatlessMaterialStats.MAILLE);
+    addArmorShieldStats(MaterialIds.duraSteel, PlatingMaterialStats.builder().durabilityFactor(38).armor(3, 6, 8, 3).toughness(2.0f), StatlessMaterialStats.MAILLE);
+    addArmorShieldStats(MaterialIds.starmetal, PlatingMaterialStats.builder().durabilityFactor(50).armor(3, 6, 8, 3).toughness(3.0f), StatlessMaterialStats.MAILLE);
+    addArmorShieldStats(MaterialIds.combineSteel, PlatingMaterialStats.builder().durabilityFactor(75).armor(3, 7, 9, 3).toughness(3.5f).knockbackResistance(0.05f), StatlessMaterialStats.MAILLE);
+    addArmorShieldStats(MaterialIds.schrabidium, PlatingMaterialStats.builder().durabilityFactor(100).armor(4, 8, 10, 4).toughness(4.0f).knockbackResistance(0.1f), StatlessMaterialStats.MAILLE);
   }
 
   private void addSlimesuit() {

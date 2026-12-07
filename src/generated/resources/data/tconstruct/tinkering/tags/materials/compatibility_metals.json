@@ -28,6 +28,50 @@
       "id": "tconstruct:fiery",
       "required": false
     },
-    "#tconstruct:compatibility_metals/blocks"
+    "#tconstruct:compatibility_metals/blocks",
+    {
+      "id": "tconstruct:paladium_amethyst",
+      "required": false
+    },
+    {
+      "id": "tconstruct:titane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:paladium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:green_paladium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:endium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:titanium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:desh",
+      "required": false
+    },
+    {
+      "id": "tconstruct:dura_steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:starmetal",
+      "required": false
+    },
+    {
+      "id": "tconstruct:combine_steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:schrabidium",
+      "required": false
+    }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/amethyst"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/paladium_amethyst/nugget",
+  "ingredient": "#c:nuggets/amethyst",
+  "material": "tconstruct:paladium_amethyst",
+  "needed": 9,
+  "value": 1
+}

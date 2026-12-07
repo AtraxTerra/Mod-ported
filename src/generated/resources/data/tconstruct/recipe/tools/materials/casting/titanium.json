@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/titanium"
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_titanium"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_titanium"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/titanium",
+  "output": "tconstruct:titanium",
+  "temperature": 990
+}

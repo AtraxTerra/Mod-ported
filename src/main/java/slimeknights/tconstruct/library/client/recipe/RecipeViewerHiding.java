@@ -61,7 +61,20 @@ public final class RecipeViewerHiding {
     return List.of(
       new ExtraCompat(TinkerFluids.moltenAllthemodium, "allthemodium", MaterialIds.allthemodium),
       new ExtraCompat(TinkerFluids.moltenVibranium, "vibranium", MaterialIds.vibranium),
-      new ExtraCompat(TinkerFluids.moltenUnobtainium, "unobtainium", MaterialIds.unobtainium));
+      new ExtraCompat(TinkerFluids.moltenUnobtainium, "unobtainium", MaterialIds.unobtainium),
+      // Paladium (palamod)
+      new ExtraCompat(TinkerFluids.moltenPaladium, "paladium", MaterialIds.paladium),
+      new ExtraCompat(TinkerFluids.moltenGreenPaladium, "green_paladium", MaterialIds.greenPaladium),
+      new ExtraCompat(TinkerFluids.moltenTitane, "titane", MaterialIds.titane),
+      new ExtraCompat(TinkerFluids.moltenPaladiumAmethyst, "amethyst", MaterialIds.paladiumAmethyst),
+      new ExtraCompat(TinkerFluids.moltenEndium, "endium", MaterialIds.endium),
+      // NTM NEXT (hbm)
+      new ExtraCompat(TinkerFluids.moltenTitanium, "titanium", MaterialIds.titanium),
+      new ExtraCompat(TinkerFluids.moltenDesh, "workers_alloy", MaterialIds.desh),
+      new ExtraCompat(TinkerFluids.moltenDuraSteel, "dura_steel", MaterialIds.duraSteel),
+      new ExtraCompat(TinkerFluids.moltenStarmetal, "starmetal", MaterialIds.starmetal),
+      new ExtraCompat(TinkerFluids.moltenCombineSteel, "cmbsteel", MaterialIds.combineSteel),
+      new ExtraCompat(TinkerFluids.moltenSchrabidium, "schrabidium", MaterialIds.schrabidium));
   }
 
   /**

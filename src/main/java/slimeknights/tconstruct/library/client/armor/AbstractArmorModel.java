@@ -8,8 +8,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.object.equipment.ElytraModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -60,28 +61,62 @@ public abstract class AbstractArmorModel extends Model<Unit> {
   protected void renderWings(PoseStack matrices, int packedLightIn, int packedOverlayIn,
                              slimeknights.tconstruct.library.client.armor.texture.ArmorTextureSupplier.ArmorTexture texture,
                              float red, float green, float blue, float alpha, boolean hasGlint) {
-    if (buffer != null && base instanceof EntityModel baseModel) {
+    if (collector != null && base instanceof EntityModel baseModel) {
       ElytraModel wings = getWings();
       copyProperties(baseModel, wings);
-      texture.renderTexture(wings, matrices, buffer, packedLightIn, packedOverlayIn,
+      texture.renderTexture(wings, matrices, collector, packedLightIn, packedOverlayIn,
                             red, green, blue, alpha, hasGlint);
     }
   }
   /* Helpers */
 
-  /** Buffer from the render living event, stored as we lose access to it later */
+  /** Collector from the render living event, stored as we lose access to it later (Minecraft 26.2 has no buffer source) */
   @Nullable
-  public static MultiBufferSource buffer;
+  public static SubmitNodeCollector collector;
+
+  /** A pose stack set to the pose the collector hands back when drawing */
+  public static PoseStack local(PoseStack.Pose pose) {
+    PoseStack local = new PoseStack();
+    local.last().pose().set(pose.pose());
+    local.last().normal().set(pose.normal());
+    return local;
+  }
+
+  /**
+   * The model's part poses as they are now. The collector draws later, and a model is shared between the entities drawn
+   * in the frame: running the result puts this pose back just before drawing.
+   */
+  public static Runnable snapshot(Model<?> model) {
+    List<ModelPart> parts = model.allParts();
+    int size = parts.size();
+    PartPose[] poses = new PartPose[size];
+    boolean[] visible = new boolean[size];
+    boolean[] skip = new boolean[size];
+    for (int i = 0; i < size; i++) {
+      ModelPart part = parts.get(i);
+      poses[i] = part.storePose();
+      visible[i] = part.visible;
+      skip[i] = part.skipDraw;
+    }
+    return () -> {
+      for (int i = 0; i < size; i++) {
+        ModelPart part = parts.get(i);
+        part.loadPose(poses[i]);
+        part.visible = visible[i];
+        part.skipDraw = skip[i];
+      }
+    };
+  }
 
   /** Initializes the wrapper */
   public static void init() {
     // register listeners to set and clear the buffer
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (RenderLivingEvent.Pre event) -> {
-      buffer = Minecraft.getInstance().renderBuffers().bufferSource();
+      collector = event.getSubmitNodeCollector();
       ArmorModelManager.clearCurrentLayerType();
     });
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (RenderLivingEvent.Post event) -> {
-      buffer = null;
+      collector = null;
       ArmorModelManager.clearCurrentLayerType();
       if (event.getRenderState() instanceof net.minecraft.client.renderer.entity.state.HumanoidRenderState humanoidState) {
         ItemStack chest = humanoidState.chestEquipment;

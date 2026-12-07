@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:plates/schrabidium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/schrabidium/plate",
+  "ingredient": "#c:plates/schrabidium",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_schrabidium"
+  },
+  "temperature": 1450,
+  "time": 79
+}

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/paladium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/paladium/nugget",
+  "ingredient": "#c:nuggets/paladium",
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_paladium"
+  },
+  "temperature": 1000,
+  "time": 22
+}

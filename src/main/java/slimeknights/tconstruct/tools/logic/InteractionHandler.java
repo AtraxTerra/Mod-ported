@@ -1,6 +1,6 @@
 package slimeknights.tconstruct.tools.logic;
 
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
@@ -25,7 +25,6 @@ import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteractSpecific;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock.Action;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
@@ -128,8 +127,9 @@ public class InteractionHandler {
     }
   }
 
+  // NeoForge 26.2 has no EntityInteractSpecific: the piggyback pickup listens to EntityInteract first
   @SubscribeEvent(priority = EventPriority.HIGHEST)
-  static void afterEntityInteractSpecific(EntityInteractSpecific event) {
+  static void afterEntityInteractSpecific(EntityInteract event) {
     Player player = event.getEntity();
     if (event.getItemStack().isEmpty() && !player.isSpectator()) {
       InteractionResult piggyResult = tryPiggyBackPackPickup(player, event.getTarget(), event.getHand());

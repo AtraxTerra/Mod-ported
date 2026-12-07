@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/titane"
+    }
+  ],
+  "type": "tconstruct:material_melting",
+  "id": "tconstruct:tools/materials/melting/titane",
+  "input": "tconstruct:titane",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_titane"
+  },
+  "temperature": 975
+}

@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/endium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/endium/nugget",
+  "ingredient": "#c:nuggets/endium",
+  "material": "tconstruct:endium",
+  "needed": 9,
+  "value": 1
+}

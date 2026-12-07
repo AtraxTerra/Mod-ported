@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/paladium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/paladium/block",
+  "ingredient": "#c:storage_blocks/paladium",
+  "leftover": {
+    "count": 1,
+    "tag": "c:ingots/paladium"
+  },
+  "material": "tconstruct:paladium",
+  "needed": 1,
+  "value": 9
+}

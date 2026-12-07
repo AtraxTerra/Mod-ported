@@ -160,7 +160,7 @@ public record SlingKnockbackModule(LevelingValue forceMultiplier, float drawtime
                   0,
                   (-look.z + random.nextGaussian() * inaccuracy)
                 ));
-                target.knockback(force, angle.x, angle.z);
+                target.knockback(force, angle.x, angle.z, player.damageSources().playerAttack(player), 0.0f);
                 if (target instanceof ServerPlayer playerMP) {
                   TinkerNetwork.getInstance().sendVanillaPacket(new ClientboundSetEntityMotionPacket(target), playerMP);
                 }

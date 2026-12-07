@@ -1,6 +1,6 @@
 package slimeknights.tconstruct.fluids.item;
 
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -94,8 +94,8 @@ public class PotionBucketItem extends PotionItem {
     if (!level.isClientSide()) {
       PotionContents contents = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
       for (MobEffectInstance effect : contents.getAllEffects()) {
-        if (effect.getEffect().value().isInstantenous()) {
-          effect.getEffect().value().applyInstantenousEffect((ServerLevel) level, player, player, living, effect.getAmplifier(), 2.5D);
+        if (effect.getEffect().value().isInstantaneous()) {
+          effect.getEffect().value().applyInstantaneousEffect((ServerLevel) level, player, player, living, effect.getAmplifier(), 2.5D);
         } else {
           MobEffectInstance newEffect = new MobEffectInstance(effect.getEffect(), (int)((long)effect.getDuration() * 5 / 2), effect.getAmplifier(), effect.isAmbient(), effect.isVisible(), effect.showIcon());
           living.addEffect(newEffect);

@@ -2,7 +2,6 @@ package slimeknights.tconstruct.smeltery.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,24 +47,6 @@ public class SmelteryTankRenderer {
     for(int i = 1; i <= delta; i++) bounds[i] = i + offset;
     bounds[delta+1] = end;
     return bounds;
-  }
-
-  /**
-   * Renders the smeltery tank fluids, relative to tankMinPos
-   * @param matrices    Matrix stack instance
-   * @param buffer      Buffer instance
-   * @param tank        Smeltery tank
-   * @param brightness  Packed lighting values
-   * @param tankMinPos  Min position for fluid rendering
-   * @param tankMaxPos  Max position for fluid rendering
-   */
-  public static void renderFluids(PoseStack matrices, MultiBufferSource buffer, SmelteryTank<?> tank,
-                                  BlockPos tankMinPos, BlockPos tankMaxPos, int brightness) {
-    List<FluidStack> fluids = tank.getFluids();
-    if(!fluids.isEmpty()) {
-      VertexConsumer builder = buffer.getBuffer(TinkerRenderTypes.SMELTERY_FLUID);
-      renderFluids(matrices, builder, fluids, tank.getCapacity(), tankMinPos, tankMaxPos, brightness);
-    }
   }
 
   public static void renderFluids(PoseStack matrices, VertexConsumer builder, SmelteryTank<?> tank,

@@ -65,7 +65,7 @@ public class InventorySlotSyncPacket implements IThreadsafePacket, CustomPacketP
           te.setChanged();
           te.requestModelDataUpdate();
           BlockState state = world.getBlockState(packet.pos);
-          Minecraft.getInstance().levelRenderer.blockChanged(world, packet.pos, state, state, Block.UPDATE_CLIENTS);
+          world.sendBlockUpdated(packet.pos, state, state, Block.UPDATE_CLIENTS);
         }
       }
     }

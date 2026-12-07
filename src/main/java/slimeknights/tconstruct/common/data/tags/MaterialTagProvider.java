@@ -97,6 +97,16 @@ public class MaterialTagProvider extends AbstractMaterialTagProvider {
     ).addTag(TinkerTags.Materials.COMPATABILITY_BLOCKS);
     tag(TinkerTags.Materials.COMPATABILITY_BLOCKS).addTag(TinkerTags.Materials.COMPATABILITY_ALLOYS);
     tag(TinkerTags.Materials.COMPATABILITY_ALLOYS).addOptional(MaterialIds.bronze, MaterialIds.constantan, MaterialIds.invar, MaterialIds.electrum, MaterialIds.pewter, MaterialIds.nicrosil);
+    // Paladium (palamod) and NTM NEXT (hbm): compat metals, and the categories for melee and ranged
+    tag(TinkerTags.Materials.COMPATABILITY_METALS).addOptional(
+      MaterialIds.paladiumAmethyst, MaterialIds.titane, MaterialIds.paladium, MaterialIds.greenPaladium, MaterialIds.endium,
+      MaterialIds.titanium, MaterialIds.desh, MaterialIds.duraSteel, MaterialIds.starmetal, MaterialIds.combineSteel, MaterialIds.schrabidium);
+    tag(TinkerTags.Materials.GENERAL).addOptional(MaterialIds.paladiumAmethyst, MaterialIds.titane, MaterialIds.paladium, MaterialIds.titanium, MaterialIds.desh);
+    tag(TinkerTags.Materials.HARVEST).addOptional(MaterialIds.greenPaladium, MaterialIds.duraSteel, MaterialIds.starmetal);
+    tag(TinkerTags.Materials.MELEE).addOptional(MaterialIds.endium, MaterialIds.combineSteel, MaterialIds.schrabidium);
+    tag(TinkerTags.Materials.BALANCED).addOptional(MaterialIds.paladiumAmethyst, MaterialIds.titane, MaterialIds.paladium, MaterialIds.starmetal, MaterialIds.desh);
+    tag(TinkerTags.Materials.LIGHT).addOptional(MaterialIds.greenPaladium, MaterialIds.titanium, MaterialIds.duraSteel);
+    tag(TinkerTags.Materials.HEAVY).addOptional(MaterialIds.endium, MaterialIds.combineSteel, MaterialIds.schrabidium);
 
     // material categories
     // melee harvest

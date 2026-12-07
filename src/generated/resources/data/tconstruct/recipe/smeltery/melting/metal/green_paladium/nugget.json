@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/green_paladium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/green_paladium/nugget",
+  "ingredient": "#c:nuggets/green_paladium",
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_green_paladium"
+  },
+  "temperature": 1050,
+  "time": 23
+}

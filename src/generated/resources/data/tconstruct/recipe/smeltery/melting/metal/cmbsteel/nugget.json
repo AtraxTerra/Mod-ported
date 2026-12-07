@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/cmbsteel"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/cmbsteel/nugget",
+  "ingredient": "#c:nuggets/cmbsteel",
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_combine_steel"
+  },
+  "temperature": 1250,
+  "time": 25
+}

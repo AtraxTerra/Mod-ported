@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/starmetal"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/starmetal/ingot",
+  "ingredient": "#c:ingots/starmetal",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_starmetal"
+  },
+  "temperature": 1200,
+  "time": 72
+}

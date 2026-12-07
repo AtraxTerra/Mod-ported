@@ -10,7 +10,7 @@ plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.142'
+    id 'net.neoforged.moddev' version '2.0.148'
     id 'io.freefair.lombok' version '8.11'
 }
 //apply plugin: 'maven'
@@ -123,6 +123,8 @@ idea {
 
 apply from: 'fix_models.gradle'
 
+def mantleDir = findProperty('mantle_dir') ?: '../Mantle'
+
 neoForge {
     version = project.neoforge_version
 
@@ -182,13 +184,14 @@ neoForge {
             programArgument '--nogui'
         }
 
+        // -Pmantle_dir=<dir> (CI: deps/mantle), else ../Mantle: Mantle's resources count as existing files
         data {
             serverData()
-            programArguments.addAll '--mod', 'tconstruct', '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file('../Mantle/src/main/resources/').getAbsolutePath(), '--existing', file('../Mantle/src/generated/resources/').getAbsolutePath()
+            programArguments.addAll '--mod', 'tconstruct', '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file("${mantleDir}/src/main/resources/").getAbsolutePath(), '--existing', file("${mantleDir}/src/generated/resources/").getAbsolutePath()
         }
         clientData {
             clientData()
-            programArguments.addAll '--mod', 'tconstruct', '--all', '--output', file('src/generated/client/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file('../Mantle/src/main/resources/').getAbsolutePath(), '--existing', file('../Mantle/src/generated/resources/').getAbsolutePath()
+            programArguments.addAll '--mod', 'tconstruct', '--all', '--output', file('src/generated/client/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath(), '--existing', file("${mantleDir}/src/main/resources/").getAbsolutePath(), '--existing', file("${mantleDir}/src/generated/resources/").getAbsolutePath()
         }
     }
 
@@ -215,12 +218,12 @@ lombok {
 }
 
 dependencies {
+    // -Pmantle_libs=<dir> (CI: the Mantle port built in deps/mantle), else ../Mantle/build/libs
     def findMantleJar = {
-        def libsDir = file('../Mantle/build/libs')
+        def libsDir = file(findProperty('mantle_libs') ?: '../Mantle/build/libs')
         if (libsDir.exists()) {
-            def prefix = "ContinuumCore-${minecraft_version}-${mantle_version}"
             def jars = libsDir.listFiles().findAll {
-                it.name.startsWith(prefix) && !it.name.contains("sources") && it.name.endsWith(".jar")
+                it.name.startsWith("ContinuumCore-") && !it.name.contains("sources") && it.name.endsWith(".jar")
             }
             def devJar = jars.findAll { it.name.contains("DEV") }.max { it.lastModified() }
             if (devJar != null) return devJar
@@ -264,10 +267,10 @@ dependencies {
     compileOnly "curse.maven:crafting-tweaks-233071:8362296"
     compileOnly "curse.maven:json-things-541617:7922513"
     // Optional Apotheosis bridge: compile against the API, never bundle it into TCon.
-    compileOnly "dev.shadowsoffire:Placebo:${minecraft_version}-${placebo_version}"
-    compileOnly "dev.shadowsoffire:Apotheosis:${minecraft_version}-${apotheosis_version}"
+    compileOnly "dev.shadowsoffire:Placebo:${compat_minecraft_version}-${placebo_version}"
+    compileOnly "dev.shadowsoffire:Apotheosis:${compat_minecraft_version}-${apotheosis_version}"
+    // Jade 26.1 API to compile the plugin; not in the dev runs (a 26.1 jar would not load on 26.2)
     compileOnly "curse.maven:jade-324717:${jade_file_id}"
-    runtimeOnly "curse.maven:jade-324717:${jade_file_id}"
 
     deployerJars 'org.apache.maven.wagon:wagon-ssh:2.2'
 

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:plates/schrabidium"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": "#tconstruct:casts/multi_use/plate",
+  "cooling_time": 79,
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_schrabidium"
+  },
+  "id": "tconstruct:smeltery/casting/metal/schrabidium/plate_gold_cast",
+  "result": {
+    "tag": "c:plates/schrabidium"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/endium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/endium/nugget",
+  "ingredient": "#c:nuggets/endium",
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_endium"
+  },
+  "temperature": 1300,
+  "time": 25
+}

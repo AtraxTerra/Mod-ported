@@ -4,7 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import slimeknights.tconstruct.library.client.armor.AbstractArmorModel;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -120,11 +121,14 @@ public record TrimArmorTextureSupplier(ModifierId modifier, Identifier patternKe
     }
 
     @Override
-    public void renderTexture(Model model, PoseStack matrices, MultiBufferSource bufferSource, int packedLight, int packedOverlay, float red, float green, float blue, float alpha, boolean hasGlint) {
+    public void renderTexture(Model model, PoseStack matrices, SubmitNodeCollector collector, int packedLight, int packedOverlay, float red, float green, float blue, float alpha, boolean hasGlint) {
       // ignoring glint as odds are very low trim texture is the first one
-      VertexConsumer buffer = trimSprite.wrap(bufferSource.getBuffer(Sheets.armorTrimsSheet(false)));
       int packedColor = ((int)(alpha * 255) << 24) | ((int)(red * 255) << 16) | ((int)(green * 255) << 8) | (int)(blue * 255);
-      model.renderToBuffer(matrices, buffer, packedLight, packedOverlay, packedColor);
+      Runnable pose = AbstractArmorModel.snapshot(model);
+      collector.submitCustomGeometry(matrices, Sheets.armorTrimsSheet(false), (last, buffer) -> {
+        pose.run();
+        model.renderToBuffer(AbstractArmorModel.local(last), trimSprite.wrap(buffer), packedLight, packedOverlay, packedColor);
+      });
     }
   }
 }

@@ -24,10 +24,10 @@ public class CostTagAppender {
   private final String metal;
   private final Identifier prefix;
   private final String suffix;
-  private final Function<Identifier, TagAppender<ResourceKey<Item>, Item>> tag;
-  private final Map<Integer, TagAppender<ResourceKey<Item>, Item>> tags = new HashMap<>();
+  private final Function<Identifier, TagAppender<Item>> tag;
+  private final Map<Integer, TagAppender<Item>> tags = new HashMap<>();
 
-  public CostTagAppender(String metal, Identifier prefix, String suffix, Function<Identifier, TagAppender<ResourceKey<Item>, Item>> tag) {
+  public CostTagAppender(String metal, Identifier prefix, String suffix, Function<Identifier, TagAppender<Item>> tag) {
     this.metal = metal;
     this.prefix = prefix;
     this.suffix = suffix;
@@ -35,21 +35,21 @@ public class CostTagAppender {
   }
 
   /** Creates a builder for a molten gear */
-  public static CostTagAppender moltenToolMelting(FluidObject<?> fluid, Function<Identifier, TagAppender<ResourceKey<Item>, Item>> tag) {
+  public static CostTagAppender moltenToolMelting(FluidObject<?> fluid, Function<Identifier, TagAppender<Item>> tag) {
     Identifier id = fluid.getId();
     String metal = id.getPath().substring("molten_".length());
     return moltenToolMelting(id.getNamespace(), metal, tag);
   }
 
   /** Creates a builder for a molten gear */
-  public static CostTagAppender moltenToolMelting(String domain, String metal, Function<Identifier, TagAppender<ResourceKey<Item>, Item>> tag) {
+  public static CostTagAppender moltenToolMelting(String domain, String metal, Function<Identifier, TagAppender<Item>> tag) {
     return new CostTagAppender(metal, Identifier.fromNamespaceAndPath(domain, "melting/" + metal + "/tools_costing_"), "", tag);
   }
 
   /** Creates a tag for the given cost */
   @CheckReturnValue
-  public TagAppender<ResourceKey<Item>, Item> tag(int cost) {
-    TagAppender<ResourceKey<Item>, Item> appender = tags.get(cost);
+  public TagAppender<Item> tag(int cost) {
+    TagAppender<Item> appender = tags.get(cost);
     if (appender == null) {
       appender = this.tag.apply(prefix.withSuffix(cost + suffix));
       this.tags.put(cost, appender);
@@ -59,7 +59,7 @@ public class CostTagAppender {
 
   /** Adds the passed items to the tag. */
   public CostTagAppender add(int cost, Item... items) {
-    TagAppender<ResourceKey<Item>, Item> appender = tag(cost);
+    TagAppender<Item> appender = tag(cost);
     for (Item item : items) {
       appender.add(BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow());
     }
@@ -68,7 +68,7 @@ public class CostTagAppender {
 
   /** Adds the passed items to the tag. */
   public CostTagAppender add(int cost, boolean optional, Identifier prefix, String... suffixes) {
-    TagAppender<ResourceKey<Item>, Item> tag = tag(cost);
+    TagAppender<Item> tag = tag(cost);
     if (optional) {
       if (suffixes.length == 0) {
         tag.addOptional(ResourceKey.create(Registries.ITEM, prefix));
@@ -92,7 +92,7 @@ public class CostTagAppender {
 
   /** Adds the given optional tag to the builder with the given prefix using our metal */
   public CostTagAppender metalTag(int cost, String prefix, String... names) {
-    TagAppender<ResourceKey<Item>, Item> tag = tag(cost);
+    TagAppender<Item> tag = tag(cost);
     for (String name : names) {
       tag.addOptionalTag(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Mantle.COMMON, prefix + name + '/' + metal)));
     }

@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/endium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/endium/ingot",
+  "ingredient": "#c:ingots/endium",
+  "material": "tconstruct:endium",
+  "needed": 1,
+  "value": 1
+}

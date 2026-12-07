@@ -133,7 +133,7 @@ public final class TinkerTransferHandler implements TransferHandler {
     Minecraft minecraft = context.getMinecraft();
     AbstractContainerScreen<?> screen = context.getContainerScreen();
     if (minecraft.gameMode == null || screen == null) return Result.createNotApplicable();
-    minecraft.setScreen(screen);
+    minecraft.gui.setScreen(screen);
     int containerId = menu.containerId;
     TransferExecutor.Outcome outcome = TransferExecutor.execute(menu, player, ready.clicks(), request.dump(),
       (slot, button) -> minecraft.gameMode.handleContainerInput(containerId, slot, button, ContainerInput.PICKUP, player));

@@ -2,7 +2,7 @@ package slimeknights.tconstruct.library.tools.item.ranged;
 
 import lombok.Getter;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.Tag;

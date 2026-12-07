@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:dusts/schrabidium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/schrabidium/dust",
+  "ingredient": "#c:dusts/schrabidium",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_schrabidium"
+  },
+  "temperature": 1450,
+  "time": 59
+}

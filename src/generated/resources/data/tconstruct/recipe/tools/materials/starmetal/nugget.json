@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/starmetal"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/starmetal/nugget",
+  "ingredient": "#c:nuggets/starmetal",
+  "material": "tconstruct:starmetal",
+  "needed": 9,
+  "value": 1
+}

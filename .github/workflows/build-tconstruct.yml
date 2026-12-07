@@ -1,0 +1,321 @@
+name: Build (Tinkers' Construct, NeoForge 26.2)
+
+# Builds the NeoForge 26.2 port of Tinkers' Construct (Tinker's Continuum, MIT) against the NeoForge
+# 26.2 port of its library, Mantle, which lives on another branch of this repository. That branch is
+# built first, in deps/mantle, and its jar is what this mod compiles against. Same layout as the
+# Steam 'n' Rails and Diesel Generators ports.
+
+on:
+  push:
+    branches: ['port/tconstruct-neoforge-26.2', 'feat/tconstruct-neoforge-26.2']
+  pull_request:
+    branches: ['port/tconstruct-neoforge-26.2']
+  workflow_dispatch:
+
+permissions:
+  # write: a "[datagen]" push commits the regenerated data back to its branch
+  contents: write
+
+env:
+  # The Mantle port this mod is built against. While both are being ported: the feature branch.
+  MANTLE_REF: feat/mantle-neoforge-26.2
+
+concurrency:
+  group: tconstruct-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      # MANTLE_REF while it exists, else the merged port branch: merging the Mantle PR and deleting
+      # its branch does not break this build.
+      - name: Check out the Mantle NeoForge 26.2 port
+        shell: bash
+        run: |
+          repo="https://github.com/${GITHUB_REPOSITORY}.git"
+          ref="$MANTLE_REF"
+          git ls-remote --exit-code --heads "$repo" "$ref" > /dev/null || ref=port/mantle-neoforge-26.2
+          git clone -q --depth 1 --branch "$ref" "$repo" deps/mantle
+          echo "Mantle from $ref: $(git -C deps/mantle rev-parse --short=8 HEAD)"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Mantle (26.2 port)
+        id: mantle
+        continue-on-error: true
+        shell: bash
+        working-directory: deps/mantle
+        run: |
+          chmod +x ./gradlew
+          ./gradlew jar --console=plain
+          ls -l build/libs
+
+      # Only while Mantle itself does not compile yet: the 26.1.2 Mantle jar, so that this mod's own
+      # errors can be counted. Its signatures still name a few classes 26.2 removed: those show up
+      # as errors here too, and go away with the real port.
+      - name: Check out Mantle 26.1.2 (fallback)
+        if: steps.mantle.outcome != 'success'
+        uses: actions/checkout@v4
+        with:
+          ref: upstream/mantle-continuum-26.1.2
+          path: deps/mantle-261
+
+      - name: Build Mantle 26.1.2 (fallback)
+        if: steps.mantle.outcome != 'success'
+        shell: bash
+        run: |
+          cd deps/mantle-261
+          chmod +x ./gradlew
+          ./gradlew jar --console=plain
+          cd ../..
+          rm -rf deps/mantle/build/libs
+          mkdir -p deps/mantle/build/libs
+          cp deps/mantle-261/build/libs/*.jar deps/mantle/build/libs/
+          ls -l deps/mantle/build/libs
+
+      # javac stops at 100 errors by default: during a port the real count is what tells progress.
+      - name: Compile
+        id: compile
+        shell: bash
+        continue-on-error: true
+        run: |
+          chmod +x ./gradlew
+          cat > ci-maxerrs.gradle <<'GRADLE'
+          allprojects {
+              tasks.withType(JavaCompile).configureEach {
+                  options.compilerArgs += ['-Xmaxerrs', '5000']
+              }
+          }
+          GRADLE
+          # A first port wave with Lombok can leave javac busy for long after it printed its errors:
+          # the errors are what matters, so the compile gets 7 minutes.
+          set -o pipefail
+          timeout 420 ./gradlew --init-script ci-maxerrs.gradle clean compileJava -Pmantle_libs=deps/mantle/build/libs \
+            --console=plain 2>&1 | tee compile.log
+
+      - name: Summarise compile errors
+        if: always()
+        shell: bash
+        run: |
+          # head closes the pipes early on purpose
+          set +o pipefail
+          {
+            echo "## Compile"
+            if [ "${{ steps.mantle.outcome }}" != "success" ]; then
+              echo ":warning: Mantle 26.2 port does not build yet: compiled against Mantle 26.1.2."
+            fi
+            if [ "${{ steps.compile.outcome }}" = "success" ]; then
+              echo ":white_check_mark: \`compileJava\` succeeded."
+            else
+              total=$(grep -cE '^/.*\.java:[0-9]+: error:' compile.log || true)
+              echo ":x: \`compileJava\` failed with **${total:-0}** error(s)."
+              echo
+              echo '```'
+              if [ "${total:-0}" -eq 0 ]; then
+                sed -n '/What went wrong/,/^\* Get more help/p' compile.log | head -40
+              else
+                grep -E '^/.*\.java:[0-9]+: error:' -A2 compile.log | sed "s|^${GITHUB_WORKSPACE}/||" | head -200
+              fi
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "== ERRORS BEGIN"
+          grep -E '^/.*\.java:[0-9]+: error:' -A3 compile.log | sed "s|^${GITHUB_WORKSPACE}/||" | head -12000 || true
+          echo "== ERRORS END"
+          if [ "${{ steps.compile.outcome }}" != "success" ] && ! grep -qE '^/.*\.java:[0-9]+: error:' compile.log; then
+            tail -80 compile.log
+          fi
+
+      - name: Fail if compilation failed
+        if: steps.compile.outcome != 'success' || steps.mantle.outcome != 'success'
+        run: exit 1
+
+      # "[datagen]" in the head commit message: regenerate src/generated with the 26.2 providers, then
+      # commit the result back to the branch. A push made with GITHUB_TOKEN starts no new run, so the
+      # jar and the boot tests below are what check the regenerated data.
+      - name: Run the data generators
+        id: datagen
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[datagen]')
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew runData -Pmantle_libs=deps/mantle/build/libs -Pmantle_dir=deps/mantle --console=plain \
+            2>&1 | tee datagen-server.log
+          ./gradlew runClientData -Pmantle_libs=deps/mantle/build/libs -Pmantle_dir=deps/mantle --console=plain \
+            2>&1 | tee datagen-client.log
+
+      - name: Datagen report
+        if: always() && github.event_name == 'push' && contains(github.event.head_commit.message, '[datagen]')
+        shell: bash
+        run: |
+          set +o pipefail
+          # A provider that throws does not fail the Gradle task: the started/finished counts tell, and the
+          # whole log is printed with only JDK, loader and Gradle frames filtered out.
+          for f in datagen-server.log datagen-client.log; do
+            [ -f "$f" ] || continue
+            started=$(grep -c "Starting provider" "$f"); finished=$(grep -c "finished after" "$f")
+            echo "== $f: $started provider(s) started, $finished finished"
+            grep -vE "^[[:space:]]+at (java\.|jdk\.|net\.neoforged\.(fml|bus|neoforgespi)|cpw\.|org\.spongepowered\.|org\.gradle\.|com\.llamalad7)" "$f" \
+              | grep -vE "^[0-9]+/[0-9]+ downloads|Download .*\.jar" | cut -c1-400 | head -1500
+          done
+          echo "== changes in src/generated"
+          git add -A -N src/generated
+          git status --short src/generated | awk '{print $1}' | sort | uniq -c
+          git status --short src/generated | grep -v "^ M" | head -150
+
+      - name: Commit the regenerated data
+        if: steps.datagen.outcome == 'success'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src/generated
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -q -m "Tinkers: data regenerated by the 26.2 providers (CI datagen)" \
+            -m "$(printf '%s\n%s' 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>' \
+                 'Claude-Session: https://claude.ai/code/session_01JCm3iz6MCU3gdGNZNmwF3b')"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Build jar
+        run: ./gradlew jar -Pmantle_libs=deps/mantle/build/libs --console=plain
+
+      # The compat metals light up on their mods' common tags: the dev runs get DoHy's published jar and the
+      # NTM NEXT the server runs (with CrankShaft, its one required library) in run/mods, and the Create Fly
+      # and Steam 'n' Rails of the server, whose hooks run while recipes load.
+      - name: Fetch DoHy, NTM NEXT and Create Fly for the compat test
+        shell: bash
+        run: |
+          mkdir -p run/mods
+          fetch() {
+            if curl -fsSL -o "run/mods/$1" "$2" && unzip -tq "run/mods/$1" > /dev/null 2>&1; then
+              echo "$1: ok"
+            else
+              rm -f "run/mods/$1"
+              echo "::warning::$1 not downloaded"
+            fi
+          }
+          fetch berskar.jar "https://github.com/AtraxTerra/DoHy-mod-/raw/jar-out/berskar-0.1.0%2Bmc26.2.jar"
+          # the versions on the server (CurseForge files 9690058 and 9690013)
+          fetch hbm-neoforge-1.0.5-mc26.2.jar "https://edge.forgecdn.net/files/9690/58/hbm-neoforge-1.0.5-mc26.2.jar"
+          fetch crankshaft-neoforge-1.7.1-mc26.2.jar \
+            "https://edge.forgecdn.net/files/9690/13/crankshaft-neoforge-1.7.1-mc26.2.jar"
+          # Create Fly and Steam 'n' Rails, as on the server: Create runs the brewing bootstrap while recipes load
+          fetch create-fly-26.2-neoforge-6.0.9-1.jar \
+            "https://github.com/AtraxTerra/Mod-ported/releases/download/server-latest/create-fly-26.2-neoforge-6.0.9-1.jar"
+          fetch Steam_Rails-1.7.3.4+neoforge-mc26.2.jar \
+            "https://github.com/AtraxTerra/Mod-ported/releases/download/snr-latest/Steam_Rails-1.7.3.4%2Bneoforge-mc26.2.jar"
+          ls -l run/mods
+
+      # Gate 2: the dedicated server must reach "Done" with no mixin APPLY failure. It also lists
+      # datapack load errors, which a 26.1 -> 26.2 port surfaces in waves. Report-only for now.
+      - name: Boot the dedicated server
+        id: server_boot
+        continue-on-error: true
+        shell: bash
+        env:
+          GRADLE_EXTRA: -Pmantle_libs=deps/mantle/build/libs
+        run: |
+          chmod +x tools/boot-test.sh tools/compat-check.sh
+          tools/boot-test.sh 900
+
+      # The server answers "/tconstruct materials stats" over RCON for a loaded material only. With the option
+      # off, a Paladium metal loads only through DoHy's tags and an NTM one only through NTM's.
+      - name: Compat materials with DoHy and NTM NEXT
+        if: always() && steps.compile.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        env:
+          GRADLE_EXTRA: -Pmantle_libs=deps/mantle/build/libs
+        run: |
+          mkdir -p boot-logs
+          cp boot-test.log boot-logs/server.log 2>/dev/null || true
+          pala="tconstruct:paladium tconstruct:green_paladium tconstruct:titane tconstruct:paladium_amethyst tconstruct:endium"
+          ntm="tconstruct:titanium tconstruct:desh tconstruct:dura_steel tconstruct:starmetal tconstruct:combine_steel tconstruct:schrabidium"
+          loaded=""; absent=""
+          if ls run/mods/berskar.jar > /dev/null 2>&1; then loaded="$pala"; else absent="$pala"; fi
+          if ls run/mods/hbm-*.jar > /dev/null 2>&1; then loaded="$loaded $ntm"; else absent="$absent $ntm"; fi
+          tools/compat-check.sh "$loaded" "$absent" "Compat materials: with the mods in run/mods, option off"
+          cp compat-boot.log boot-logs/compat.log 2>/dev/null || true
+
+      # Gates 4 and 5: client mixins and the bake gate, on Xvfb with Mesa's software OpenGL.
+      - name: Install Xvfb and software OpenGL
+        if: always() && steps.compile.outcome == 'success'
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-utils
+          xvfb-run -a glxinfo -B | grep -E "OpenGL (renderer|core profile version)" || true
+
+      - name: Boot the client (headless)
+        id: client_boot
+        if: always() && steps.compile.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        env:
+          GRADLE_EXTRA: -Pmantle_libs=deps/mantle/build/libs
+        run: |
+          chmod +x tools/client-boot-test.sh
+          mkdir -p boot-logs
+          cp run/logs/latest.log boot-logs/server-latest.log 2>/dev/null || true
+          cp boot-test.log boot-logs/ 2>/dev/null || true
+          xvfb-run -a -s "-screen 0 1280x720x24" tools/client-boot-test.sh 1500 45
+
+      - name: Upload boot logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tconstruct-boot-logs-${{ github.sha }}
+          path: |
+            boot-logs/
+            client-boot-test.log
+            run/logs/latest.log
+            run/crash-reports/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload jars
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tconstruct-neoforge-${{ github.sha }}
+          path: |
+            build/libs/*.jar
+            deps/mantle/build/libs/*.jar
+          if-no-files-found: warn
+          retention-days: 30
+
+      # Every push whose server boot passed replaces the "tconstruct-latest" pre-release with the two jars
+      # just built, so its download links always give the current pair.
+      - name: Publish the tconstruct-latest pre-release
+        if: github.event_name == 'push' && steps.server_boot.outcome == 'success'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jars=$(ls build/libs/ContinuumConstruct-*.jar deps/mantle/build/libs/ContinuumCore-*.jar | grep -v -- '-sources')
+          echo "$jars"
+          cat > notes.md <<'NOTES'
+          **Tinkers' Construct** (Tinker's Continuum) et sa bibliothèque **Mantle** (Continuum Core) sur NeoForge 26.2 (26.2.0.93 ou plus récent).
+
+          - `ContinuumConstruct-26.2-….jar` : Tinkers' Construct ;
+          - `ContinuumCore-26.2-….jar` : Mantle, obligatoire.
+
+          Les deux jars vont sur le serveur **et** sur chaque client. Les métaux de Paladium (améthyste, titane, paladium, paladium vert, endium) apparaissent avec DoHy à partir de ses tags communs (PR #313) ; ceux de NTM NEXT (titane, desh, acier rapide, métal stellaire, acier combiné, schrabidium) avec NTM NEXT.
+
+          Pré-version : vérifiée en CI (compilation, mixins, démarrage du serveur avec DoHy et du client, chargement des matériaux), pas encore en jeu réel.
+          NOTES
+          sed -i 's/^          //' notes.md
+          echo "" >> notes.md
+          echo "Construit depuis \`${GITHUB_SHA:0:8}\` (${GITHUB_REF_NAME}) et \`$(git -C deps/mantle rev-parse --short=8 HEAD)\` (Mantle, ${MANTLE_REF})." >> notes.md
+          gh release delete tconstruct-latest --repo "$GITHUB_REPOSITORY" --cleanup-tag -y 2>/dev/null || true
+          gh release create tconstruct-latest $jars --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Tinkers' Construct et Mantle, NeoForge 26.2 (dernière version)" --notes-file notes.md

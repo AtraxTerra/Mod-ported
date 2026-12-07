@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/paladium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/paladium/nugget",
+  "ingredient": "#c:nuggets/paladium",
+  "material": "tconstruct:paladium",
+  "needed": 9,
+  "value": 1
+}

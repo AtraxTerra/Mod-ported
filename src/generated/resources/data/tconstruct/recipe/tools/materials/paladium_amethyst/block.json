@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/amethyst"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/paladium_amethyst/block",
+  "ingredient": "#c:storage_blocks/amethyst",
+  "leftover": {
+    "count": 1,
+    "tag": "c:ingots/amethyst"
+  },
+  "material": "tconstruct:paladium_amethyst",
+  "needed": 1,
+  "value": 9
+}

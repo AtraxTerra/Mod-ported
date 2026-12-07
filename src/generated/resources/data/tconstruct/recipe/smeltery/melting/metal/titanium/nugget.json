@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/titanium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/titanium/nugget",
+  "ingredient": "#c:nuggets/titanium",
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_titanium"
+  },
+  "temperature": 990,
+  "time": 22
+}

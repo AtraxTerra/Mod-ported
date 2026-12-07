@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/schrabidium"
+    }
+  ],
+  "type": "tconstruct:material_melting",
+  "id": "tconstruct:tools/materials/melting/schrabidium",
+  "input": "tconstruct:schrabidium",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_schrabidium"
+  },
+  "temperature": 1450
+}

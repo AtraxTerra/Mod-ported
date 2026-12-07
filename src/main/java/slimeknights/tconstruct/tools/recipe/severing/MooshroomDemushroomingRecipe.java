@@ -16,6 +16,7 @@ import slimeknights.mantle.recipe.ingredient.EntityIngredient;
 import slimeknights.tconstruct.library.recipe.modifiers.severing.SeveringRecipe;
 import slimeknights.tconstruct.tools.TinkerModifiers;
 import slimeknights.mantle.recipe.container.IEmptyContainer;
+import net.minecraft.world.entity.EntityTypes;
 
 /**
  * Recipe to deshroom a mooshroom, taking brown into account
@@ -24,7 +25,7 @@ public class MooshroomDemushroomingRecipe extends SeveringRecipe {
   public static final RecordLoadable<MooshroomDemushroomingRecipe> LOADER = RecordLoadable.create(ContextKey.ID.requiredField(), BASE_CHANCE_FIELD, LOOTING_BONUS_FIELD, MooshroomDemushroomingRecipe::new);
 
   public MooshroomDemushroomingRecipe(Identifier id, float baseChance, float lootingBonus) {
-    super(id, EntityIngredient.of(EntityType.MOOSHROOM), ItemOutput.fromItem(Items.RED_MUSHROOM, 5), baseChance, lootingBonus);
+    super(id, EntityIngredient.of(EntityTypes.MOOSHROOM), ItemOutput.fromItem(Items.RED_MUSHROOM, 5), baseChance, lootingBonus);
   }
 
   @Override

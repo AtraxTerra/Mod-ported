@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.library.json.condition;
 
+import slimeknights.mantle.recipe.condition.ConditionTags;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -53,7 +54,7 @@ public record TagDifferencePresentCondition<T>(TagKey<T> base, List<TagKey<T>> s
 
   @Override
   public boolean test(IContext context) {
-    Collection<Holder<T>> base = context.getTag(this.base);
+    Collection<Holder<T>> base = ConditionTags.get(context, this.base);
     if (base.isEmpty()) {
       return false;
     }
@@ -61,7 +62,7 @@ public record TagDifferencePresentCondition<T>(TagKey<T> base, List<TagKey<T>> s
     itemLoop:
     for (Holder<T> entry : base) {
       for (TagKey<T> tag : subtracted) {
-        if (context.getTag(tag).contains(entry)) {
+        if (ConditionTags.get(context, tag).contains(entry)) {
           continue itemLoop;
         }
       }

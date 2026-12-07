@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/schrabidium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/schrabidium/nugget",
+  "ingredient": "#c:nuggets/schrabidium",
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_schrabidium"
+  },
+  "temperature": 1450,
+  "time": 26
+}

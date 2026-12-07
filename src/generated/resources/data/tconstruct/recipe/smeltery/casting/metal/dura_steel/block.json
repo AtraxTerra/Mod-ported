@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/dura_steel"
+    }
+  ],
+  "type": "tconstruct:casting_basin",
+  "cooling_time": 203,
+  "fluid": {
+    "amount": 810,
+    "tag": "c:molten_dura_steel"
+  },
+  "id": "tconstruct:smeltery/casting/metal/dura_steel/block",
+  "result": {
+    "tag": "c:storage_blocks/dura_steel"
+  }
+}

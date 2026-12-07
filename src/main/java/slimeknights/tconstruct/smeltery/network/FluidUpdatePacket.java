@@ -84,7 +84,7 @@ public class FluidUpdatePacket implements IThreadsafePacket, CustomPacketPayload
             blockEntity.requestModelDataUpdate();
           }
           BlockState state = Minecraft.getInstance().level.getBlockState(packet.pos);
-          Minecraft.getInstance().levelRenderer.blockChanged(Minecraft.getInstance().level, packet.pos, state, state, Block.UPDATE_CLIENTS);
+          Minecraft.getInstance().level.sendBlockUpdated(packet.pos, state, state, Block.UPDATE_CLIENTS);
         }
       });
     }

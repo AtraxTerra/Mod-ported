@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/endium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/endium/block",
+  "ingredient": "#c:storage_blocks/endium",
+  "leftover": {
+    "count": 1,
+    "tag": "c:ingots/endium"
+  },
+  "material": "tconstruct:endium",
+  "needed": 1,
+  "value": 9
+}

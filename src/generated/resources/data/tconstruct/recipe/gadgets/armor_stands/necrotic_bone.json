@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "B": "tconstruct:blazewood_slab",
     "S": "#c:wither_bones"

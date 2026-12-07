@@ -245,7 +245,7 @@ public class TabbedContainerMenu<TILE extends BlockEntity> extends TriggeringMul
   private static class ClientOnly {
     /** Updates the client's screen */
     private static void clientScreenUpdate() {
-      Screen screen = Minecraft.getInstance().screen;
+      Screen screen = Minecraft.getInstance().gui.screen();
       if (screen instanceof BaseTabbedScreen) {
         ((BaseTabbedScreen<?,?>) screen).updateDisplay();
       }
@@ -253,7 +253,7 @@ public class TabbedContainerMenu<TILE extends BlockEntity> extends TriggeringMul
 
     /** Sends the error message from the container to the client's screen */
     private static void clientError(MutableComponent errorMessage) {
-      Screen screen = Minecraft.getInstance().screen;
+      Screen screen = Minecraft.getInstance().gui.screen();
       if (screen instanceof BaseTabbedScreen) {
         ((BaseTabbedScreen<?,?>) screen).error(errorMessage);
       }
@@ -261,7 +261,7 @@ public class TabbedContainerMenu<TILE extends BlockEntity> extends TriggeringMul
 
     /** Sends the warning message from the container to the client's screen */
     private static void clientWarning(MutableComponent warningMessage) {
-      Screen screen = Minecraft.getInstance().screen;
+      Screen screen = Minecraft.getInstance().gui.screen();
       if (screen instanceof BaseTabbedScreen) {
         ((BaseTabbedScreen<?,?>) screen).warning(warningMessage);
       }

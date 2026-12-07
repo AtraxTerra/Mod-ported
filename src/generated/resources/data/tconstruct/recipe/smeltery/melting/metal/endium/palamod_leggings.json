@@ -1,0 +1,17 @@
+{
+  "type": "tconstruct:damagable_melting",
+  "id": "tconstruct:smeltery/melting/metal/endium/palamod_leggings",
+  "ingredient": {
+    "neoforge:ingredient_type": "mantle:item_name",
+    "names": [
+      "palamod:endium_leggings"
+    ]
+  },
+  "result": {
+    "amount": 630,
+    "tag": "c:molten_endium",
+    "unit_size": 10
+  },
+  "temperature": 1300,
+  "time": 198
+}

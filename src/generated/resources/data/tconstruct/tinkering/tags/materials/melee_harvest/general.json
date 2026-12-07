@@ -1,5 +1,25 @@
 {
   "values": [
+    {
+      "id": "tconstruct:paladium_amethyst",
+      "required": false
+    },
+    {
+      "id": "tconstruct:titane",
+      "required": false
+    },
+    {
+      "id": "tconstruct:paladium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:titanium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:desh",
+      "required": false
+    },
     "tconstruct:wood",
     "tconstruct:string",
     "tconstruct:vine",

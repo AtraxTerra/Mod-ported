@@ -55,6 +55,17 @@
     "#c:molten_nicrosil",
     "#c:molten_duralumin",
     "#c:molten_bendalloy",
-    "#tconstruct:molten_steeleaf"
+    "#tconstruct:molten_steeleaf",
+    "#c:molten_paladium",
+    "#c:molten_green_paladium",
+    "#c:molten_titane",
+    "#c:molten_paladium_amethyst",
+    "#c:molten_endium",
+    "#c:molten_titanium",
+    "#c:molten_desh",
+    "#c:molten_dura_steel",
+    "#c:molten_starmetal",
+    "#c:molten_combine_steel",
+    "#c:molten_schrabidium"
   ]
 }

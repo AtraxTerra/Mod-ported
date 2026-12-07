@@ -367,6 +367,51 @@ public class TinkerMaterialSpriteProvider extends AbstractMaterialSpriteProvider
       .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
       .fallbacks("metal")
       .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF21043A).addARGB(102, 0xFF4B0F7A).addARGB(140, 0xFF8623C7).addARGB(178, 0xFFC43BFF).addARGB(216, 0xFFE070FF).addARGB(255, 0xFFFFC4FF).build());
+    // Paladium (palamod) and NTM NEXT (hbm): palettes sampled from each mod's ingot texture
+    buildMaterial(MaterialIds.paladiumAmethyst)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF320D4D).addARGB(102, 0xFF7923B1).addARGB(140, 0xFFCF40DB).addARGB(178, 0xFFF986FC).addARGB(216, 0xFFFFACF9).addARGB(255, 0xFFFFDCFF).build());
+    buildMaterial(MaterialIds.titane)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF262222).addARGB(102, 0xFF433D3A).addARGB(140, 0xFF5D5752).addARGB(178, 0xFF857F77).addARGB(216, 0xFFA8A39C).addARGB(255, 0xFFC4C2BD).build());
+    buildMaterial(MaterialIds.paladium)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF5F1006).addARGB(102, 0xFF8A2008).addARGB(140, 0xFFDB4C11).addARGB(178, 0xFFFF9133).addARGB(216, 0xFFFFE365).addARGB(255, 0xFFFFF798).build());
+    buildMaterial(MaterialIds.greenPaladium)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF123D25).addARGB(102, 0xFF215D3C).addARGB(140, 0xFF53C084).addARGB(178, 0xFF74EBAA).addARGB(216, 0xFFA7FBCD).addARGB(255, 0xFFFFFFFF).build());
+    buildMaterial(MaterialIds.endium)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF040444).addARGB(102, 0xFF0D0C67).addARGB(140, 0xFF282BB8).addARGB(178, 0xFF3C3EEE).addARGB(216, 0xFF695CFF).addARGB(255, 0xFFC390FF).build());
+    buildMaterial(MaterialIds.titanium)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF4F4C4B).addARGB(102, 0xFF67625F).addARGB(140, 0xFF88847E).addARGB(178, 0xFF9F9995).addARGB(216, 0xFFC3C1B5).addARGB(255, 0xFFF7F3F2).build());
+    buildMaterial(MaterialIds.desh)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF720000).addARGB(102, 0xFFA20000).addARGB(140, 0xFFCC0303).addARGB(178, 0xFFDB1313).addARGB(216, 0xFFEC2323).addARGB(255, 0xFFFF6D6D).build());
+    buildMaterial(MaterialIds.duraSteel)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF0C1A16).addARGB(102, 0xFF132A23).addARGB(140, 0xFF1D3F35).addARGB(178, 0xFF2E5A4D).addARGB(216, 0xFF477A6B).addARGB(255, 0xFF8AB0A5).build());
+    buildMaterial(MaterialIds.starmetal)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF1A1A26).addARGB(102, 0xFF2E2E44).addARGB(140, 0xFF4F4F74).addARGB(178, 0xFF73739F).addARGB(216, 0xFFA5A5D3).addARGB(255, 0xFFCCCCEA).build());
+    buildMaterial(MaterialIds.combineSteel)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF0B0B24).addARGB(102, 0xFF151540).addARGB(140, 0xFF1E1E5C).addARGB(178, 0xFF2C2C78).addARGB(216, 0xFF4A4A96).addARGB(255, 0xFF8080C4).build());
+    buildMaterial(MaterialIds.schrabidium)
+      .meleeHarvest().ranged().armor().arrowHead().statType(INGOT, STORAGE_BLOCK)
+      .fallbacks("metal")
+      .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF005C5C).addARGB(102, 0xFF007171).addARGB(140, 0xFF008F8F).addARGB(178, 0xFF00A1A1).addARGB(216, 0xFF00BEBE).addARGB(255, 0xFF32FFFF).build());
     buildMaterial(MaterialIds.jadeite)
       .ribcage()
       .colorMapper(GreyToColorMapping.builderFromBlack().addARGB(63, 0xFF009529).addARGB(102, 0xFF00AA2C).addARGB(140, 0xFF17DD62).addARGB(178, 0xFF41F384).addARGB(216, 0xFF82F6AD).addARGB(255, 0xFFDBFFEB).build());

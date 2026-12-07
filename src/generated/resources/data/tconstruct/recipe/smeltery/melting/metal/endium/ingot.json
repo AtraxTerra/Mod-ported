@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/endium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/endium/ingot",
+  "ingredient": "#c:ingots/endium",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_endium"
+  },
+  "temperature": 1300,
+  "time": 75
+}

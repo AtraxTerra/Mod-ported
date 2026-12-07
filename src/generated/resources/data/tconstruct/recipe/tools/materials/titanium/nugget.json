@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/titanium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/titanium/nugget",
+  "ingredient": "#c:nuggets/titanium",
+  "material": "tconstruct:titanium",
+  "needed": 9,
+  "value": 1
+}

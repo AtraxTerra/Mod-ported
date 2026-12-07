@@ -157,6 +157,19 @@ public class MaterialRenderInfoProvider extends AbstractMaterialRenderInfoProvid
     buildRenderInfo(MaterialIds.nitroCrystal).color(0xE43232).fallbacks("crystal", "rock").luminosity(7);
     buildRenderInfo(MaterialIds.uraninite).color(0x70D84D).fallbacks("crystal", "rock").luminosity(4);
     buildRenderInfo(MaterialIds.allthemodium).color(0xFFC72E).fallbacks("metal").luminosity(5);
+    // Paladium (palamod): colors sampled from the DoHy ingot textures
+    buildRenderInfo(MaterialIds.paladiumAmethyst).color(0xF986FC).fallbacks("metal");
+    buildRenderInfo(MaterialIds.titane).color(0x8F8981).fallbacks("metal");
+    buildRenderInfo(MaterialIds.paladium).color(0xFF9133).fallbacks("metal");
+    buildRenderInfo(MaterialIds.greenPaladium).color(0x74EBAA).fallbacks("metal");
+    buildRenderInfo(MaterialIds.endium).color(0x695CFF).fallbacks("metal").luminosity(4);
+    // NTM NEXT (hbm): colors sampled from the NTM ingot textures
+    buildRenderInfo(MaterialIds.titanium).color(0xA9A399).fallbacks("metal");
+    buildRenderInfo(MaterialIds.desh).color(0xEC2323).fallbacks("metal");
+    buildRenderInfo(MaterialIds.duraSteel).color(0x477A6B).fallbacks("metal");
+    buildRenderInfo(MaterialIds.starmetal).color(0xA5A5D3).fallbacks("metal");
+    buildRenderInfo(MaterialIds.combineSteel).color(0x4A4A96).fallbacks("metal");
+    buildRenderInfo(MaterialIds.schrabidium).color(0x00BEBE).fallbacks("metal").luminosity(6);
     buildRenderInfo(MaterialIds.vibranium).color(0x18E0D1).fallbacks("metal").luminosity(6);
     buildRenderInfo(MaterialIds.unobtainium).color(0xC43BFF).fallbacks("metal").luminosity(7);
 

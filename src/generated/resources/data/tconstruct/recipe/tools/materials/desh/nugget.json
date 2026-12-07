@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/workers_alloy"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/desh/nugget",
+  "ingredient": "#c:nuggets/workers_alloy",
+  "material": "tconstruct:desh",
+  "needed": 9,
+  "value": 1
+}

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/schrabidium"
+    }
+  ],
+  "type": "tconstruct:material",
+  "id": "tconstruct:tools/materials/schrabidium/block",
+  "ingredient": "#c:storage_blocks/schrabidium",
+  "leftover": {
+    "count": 1,
+    "tag": "c:ingots/schrabidium"
+  },
+  "material": "tconstruct:schrabidium",
+  "needed": 1,
+  "value": 9
+}

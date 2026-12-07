@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/cmbsteel"
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_combine_steel"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_combine_steel"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/combine_steel",
+  "output": "tconstruct:combine_steel",
+  "temperature": 1250
+}

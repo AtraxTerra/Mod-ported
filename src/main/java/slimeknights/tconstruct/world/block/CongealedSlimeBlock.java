@@ -36,26 +36,17 @@ public class CongealedSlimeBlock extends Block {
     return false;
   }
 
+  /**
+   * Minecraft 26.2 bounces from a restitution factor instead of letting the block move the entity: living entities
+   * bounce back at full speed, dropped items a little less; anything else (XP orbs would otherwise bounce forever) and
+   * an entity that suppresses bouncing (sneaking) do not bounce.
+   */
   @Override
-  public void updateEntityMovementAfterFallOn(BlockGetter worldIn, Entity entity) {
+  public float getBounceRestitution(Level level, BlockPos pos, BlockState state, Entity entity) {
     if (entity.isSuppressingBounce() || !(entity instanceof LivingEntity) && !(entity instanceof ItemEntity)) {
-      super.updateEntityMovementAfterFallOn(worldIn, entity);
-      // this is mostly needed to prevent XP orbs from bouncing. which completely breaks the game.
-      return;
+      return super.getBounceRestitution(level, pos, state, entity);
     }
-
-    Vec3 vec3d = entity.getDeltaMovement();
-
-    if (vec3d.y < 0) {
-      double speed = entity instanceof LivingEntity ? 1.0D : 0.8D;
-      entity.setDeltaMovement(vec3d.x, -vec3d.y * speed, vec3d.z);
-      entity.fallDistance = 0;
-      if (entity instanceof ItemEntity) {
-        entity.setOnGround(false);
-      }
-    } else {
-      super.updateEntityMovementAfterFallOn(worldIn, entity);
-    }
+    return entity instanceof LivingEntity ? 1.0f : 0.8f;
   }
 
   @Override

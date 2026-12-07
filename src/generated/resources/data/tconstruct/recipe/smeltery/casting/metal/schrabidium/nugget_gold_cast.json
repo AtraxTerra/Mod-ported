@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/schrabidium"
+    }
+  ],
+  "type": "tconstruct:casting_table",
+  "cast": "#tconstruct:casts/multi_use/nugget",
+  "cooling_time": 26,
+  "fluid": {
+    "amount": 10,
+    "tag": "c:molten_schrabidium"
+  },
+  "id": "tconstruct:smeltery/casting/metal/schrabidium/nugget_gold_cast",
+  "result": {
+    "tag": "c:nuggets/schrabidium"
+  }
+}

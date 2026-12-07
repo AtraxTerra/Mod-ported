@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:storage_blocks/endium"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/endium/block",
+  "ingredient": "#c:storage_blocks/endium",
+  "result": {
+    "amount": 810,
+    "tag": "c:molten_endium"
+  },
+  "temperature": 1300,
+  "time": 225
+}

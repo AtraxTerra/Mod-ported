@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:dusts/dura_steel"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/dura_steel/dust",
+  "ingredient": "#c:dusts/dura_steel",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_dura_steel"
+  },
+  "temperature": 1050,
+  "time": 51
+}

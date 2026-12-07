@@ -1,5 +1,17 @@
 {
   "values": [
+    {
+      "id": "tconstruct:endium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:combine_steel",
+      "required": false
+    },
+    {
+      "id": "tconstruct:schrabidium",
+      "required": false
+    },
     "tconstruct:flint",
     "tconstruct:bone",
     "tconstruct:chorus",

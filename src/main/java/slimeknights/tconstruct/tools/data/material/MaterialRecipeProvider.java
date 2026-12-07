@@ -110,8 +110,8 @@ public class MaterialRecipeProvider extends BaseRecipeProvider implements IMater
     ItemOutput copperIngot = ItemOutput.fromTag(Tags.Items.INGOTS_COPPER);
     materialRecipe(consumer, MaterialIds.copper, LegacyIngredientType.ofTag(TinkerTags.Items.NUGGETS_COPPER), 1, 9, folder + "copper/nugget");
     materialRecipe(consumer, MaterialIds.copper, LegacyIngredientType.ofTag(Tags.Items.INGOTS_COPPER),        1, 1, folder + "copper/ingot");
-    materialRecipe(consumer, MaterialIds.copper, CompoundIngredient.of(LegacyIngredientType.ofTag(Tags.Items.STORAGE_BLOCKS_COPPER), Ingredient.of(Blocks.WAXED_COPPER_BLOCK)), 9, 1, copperIngot, folder + "copper/block");
-    materialRecipe(consumer, MaterialIds.oxidizedCopper, Ingredient.of(Blocks.EXPOSED_COPPER, Blocks.WEATHERED_COPPER, Blocks.OXIDIZED_COPPER, Blocks.WAXED_EXPOSED_COPPER, Blocks.WAXED_WEATHERED_COPPER, Blocks.WAXED_OXIDIZED_COPPER), 9, 1, copperIngot, folder + "copper/oxidized");
+    materialRecipe(consumer, MaterialIds.copper, CompoundIngredient.of(LegacyIngredientType.ofTag(Tags.Items.STORAGE_BLOCKS_COPPER), Ingredient.of(Blocks.COPPER_BLOCK.waxed().unaffected())), 9, 1, copperIngot, folder + "copper/block");
+    materialRecipe(consumer, MaterialIds.oxidizedCopper, Ingredient.of(Blocks.COPPER_BLOCK.weathering().exposed(), Blocks.COPPER_BLOCK.weathering().weathered(), Blocks.COPPER_BLOCK.weathering().oxidized(), Blocks.COPPER_BLOCK.waxed().exposed(), Blocks.COPPER_BLOCK.waxed().weathered(), Blocks.COPPER_BLOCK.waxed().oxidized()), 9, 1, copperIngot, folder + "copper/oxidized");
     // other tier 1
     materialRecipe(consumer, MaterialIds.bone,         LegacyIngredientType.ofTag(TinkerTags.Items.BONES),    1, 1, folder + "bone");
     materialRecipe(consumer, MaterialIds.chorus,       Ingredient.of(Items.POPPED_CHORUS_FRUIT), 1, 1, folder + "chorus_popped");
@@ -230,6 +230,18 @@ public class MaterialRecipeProvider extends BaseRecipeProvider implements IMater
     // no whitestone, use repair kits
     // tier 3 (mod integration)
     metalMaterialRecipe(consumer, MaterialIds.bronze, folder, "bronze", true);
+    // Paladium (palamod) and NTM NEXT (hbm): ingots, nuggets and blocks repair and build parts, each behind its tag
+    metalMaterialRecipe(consumer, MaterialIds.paladiumAmethyst, folder, "amethyst", true);
+    metalMaterialRecipe(consumer, MaterialIds.titane, folder, "titane", true);
+    metalMaterialRecipe(consumer, MaterialIds.paladium, folder, "paladium", true);
+    metalMaterialRecipe(consumer, MaterialIds.greenPaladium, folder, "green_paladium", true);
+    metalMaterialRecipe(consumer, MaterialIds.endium, folder, "endium", true);
+    metalMaterialRecipe(consumer, MaterialIds.titanium, folder, "titanium", true);
+    metalMaterialRecipe(consumer, MaterialIds.desh, folder, "workers_alloy", true);
+    metalMaterialRecipe(consumer, MaterialIds.duraSteel, folder, "dura_steel", true);
+    metalMaterialRecipe(consumer, MaterialIds.starmetal, folder, "starmetal", true);
+    metalMaterialRecipe(consumer, MaterialIds.combineSteel, folder, "cmbsteel", true);
+    metalMaterialRecipe(consumer, MaterialIds.schrabidium, folder, "schrabidium", true);
     metalMaterialRecipe(consumer, MaterialIds.constantan, folder, "constantan", true);
     metalMaterialRecipe(consumer, MaterialIds.invar, folder, "invar", true);
     metalMaterialRecipe(consumer, MaterialIds.pewter, folder, "pewter", true);
@@ -410,6 +422,19 @@ public class MaterialRecipeProvider extends BaseRecipeProvider implements IMater
     compatMeltingCasting(consumer, MaterialIds.allthemodium, TinkerFluids.moltenAllthemodium, folder);
     compatMeltingCasting(consumer, MaterialIds.vibranium, TinkerFluids.moltenVibranium, folder);
     compatMeltingCasting(consumer, MaterialIds.unobtainium, TinkerFluids.moltenUnobtainium, folder);
+    // Paladium (palamod): the amethyst ingot is c:ingots/amethyst
+    materialMeltingCasting(withCondition(consumer, tagCondition("ingots/amethyst")), MaterialIds.paladiumAmethyst, TinkerFluids.moltenPaladiumAmethyst, folder);
+    compatMeltingCasting(consumer, MaterialIds.titane, TinkerFluids.moltenTitane, folder);
+    compatMeltingCasting(consumer, MaterialIds.paladium, TinkerFluids.moltenPaladium, folder);
+    compatMeltingCasting(consumer, MaterialIds.greenPaladium, TinkerFluids.moltenGreenPaladium, folder);
+    compatMeltingCasting(consumer, MaterialIds.endium, TinkerFluids.moltenEndium, folder);
+    // NTM NEXT (hbm): desh is c:ingots/workers_alloy, combine steel c:ingots/cmbsteel
+    compatMeltingCasting(consumer, MaterialIds.titanium, TinkerFluids.moltenTitanium, folder);
+    materialMeltingCasting(withCondition(consumer, tagCondition("ingots/workers_alloy")), MaterialIds.desh, TinkerFluids.moltenDesh, folder);
+    compatMeltingCasting(consumer, MaterialIds.duraSteel, TinkerFluids.moltenDuraSteel, folder);
+    compatMeltingCasting(consumer, MaterialIds.starmetal, TinkerFluids.moltenStarmetal, folder);
+    materialMeltingCasting(withCondition(consumer, tagCondition("ingots/cmbsteel")), MaterialIds.combineSteel, TinkerFluids.moltenCombineSteel, folder);
+    compatMeltingCasting(consumer, MaterialIds.schrabidium, TinkerFluids.moltenSchrabidium, folder);
 
     // slimesuit - slime
     materialMeltingCasting(consumer, MaterialIds.earthslime, TinkerFluids.earthSlime, FluidValues.SLIMEBALL, folder);

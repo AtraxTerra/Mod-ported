@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:nuggets/workers_alloy"
+    }
+  ],
+  "type": "tconstruct:melting",
+  "id": "tconstruct:smeltery/melting/metal/workers_alloy/nugget",
+  "ingredient": "#c:nuggets/workers_alloy",
+  "result": {
+    "amount": 10,
+    "tag": "c:molten_desh"
+  },
+  "temperature": 1000,
+  "time": 22
+}

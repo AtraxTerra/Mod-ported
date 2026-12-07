@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/endium"
+    }
+  ],
+  "type": "tconstruct:material_fluid",
+  "fluid": [
+    {
+      "amount": 90,
+      "fluid": "tconstruct:molten_endium"
+    },
+    {
+      "amount": 90,
+      "tag": "c:molten_endium"
+    }
+  ],
+  "id": "tconstruct:tools/materials/casting/endium",
+  "output": "tconstruct:endium",
+  "temperature": 1300
+}

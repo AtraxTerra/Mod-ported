@@ -54,7 +54,7 @@ public class EnchantmentTagProvider extends TagsProvider<Enchantment> {
   /** Creates a builder for a tag for the given modifier */
   @SuppressWarnings("removal")
   private void modifierTag(ModifierId modifier, String... ids) {
-    TagAppender<ResourceKey<Enchantment>, Enchantment> appender = TagAppender.forBuilder(getOrCreateRawBuilder(TagKey.create(Registries.ENCHANTMENT, TConstruct.getResource("modifier_like/" + modifier.getPath()))));
+    TagAppender<Enchantment> appender = TagAppender.forBuilder(getOrCreateRawBuilder(TagKey.create(Registries.ENCHANTMENT, TConstruct.getResource("modifier_like/" + modifier.getPath()))));
     for (String id : ids) {
       appender.addOptional(ResourceKey.create(Registries.ENCHANTMENT, Identifier.parse(id)));
     }

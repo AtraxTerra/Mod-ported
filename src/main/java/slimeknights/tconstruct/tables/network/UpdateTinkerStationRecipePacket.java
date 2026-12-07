@@ -77,7 +77,7 @@ public class UpdateTinkerStationRecipePacket implements IThreadsafePacket, Custo
       Level world = Minecraft.getInstance().level;
       if (world != null) {
         boolean handled = false;
-        if (Minecraft.getInstance().screen instanceof TinkerStationScreen stationScreen) {
+        if (Minecraft.getInstance().gui.screen() instanceof TinkerStationScreen stationScreen) {
           TinkerStationBlockEntity te = stationScreen.getTileEntity();
           if (te.getBlockPos().equals(packet.pos)) {
             te.updateSyncedResult(packet.result, packet.error);

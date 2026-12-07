@@ -1,5 +1,17 @@
 {
   "values": [
+    {
+      "id": "tconstruct:green_paladium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:titanium",
+      "required": false
+    },
+    {
+      "id": "tconstruct:dura_steel",
+      "required": false
+    },
     "tconstruct:bamboo",
     "tconstruct:bone",
     "tconstruct:venombone",
