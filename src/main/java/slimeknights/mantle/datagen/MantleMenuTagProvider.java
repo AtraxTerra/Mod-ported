@@ -18,7 +18,7 @@ public class MantleMenuTagProvider extends BuiltinRegistryTagProvider<MenuType<?
 
   @Override
   protected void addTags(Provider provider) {
-    tag(MantleTags.MenuTypes.REPLACEABLE).add(
+    values(MantleTags.MenuTypes.REPLACEABLE).add(
       // generic inventories are safe
       // anything with a notable UI component where you might lose progress (e.g. crafting table) is left out
       MenuType.GENERIC_9x1, MenuType.GENERIC_9x2, MenuType.GENERIC_9x3,

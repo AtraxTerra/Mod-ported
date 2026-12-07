@@ -112,7 +112,7 @@ public class ClientEvents {
 
   @SubscribeEvent
   static void clientSetup(FMLClientSetupEvent event) {
-    event.enqueueWork(() -> RegistrationHelper.forEachWoodType(Sheets::addWoodType));
+    // Minecraft 26.2 finds sign sprites from the wood type itself: no Sheets.addWoodType any more
 
     BookLoader.registerBook(Mantle.getResource("test"), new FileRepository(Mantle.getResource("books/test")));
     MantleClientCommand.init();
@@ -138,7 +138,7 @@ public class ClientEvents {
     }
     // must not be in a screen, though chat is fine
     Minecraft minecraft = Minecraft.getInstance();
-    if (minecraft.screen != null && minecraft.screen.getClass() != ChatScreen.class) {
+    if (minecraft.gui.screen() != null && minecraft.gui.screen().getClass() != ChatScreen.class) {
       return;
     }
     // must have a hit result

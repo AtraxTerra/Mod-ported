@@ -92,7 +92,7 @@ public class BookScreen extends Screen {
   /** Gets the alt Minecraft font (the enchanting table glyphs), as official Mantle */
   public static Font getAltFont() {
     if (altFont == null) {
-      altFont = fontOverSet(Minecraft.ALT_FONT);
+      altFont = fontOverSet(Identifier.withDefaultNamespace("alt"));
     }
     return altFont;
   }
@@ -100,7 +100,7 @@ public class BookScreen extends Screen {
   /** Gets the uniform version of the Minecraft font (the small unifont glyphs), as official Mantle */
   public static Font getUniformFont() {
     if (uniformFont == null) {
-      uniformFont = fontOverSet(Minecraft.UNIFORM_FONT);
+      uniformFont = fontOverSet(Identifier.withDefaultNamespace("uniform"));
     }
     return uniformFont;
   }

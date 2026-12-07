@@ -1,0 +1,92 @@
+name: Build (Mantle, NeoForge 26.2)
+
+# Builds the NeoForge 26.2 port of Mantle (Continuum Core, MIT), the library Tinkers' Construct
+# needs. The Tinkers' Construct port (port/tconstruct-neoforge-26.2) builds this branch first, in
+# deps/mantle, and compiles against the jar it produces.
+
+on:
+  push:
+    branches: ['port/mantle-neoforge-26.2', 'feat/mantle-neoforge-26.2']
+  pull_request:
+    branches: ['port/mantle-neoforge-26.2']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mantle-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # javac stops at 100 errors by default: during a port the real count is what tells progress.
+      - name: Compile
+        id: compile
+        shell: bash
+        continue-on-error: true
+        run: |
+          chmod +x ./gradlew
+          cat > ci-maxerrs.gradle <<'GRADLE'
+          allprojects {
+              tasks.withType(JavaCompile).configureEach {
+                  options.compilerArgs += ['-Xmaxerrs', '100000']
+              }
+          }
+          GRADLE
+          ./gradlew --init-script ci-maxerrs.gradle clean compileJava --console=plain 2>&1 | tee compile.log
+
+      - name: Summarise compile errors
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Compile"
+            if [ "${{ steps.compile.outcome }}" = "success" ]; then
+              echo ":white_check_mark: \`compileJava\` succeeded."
+            else
+              total=$(grep -cE '^/.*\.java:[0-9]+: error:' compile.log || true)
+              echo ":x: \`compileJava\` failed with **${total:-0}** error(s)."
+              echo
+              echo '```'
+              if [ "${total:-0}" -eq 0 ]; then
+                sed -n '/What went wrong/,/^\* Get more help/p' compile.log | head -40
+              else
+                grep -E '^/.*\.java:[0-9]+: error:' -A2 compile.log | sed "s|^${GITHUB_WORKSPACE}/||" | head -200
+              fi
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "== ERRORS BEGIN"
+          grep -E '^/.*\.java:[0-9]+: error:' -A3 compile.log | sed "s|^${GITHUB_WORKSPACE}/||" | head -6000 || true
+          echo "== ERRORS END"
+          if [ "${{ steps.compile.outcome }}" != "success" ] && ! grep -qE '^/.*\.java:[0-9]+: error:' compile.log; then
+            tail -80 compile.log
+          fi
+
+      - name: Fail if compilation failed
+        if: steps.compile.outcome != 'success'
+        run: exit 1
+
+      - name: Build jar
+        run: ./gradlew build -x test --console=plain
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: mantle-neoforge-${{ github.sha }}
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30

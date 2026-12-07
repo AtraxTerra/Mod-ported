@@ -21,7 +21,7 @@ public class TagEmptyCondition<T> extends TagCondition<T> {
 
   @Override
   public boolean test(IContext context) {
-    return context.getTag(tag).isEmpty();
+    return ConditionTags.get(context, tag).isEmpty();
   }
 
   @Override

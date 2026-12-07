@@ -3,7 +3,7 @@ package slimeknights.mantle.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -334,7 +334,7 @@ public class FluidRenderer {
   /**
    * Renders a fluid cuboid with partial height based on the capacity
    * @param matrices  Matrix stack instance
-   * @param buffer    Render type buffer instance
+   * @param collector Where the block entity renderer submits its geometry (Minecraft 26.2 has no buffer source)
    * @param fluid     Fluid to render
    * @param offset    Fluid amount offset, used to animate transitions
    * @param capacity  Fluid tank capacity, must be above 0
@@ -342,7 +342,7 @@ public class FluidRenderer {
    * @param cube      Fluid cuboid instance
    * @param flipGas   If true, flips gas cubes
    */
-  public static void renderScaledCuboid(PoseStack matrices, MultiBufferSource buffer, FluidCuboid cube, FluidStack fluid, float offset, int capacity, int light, boolean flipGas) {
+  public static void renderScaledCuboid(PoseStack matrices, SubmitNodeCollector collector, FluidCuboid cube, FluidStack fluid, float offset, int capacity, int light, boolean flipGas) {
     // nothing to render
     if (fluid.isEmpty() || capacity <= 0) {
       return;
@@ -372,27 +372,15 @@ public class FluidRenderer {
     }
 
     // draw cuboid
-    renderCuboid(matrices, buffer.getBuffer(MantleRenderTypes.FLUID), cube, still, flowing, from, to, color, light, isGas);
+    Vector3f cubeFrom = from;
+    Vector3f cubeTo = to;
+    int cubeLight = light;
+    collector.submitCustomGeometry(matrices, MantleRenderTypes.FLUID, (pose, buffer) -> {
+      PoseStack local = new PoseStack();
+      local.last().pose().set(pose.pose());
+      local.last().normal().set(pose.normal());
+      renderCuboid(local, buffer, cube, still, flowing, cubeFrom, cubeTo, color, cubeLight, isGas);
+    });
   }
 
-  /**
-   * Renders a full-screen camera overlay (e.g. fluid submerge effect).
-   * Uses the entity translucent pipeline with the block atlas texture.
-   */
-  public static void renderCamera(Minecraft minecraft, PoseStack poseStack, Identifier texture, float opacity, int color) {
-    VertexConsumer builder = minecraft.renderBuffers().bufferSource().getBuffer(RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS));
-    TextureAtlasSprite sprite = getBlockSprite(texture);
-    if (sprite == null) return;
-
-    Matrix4f matrix = poseStack.last().pose();
-    int a = (int) ((color >> 24 & 0xFF) * opacity);
-    int r = color >> 16 & 0xFF;
-    int g = color >> 8 & 0xFF;
-    int b = color & 0xFF;
-
-    builder.addVertex(matrix, -1, -1, -0.5F).setColor(r, g, b, a).setUv(sprite.getU0(), sprite.getV0()).setUv2(240, 240);
-    builder.addVertex(matrix,  1, -1, -0.5F).setColor(r, g, b, a).setUv(sprite.getU1(), sprite.getV0()).setUv2(240, 240);
-    builder.addVertex(matrix,  1,  1, -0.5F).setColor(r, g, b, a).setUv(sprite.getU1(), sprite.getV1()).setUv2(240, 240);
-    builder.addVertex(matrix, -1,  1, -0.5F).setColor(r, g, b, a).setUv(sprite.getU0(), sprite.getV1()).setUv2(240, 240);
-  }
 }

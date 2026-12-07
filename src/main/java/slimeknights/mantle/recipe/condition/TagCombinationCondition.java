@@ -74,8 +74,8 @@ public record TagCombinationCondition<T>(List<TagKey<T>> match, @Nullable TagKey
 
   @Override
   public boolean test(IContext context) {
-    List<Collection<Holder<T>>> tags = match.stream().map(context::getTag).toList();
-    Collection<Holder<T>> ignored = ignore == null ? List.of() : context.getTag(ignore);
+    List<Collection<Holder<T>>> tags = match.stream().map(tag -> ConditionTags.get(context, tag)).toList();
+    Collection<Holder<T>> ignored = ignore == null ? List.of() : ConditionTags.get(context, ignore);
     if (tags.size() == 1 && ignored.isEmpty()) {
       return !tags.get(0).isEmpty();
     }

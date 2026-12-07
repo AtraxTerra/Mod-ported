@@ -3,6 +3,9 @@ package slimeknights.mantle.datagen;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.FluidTagsProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import slimeknights.mantle.Mantle;
@@ -25,8 +28,8 @@ public class MantleFluidTagProvider extends FluidTagsProvider {
 
   @Override
   protected void addTags(Provider pProvider) {
-    this.tag(WATER).add(Fluids.WATER, Fluids.FLOWING_WATER);
-    this.tag(LAVA).add(Fluids.LAVA, Fluids.FLOWING_LAVA);
+    this.tag(WATER).add(key(Fluids.WATER), key(Fluids.FLOWING_WATER));
+    this.tag(LAVA).add(key(Fluids.LAVA), key(Fluids.FLOWING_LAVA));
     this.tag(SOUP)
       .addOptionalTag(BEETROOT_SOUP)
       .addOptionalTag(MUSHROOM_STEW)
@@ -36,5 +39,10 @@ public class MantleFluidTagProvider extends FluidTagsProvider {
   @Override
   public String getName() {
     return "Mantle Fluid Tag Provider";
+  }
+
+  /** Minecraft 26.2 tag appenders take keys */
+  private static ResourceKey<Fluid> key(Fluid fluid) {
+    return BuiltInRegistries.FLUID.getResourceKey(fluid).orElseThrow();
   }
 }
