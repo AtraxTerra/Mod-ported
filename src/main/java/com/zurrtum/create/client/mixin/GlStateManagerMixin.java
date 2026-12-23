@@ -12,7 +12,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class GlStateManagerMixin {
     @Inject(method = "_glBindBuffer(II)V", at = @At("RETURN"))
     private static void flywheel$onBindBuffer(int target, int buffer, CallbackInfo ci) {
-        GlStateTracker._setBuffer(GlBufferType.fromTarget(target), buffer);
+        GlBufferType type = GlBufferType.fromTarget(target);
+        if (type != null) {
+            GlStateTracker._setBuffer(type, buffer);
+        }
     }
 
     @Inject(method = "_glBindVertexArray(I)V", at = @At("RETURN"))

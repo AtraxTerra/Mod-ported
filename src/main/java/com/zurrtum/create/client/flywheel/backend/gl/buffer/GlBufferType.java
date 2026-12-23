@@ -1,6 +1,7 @@
 package com.zurrtum.create.client.flywheel.backend.gl.buffer;
 
 import com.zurrtum.create.client.flywheel.backend.gl.GlStateTracker;
+import org.jspecify.annotations.Nullable;
 import org.lwjgl.opengl.*;
 
 public enum GlBufferType {
@@ -27,6 +28,10 @@ public enum GlBufferType {
         this.glBindingEnum = glBindingEnum;
     }
 
+    /**
+     * @return null for targets Flywheel does not use, which other mods may still bind, such as GL_PARAMETER_BUFFER
+     */
+    @Nullable
     public static GlBufferType fromTarget(int pTarget) {
         return switch (pTarget) {
             case GL15C.GL_ARRAY_BUFFER -> ARRAY_BUFFER;
@@ -42,7 +47,7 @@ public enum GlBufferType {
             case GL42.GL_ATOMIC_COUNTER_BUFFER -> ATOMIC_COUNTER_BUFFER;
             case GL43.GL_DISPATCH_INDIRECT_BUFFER -> DISPATCH_INDIRECT_BUFFER;
             case GL43.GL_SHADER_STORAGE_BUFFER -> SHADER_STORAGE_BUFFER;
-            default -> throw new IllegalArgumentException("Unknown target: " + pTarget);
+            default -> null;
         };
     }
 
