@@ -63,7 +63,7 @@ public class MechanicalMixerRenderer implements BlockEntityRenderer<MechanicalMi
             .cardinalLighting(cardinalLighting).light(state.lightCoords).extractRenderState();
         MechanicalMixerAnimationBehaviour behaviour = (MechanicalMixerAnimationBehaviour) be.getBehaviour(
             AnimationBehaviour.TYPE);
-        state.headAngle = getRotateAngle(progress, behaviour.getOffset(speed, tickProgress), Direction.UP);
+        state.headAngle = getRotateAngle(progress, behaviour != null ? behaviour.getOffset(speed, tickProgress) : 0, Direction.UP);
     }
 
     public static float getRenderedHeadOffset(MechanicalMixerBlockEntity be, float partialTicks) {

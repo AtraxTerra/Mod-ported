@@ -64,7 +64,7 @@ public class MixerVisual extends SingleAxisRotatingVisual<MechanicalMixerBlockEn
         float speed = blockEntity.getSpeed();
         mixerHead.setPosition(getVisualPosition()).nudge(0, renderedHeadOffset, 0)
             .setRotationalSpeed(speed * RotatingInstance.SPEED_MULTIPLIER)
-            .setRotationOffset(behaviour.getOffset(speed, pt)).setChanged();
+            .setRotationOffset(behaviour != null ? behaviour.getOffset(speed, pt) : 0).setChanged();
     }
 
     private void transformPole(float renderedHeadOffset) {
