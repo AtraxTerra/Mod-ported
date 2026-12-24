@@ -78,7 +78,7 @@ echo "::endgroup::"
 # ---------------------------------------------------------------------------
 status=0
 
-mixin_failures=$(grep -cE 'FAILED during APPLY|was not applied|Found a remappable @Shadow' "$LOG" 2>/dev/null || true)
+mixin_failures=$(grep -cE 'FAILED during APPLY|was not applied|Found a remappable @Shadow|Mixin apply for mod .* failed|InvalidInjectionException|Critical injection failure' "$LOG" 2>/dev/null || true)
 : "${mixin_failures:=0}"
 
 {
@@ -97,7 +97,7 @@ mixin_failures=$(grep -cE 'FAILED during APPLY|was not applied|Found a remappabl
         echo "these present is not a pass: mixin faults surface in waves, and each one hides the next."
         echo
         echo '```'
-        grep -E 'FAILED during APPLY|was not applied|Found a remappable @Shadow' "$LOG" | head -40
+        grep -E 'FAILED during APPLY|was not applied|Found a remappable @Shadow|Mixin apply for mod .* failed|InvalidInjectionException|Critical injection failure' "$LOG" | head -40
         echo '```'
         status=1
     else

@@ -213,6 +213,16 @@ jobs:
             "https://github.com/AtraxTerra/Mod-ported/releases/download/server-latest/create-fly-26.2-neoforge-6.0.9-1.jar"
           fetch Steam_Rails-1.7.3.4+neoforge-mc26.2.jar \
             "https://github.com/AtraxTerra/Mod-ported/releases/download/snr-latest/Steam_Rails-1.7.3.4%2Bneoforge-mc26.2.jar"
+          # Jade, as on the server (26.2.10): the Jade mixin of this mod applies to one of its classes, and a
+          # mixin whose target is absent is skipped without a word, so without Jade the boot test cannot see it
+          jade_url=$(curl -fsSL 'https://api.modrinth.com/v2/project/jade/version?loaders=%5B%22neoforge%22%5D&game_versions=%5B%2226.2%22%5D' \
+            | jq -r '[.[] | select(.version_number | startswith("26.2.10"))][0] | "\(.version_number) \(.files[0].url)"' || true)
+          echo "Jade on Modrinth: ${jade_url:-none}"
+          if [ -n "$jade_url" ] && [ "$jade_url" != "null null" ]; then
+            fetch Jade-mc26.2-NeoForge-26.2.10.jar "${jade_url#* }"
+          else
+            echo "::warning::Jade 26.2.10 not found on Modrinth"
+          fi
           ls -l run/mods
 
       # Gate 2: the dedicated server must reach "Done" with no mixin APPLY failure. It also lists
