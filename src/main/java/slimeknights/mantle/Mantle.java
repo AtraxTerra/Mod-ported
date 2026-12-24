@@ -1,5 +1,10 @@
 package slimeknights.mantle;
 
+import slimeknights.mantle.block.entity.MantleSignBlockEntity;
+import slimeknights.mantle.block.entity.MantleHangingSignBlockEntity;
+import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -39,10 +44,17 @@ public class Mantle {
     modContainer.registerConfig(Type.SERVER, Config.SERVER_SPEC);
     modEventBus.addListener(MantleNetwork::registerPackets);
     modEventBus.addListener(this::gatherClientData);
+    modEventBus.addListener(Mantle::addSignBlocks);
     MantleRecipes.init(modEventBus);
     modEventBus.addListener(MantleLoot::registerGlobalLootModifiers);
     LootTableInjector.init();
     FluidContainerTransferManager.INSTANCE.init();
+  }
+
+  /** The vanilla sign block entities only accept the vanilla signs: placing any other throws */
+  private static void addSignBlocks(BlockEntityTypeAddBlocksEvent event) {
+    event.modify(BlockEntityTypes.SIGN, MantleSignBlockEntity.buildSignBlocks().toArray(Block[]::new));
+    event.modify(BlockEntityTypes.HANGING_SIGN, MantleHangingSignBlockEntity.buildSignBlocks().toArray(Block[]::new));
   }
 
 

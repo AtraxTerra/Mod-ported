@@ -1,5 +1,7 @@
 package slimeknights.mantle.registration.deferred;
 
+import slimeknights.mantle.block.entity.MantleSignBlockEntity;
+import slimeknights.mantle.block.entity.MantleHangingSignBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
@@ -302,9 +304,10 @@ public class BlockDeferredRegister extends DeferredRegisterWrapper<Block> {
     DeferredHolder hangingSign = registerNoItem(name + "_hanging_sign", () -> new CeilingHangingSignBlock(woodType, setIdFromCurrentKey(behaviorCreator.apply(WoodBlockObject.WoodVariant.PLANKS).instrument(NoteBlockInstrument.BASS).forceSolidOn().noCollision().strength(1.0F))));
     DeferredHolder wallHangingSign = registerNoItem(name + "_wall_hanging_sign", () -> new WallHangingSignBlock(woodType, setIdFromCurrentKey(behaviorCreator.apply(WoodBlockObject.WoodVariant.PLANKS).instrument(NoteBlockInstrument.BASS).forceSolidOn().noCollision().strength(1.0F))));
     // tell mantle to inject these into the TE
-
-
-
+    MantleSignBlockEntity.registerSignBlock(() -> (Block) standingSign.get());
+    MantleSignBlockEntity.registerSignBlock(() -> (Block) wallSign.get());
+    MantleHangingSignBlockEntity.registerSignBlock(() -> (Block) hangingSign.get());
+    MantleHangingSignBlockEntity.registerSignBlock(() -> (Block) wallHangingSign.get());
 
     // sign is included automatically in asItem of the standing sign
     ResourceKey<Item> signItemKey = ResourceKey.create(Registries.ITEM, resource(name + "_sign"));

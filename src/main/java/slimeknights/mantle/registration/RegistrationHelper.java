@@ -24,6 +24,7 @@ public final class RegistrationHelper {
   }
 
   public static void registerWoodType(WoodType type) {
+    WoodType.register(type);
   }
 
   public static void forEachWoodType(Consumer<WoodType> consumer) {
