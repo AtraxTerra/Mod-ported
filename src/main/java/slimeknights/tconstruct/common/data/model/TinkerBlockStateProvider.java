@@ -378,8 +378,8 @@ public class TinkerBlockStateProvider implements DataProvider {
     button(tasks, cache, key(wood.getButton()).getPath(), folder + "/button", planks);
     trapdoor(tasks, cache, key(wood.getTrapdoor()).getPath(), folder + "/trapdoor", "block/wood/" + name + "/trapdoor", orientableTrapdoor);
     door(tasks, cache, key(wood.getDoor()).getPath(), folder + "/door", "block/wood/" + name + "/door_bottom", "block/wood/" + name + "/door_top");
-    sign(tasks, cache, key(wood.getSign()).getPath(), key(wood.getWallSign()).getPath(), folder + "/sign", planks);
-    hangingSign(tasks, cache, key(wood.getHangingSign()).getPath(), key(wood.getWallHangingSign()).getPath(), folder + "/hanging_sign", "block/wood/" + name + "/stripped_log");
+    sign(tasks, cache, key(wood.getSign()).getPath(), key(wood.getWallSign()).getPath(), folder, planks);
+    hangingSign(tasks, cache, key(wood.getHangingSign()).getPath(), key(wood.getWallHangingSign()).getPath(), folder, "block/wood/" + name + "/stripped_log");
   }
 
   private void fenceBuilding(List<CompletableFuture<?>> tasks, CachedOutput cache, FenceBuildingBlockObject block, String folder, String texture) {
@@ -473,10 +473,12 @@ public class TinkerBlockStateProvider implements DataProvider {
     itemModel(tasks, cache, id(blockName), item);
   }
 
-  private void sign(List<CompletableFuture<?>> tasks, CachedOutput cache, String signName, String wallSignName, String base, String particleTexture) {
-    tasks.add(save(cache, blockModels.json(id(base)), particleModel(particleTexture)));
-    tasks.add(save(cache, blockstates.json(id(signName)), variant(modelId(base))));
-    tasks.add(save(cache, blockstates.json(id(wallSignName)), variant(modelId(base))));
+  /** Signs are drawn by their block model, the block entity only draws the text */
+  private void sign(List<CompletableFuture<?>> tasks, CachedOutput cache, String signName, String wallSignName, String folder, String particleTexture) {
+    JsonObject variants = new JsonObject();
+    signRotations(tasks, cache, variants, "", "minecraft:block/template_sign_rot_", folder + "/sign_rot_", "block/" + folder + "/sign", particleTexture);
+    signBlockstates(tasks, cache, signName, variants);
+    wallSign(tasks, cache, wallSignName, "minecraft:block/template_wall_sign", folder + "/wall_sign", "block/" + folder + "/sign", particleTexture);
     JsonObject item = parent("minecraft:item/generated");
     JsonObject textures = new JsonObject();
     textures.addProperty("layer0", ns("item/wood/" + signName));
@@ -484,15 +486,59 @@ public class TinkerBlockStateProvider implements DataProvider {
     itemModel(tasks, cache, id(signName), item);
   }
 
-  private void hangingSign(List<CompletableFuture<?>> tasks, CachedOutput cache, String signName, String wallSignName, String base, String particleTexture) {
-    tasks.add(save(cache, blockModels.json(id(base)), particleModel(particleTexture)));
-    tasks.add(save(cache, blockstates.json(id(signName)), variant(modelId(base))));
-    tasks.add(save(cache, blockstates.json(id(wallSignName)), variant(modelId(base))));
+  private void hangingSign(List<CompletableFuture<?>> tasks, CachedOutput cache, String signName, String wallSignName, String folder, String particleTexture) {
+    JsonObject variants = new JsonObject();
+    signRotations(tasks, cache, variants, "attached=false,", "minecraft:block/template_hanging_sign_rot_", folder + "/hanging_sign_rot_", "block/" + folder + "/hanging_sign", particleTexture);
+    signRotations(tasks, cache, variants, "attached=true,", "minecraft:block/template_attached_hanging_sign_rot_", folder + "/hanging_sign_attached_rot_", "block/" + folder + "/hanging_sign", particleTexture);
+    signBlockstates(tasks, cache, signName, variants);
+    wallSign(tasks, cache, wallSignName, "minecraft:block/template_wall_hanging_sign", folder + "/wall_hanging_sign", "block/" + folder + "/hanging_sign", particleTexture);
     JsonObject item = parent("minecraft:item/generated");
     JsonObject textures = new JsonObject();
     textures.addProperty("layer0", ns("item/wood/" + signName));
     item.add("textures", textures);
     itemModel(tasks, cache, id(signName), item);
+  }
+
+  /** Four models for the sixteen rotations, turned by quarters */
+  private void signRotations(List<CompletableFuture<?>> tasks, CachedOutput cache, JsonObject variants, String prefix, String template, String base, String texture, String particleTexture) {
+    for (int rotation = 0; rotation < 4; rotation++) {
+      tasks.add(save(cache, blockModels.json(id(base + rotation)), signModel(template + rotation, texture, particleTexture)));
+    }
+    for (int rotation = 0; rotation < 16; rotation++) {
+      variants.add(prefix + "rotation=" + rotation, signVariant(base + rotation % 4, rotation / 4 * 90));
+    }
+  }
+
+  private void wallSign(List<CompletableFuture<?>> tasks, CachedOutput cache, String name, String template, String base, String texture, String particleTexture) {
+    tasks.add(save(cache, blockModels.json(id(base)), signModel(template, texture, particleTexture)));
+    JsonObject variants = new JsonObject();
+    variants.add("facing=south", signVariant(base, 0));
+    variants.add("facing=west", signVariant(base, 90));
+    variants.add("facing=north", signVariant(base, 180));
+    variants.add("facing=east", signVariant(base, 270));
+    signBlockstates(tasks, cache, name, variants);
+  }
+
+  private void signBlockstates(List<CompletableFuture<?>> tasks, CachedOutput cache, String name, JsonObject variants) {
+    JsonObject json = new JsonObject();
+    json.add("variants", variants);
+    tasks.add(save(cache, blockstates.json(id(name)), json));
+  }
+
+  private static JsonObject signModel(String template, String texture, String particleTexture) {
+    JsonObject json = parent(template);
+    JsonObject textures = new JsonObject();
+    textures.addProperty("all", ns(texture));
+    textures.addProperty("particle", ns(particleTexture));
+    json.add("textures", textures);
+    return json;
+  }
+
+  private static JsonObject signVariant(String base, int y) {
+    JsonObject variant = new JsonObject();
+    variant.addProperty("model", modelId(base));
+    if (y != 0) variant.addProperty("y", y);
+    return variant;
   }
   private void skull(List<CompletableFuture<?>> tasks, CachedOutput cache, String blockName) {
     tasks.add(save(cache, blockstates.json(id(blockName)), variant("minecraft:block/skull")));
