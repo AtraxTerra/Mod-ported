@@ -27,9 +27,12 @@ import java.util.Set;
  * <ul>
  *   <li>{@code RegistriesMixin} -- NOT applied. It is the "Fabric API present, defer registration"
  *       path. {@code Create.Lazy} stays false.</li>
- *   <li>{@code CreativeModeTabMixin}, {@code CreativeModeTabsMixin}, {@code SavedDataStorageMixin},
- *       {@code IngredientMixin} -- applied. These are the self-contained implementations that stand
- *       in for the corresponding Fabric API modules.</li>
+ *   <li>{@code SavedDataStorageMixin}, {@code IngredientMixin} -- applied. These are the
+ *       self-contained implementations that stand in for the corresponding Fabric API modules.</li>
+ *   <li>{@code CreativeModeTabMixin}, {@code CreativeModeTabsMixin} -- NOT applied. They stand in for
+ *       {@code fabric-creative-tab-api-v1} and split the creative tabs into pages, which NeoForge does
+ *       too: with both, a tab only showed when the two agreed on its page. The port-only
+ *       {@code CreativeModeTabsValidateMixin} keeps the one part that is still needed.</li>
  *   <li>{@code MenuProviderMixin} -- dropped. Upstream adds it only when
  *       {@code fabric-networking-api-v1} is present, to adjust that module's behaviour; with no such
  *       module there is nothing to adjust.</li>
@@ -48,8 +51,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
     public void onLoad(String mixinPackage) {
         Create.Lazy = false;
         mixins = new ArrayList<>(List.of(
-            "CreativeModeTabMixin",
-            "CreativeModeTabsMixin",
+            "CreativeModeTabsValidateMixin",
             "SavedDataStorageMixin",
             "IngredientMixin"
         ));

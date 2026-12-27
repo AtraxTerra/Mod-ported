@@ -126,6 +126,13 @@ sourceSets {
             // Structure entities: EntityControlStructureProcessor overrides processEntity.
             exclude 'com/zurrtum/create/mixin/StructureTemplateMixin.java'
             exclude 'com/zurrtum/create/foundation/blockEntity/StructureEntityInfoIterator.java'
+            // Creative tab pages: NeoForge has its own (CreativeTabsScreenPage). CreativeModeTabsValidateMixin
+            // keeps the part of CreativeModeTabsMixin that is not about pages.
+            exclude 'com/zurrtum/create/mixin/CreativeModeTabMixin.java'
+            exclude 'com/zurrtum/create/mixin/CreativeModeTabsMixin.java'
+            exclude 'com/zurrtum/create/infrastructure/itemGroup/FabricItemGroupImpl.java'
+            exclude 'com/zurrtum/create/client/mixin/CreativeModeInventoryScreenMixin.java'
+            exclude 'com/zurrtum/create/client/infrastructure/itemGroup/**'
             // PiP GUI renderers: client/platform/CreatePictureInPictureRenderers.
             exclude 'com/zurrtum/create/client/mixin/GuiRendererMixin.java'
             // @Overwrites NeoForge-patched tesselateBlock; replaced by VanillinModelLayerMixin plus

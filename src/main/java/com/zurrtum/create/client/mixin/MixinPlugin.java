@@ -28,11 +28,11 @@ import java.util.Set;
  * {@code CuboidModelElementDeserializerMixin}, {@code CuboidModelElementMixin},
  * {@code UnbakedCuboidGeometryMixin}, {@code BakedQuadMixin}, {@code VertexConsumerMixin},
  * {@code ModelBlockRendererMixin}, {@code TerrainParticleMixin}, plus
- * {@code CreativeModeInventoryScreenMixin} (no {@code fabric-creative-tab-api-v1}) and
  * {@code LoadBlockModelMixin} (no {@code fabric-model-loading-api-v1}).
  *
- * <p>Dropped: {@code ConnectedTextureBehaviourMixin} (patches {@code fabric-block-api-v1}) and the
- * {@code rrv} recipe-viewer mixins (Fabric-only mod).
+ * <p>Dropped: {@code ConnectedTextureBehaviourMixin} (patches {@code fabric-block-api-v1}), the
+ * {@code rrv} recipe-viewer mixins (Fabric-only mod) and {@code CreativeModeInventoryScreenMixin}: the
+ * creative inventory has NeoForge's pages of tabs, and a second set of pages hid the tabs of the first.
  */
 public class MixinPlugin implements IMixinConfigPlugin {
     private List<String> mixins;
@@ -63,8 +63,7 @@ public class MixinPlugin implements IMixinConfigPlugin {
             // NeoForge's renderer patches; this port-only mixin keeps only the Vanillin call it needs.
             "VanillinModelLayerMixin",
             "TerrainParticleMixin",
-            // No fabric-creative-tab-api-v1 / fabric-model-loading-api-v1 on this loader.
-            "CreativeModeInventoryScreenMixin",
+            // No fabric-model-loading-api-v1 on this loader.
             "LoadBlockModelMixin"
         ));
 

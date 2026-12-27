@@ -166,6 +166,7 @@ be wrong (the `FuelValues` case below), or erase NeoForge behaviour other mods r
 | `GuiRenderer` PiP renderer map | `RegisterPictureInPictureRenderersEvent` — `client/platform/CreatePictureInPictureRenderers`; renderers sharing a static texture cache keep their scale static too (1h) |
 | `Hud` train overlay | a GUI layer before the contextual bar that cancels the bar while it draws — `client/platform/TrainHudLayer` |
 | `ModelBlockRenderer.tesselateBlock` (`@Overwrite`) | not overwritten: that would erase NeoForge's renderer patches for every block. `VanillinModelLayerMixin` keeps the one Vanillin call; `WrapperBlockStateModel` overrides the level-aware `collectParts`; enhanced AO is NeoForge's `EnhancedBlockModelLighter` |
+| pages of creative tabs (`CreativeModeTab`, `CreativeModeTabs.buildAllTabContents`, `CreativeModeInventoryScreen`) | NeoForge's own pages, `CreativeTabsScreenPage`. With both, a tab only showed when the two agreed on its page, and turning NeoForge's pages gave empty ones. `CreativeModeTabsValidateMixin` keeps skipping `CreativeModeTabs.validate`, which runs right after `BuiltInRegistriesMixin` has registered Create's tabs |
 | packs (`BuiltInPackSource`, `ClientPackSource`) | `AddPackFindersEvent` — `client/platform/CreatePackFinders` |
 | OBJ models (`LoadBlockModelMixin`, `CuboidModelMixin`) | NeoForge's `neoforge:obj` loader |
 
