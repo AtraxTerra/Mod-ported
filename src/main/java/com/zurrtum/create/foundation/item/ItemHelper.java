@@ -152,6 +152,10 @@ public class ItemHelper {
         if (i1 == i2) {
             return true;
         }
+        if (i1.isCustom() || i2.isCustom()) {
+            // The values of a custom ingredient are empty: any two of them would look the same.
+            return i1.equals(i2);
+        }
         HolderSet<Item> entries1 = i1.values;
         HolderSet<Item> entries2 = i2.values;
         Optional<TagKey<Item>> tag1 = entries1.unwrapKey();

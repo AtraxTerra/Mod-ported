@@ -132,6 +132,11 @@ the case of the item vault, the stock ticker, the creative fluid tank and the ta
 (`invalidateCapabilities`), and vaults and tanks call it when they grow or shrink: a pipe or a crane
 of another mod which kept the handler of a lone block saw one block of a tank of eighteen.
 
+**Custom ingredients look alike.** `Ingredient.values` is empty for a custom ingredient, so
+`ItemHelper.matchIngredients` found any two of them equal, and a shapeless recipe of four or nine
+different ones was taken for a compacting recipe: the press claimed it and the mixer never saw it.
+Custom ingredients are now compared with `equals`.
+
 ### Two lessons worth keeping
 
 **A falling error count can be a lie.** A regex that matched `DebugMessages.forGlobalPos(...)` up to
