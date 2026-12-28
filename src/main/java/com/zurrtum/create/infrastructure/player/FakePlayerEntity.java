@@ -23,6 +23,12 @@ public class FakePlayerEntity extends ServerPlayer {
         connection = new FakePlayerNetworkHandler(world.getServer(), this);
     }
 
+    /** The one question NeoForge gives mods to tell a machine from a player. */
+    @Override
+    public boolean isFakePlayer() {
+        return true;
+    }
+
     @Override
     public void tick() {
     }

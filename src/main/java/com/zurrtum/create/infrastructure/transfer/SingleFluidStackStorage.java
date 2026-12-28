@@ -62,7 +62,12 @@ public abstract class SingleFluidStackStorage extends SnapshotJournal<FluidStack
     @Override
     public FluidResource getResource(int index) {
         FluidStack stack = getStack();
-        return FluidResource.of(stack.getFluid(), stack.getComponentChanges());
+        // The size of a tank travels on its stack as a component. Shown to other mods, it makes a second
+        // water, which does not mix with the first: a storage network lists both.
+        return FluidResource.of(
+            stack.getFluid(),
+            stack.getComponentChanges().forget(type -> type == AllDataComponents.FLUID_MAX_CAPACITY)
+        );
     }
 
     @Override

@@ -139,6 +139,16 @@ lowest priority, after the addons which register theirs, and its handler asks th
 an addon does not tell NeoForge when a tank has grown. Checked with diesel of NTM NEXT, through its pipes, in
 seven blocks of Diesel Generators.
 
+**Two kinds of water.** The size of a tank travels on its fluid stack as a component
+(`fluid_max_capacity`), and `SingleFluidStackStorage.getResource` showed it to other mods: Applied
+Energistics listed the water of a tank of Create apart from all other water. The component stays inside.
+
+**The hand of a deployer is not a player.** `FakePlayerEntity` has a connection without a channel. NeoForge
+looks on that channel before it sends a payload, for instance when an event handler of a mod reads data
+which it keeps on players and synchronizes: a deployer which breaks a block took the server down.
+`FakePlayerNetworkHandler.hasChannel` answers no, as the one of NeoForge's `FakePlayer` does, and
+`isFakePlayer()` answers yes.
+
 **Custom ingredients look alike.** `Ingredient.values` is empty for a custom ingredient, so
 `ItemHelper.matchIngredients` found any two of them equal, and a shapeless recipe of four or nine
 different ones was taken for a compacting recipe: the press claimed it and the mixer never saw it.
