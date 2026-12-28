@@ -109,8 +109,28 @@ Four things needed judgement rather than a rename:
   inventories resize at runtime. Both impls hold their own part list, and the delegation lives in
   the `FluidInventoryStorage` interface as defaults.
 
-**Fluid units are unchanged by any of this.** `FluidType.BUCKET_VOLUME` is 1000 against Create's
-81000, so `FluidUnits` and its rounding rules stand, and remain the sharpest edge in the port.
+**The units do change at this boundary.** `FluidType.BUCKET_VOLUME` is 1000 against Create's 81000,
+and the first version of this layer passed amounts through as they were: a tank of another mod
+holding 16,000 mB gave Create 16,000 droplets, 197 mB, and those 197 mB came back out of Create as
+16,000 mB. Nothing threw. Both sides now convert, each in one place:
+
+- `SingleFluidStackStorage`, what others see of Create's tanks, reports and moves whole millibuckets
+  and leaves the rest of a millibucket in the stack;
+- `DropletHandler` wraps a handler of another mod before `FluidInventoryWrapper` or
+  `FluidItemInventoryWrapper` does, so that Create reads droplets. Create asks for amounts which are
+  not whole millibuckets; an extraction rounds the request up and may only return what was asked, so
+  ask for multiples of 81 (Create's pumps do) when moving fluid between mods.
+
+Checked in game, both ways, against the barrels, pipes, canisters and cells of NTM NEXT: 16,000 mB
+leave, 16,000 mB arrive, at every step in between, also shared between three tanks.
+
+**What other mods could not find.** Create asks the block for an inventory (`ItemInventoryProvider`,
+`FluidInventoryProvider`) before it asks for a capability, so a block missing from
+`AllTransfer.register()` works between Create's machines and is invisible to everyone else. That was
+the case of the item vault, the stock ticker, the creative fluid tank and the tank of the item drain.
+`SmartBlockEntity.resetTransferCache()` now also tells NeoForge that the capability has changed
+(`invalidateCapabilities`), and vaults and tanks call it when they grow or shrink: a pipe or a crane
+of another mod which kept the handler of a lone block saw one block of a tank of eighteen.
 
 ### Two lessons worth keeping
 

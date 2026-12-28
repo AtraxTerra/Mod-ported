@@ -2,6 +2,7 @@ package com.zurrtum.create;
 
 import com.google.common.collect.MapMaker;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
+import com.zurrtum.create.content.fluids.tank.FluidTankBlockEntity;
 import com.zurrtum.create.content.kinetics.belt.BeltBlock;
 import com.zurrtum.create.content.kinetics.crafter.MechanicalCrafterBlockEntity;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
@@ -324,17 +325,25 @@ public class AllTransfer {
         registerItemSide(AllBlockEntityTypes.PACKAGE_FROGPORT, be -> be.inventory);
         registerItemSide(AllBlockEntityTypes.TOOLBOX, be -> be.inventory);
         registerItemSide(AllBlockEntityTypes.TRACK_STATION, be -> be.depotBehaviour.itemHandler);
-        registerFluidSide(
-            AllBlockEntityTypes.FLUID_TANK, be -> {
-                if (be.fluidCapability == null) {
-                    be.refreshCapability();
-                }
-                return be.fluidCapability;
-            }
+        // Create asks the block for these two, so only other mods could not find them.
+        registerItemSide(
+            AllBlockEntityTypes.ITEM_VAULT,
+            be -> ItemHelper.getInventory(be.getLevel(), be.getBlockPos(), be.getBlockState(), be, null)
         );
+        registerItemSide(AllBlockEntityTypes.STOCK_TICKER, be -> be.receivedPayments);
+        registerFluidSide(AllBlockEntityTypes.FLUID_TANK, AllTransfer::tankOf);
+        registerFluidSide(AllBlockEntityTypes.CREATIVE_FLUID_TANK, AllTransfer::tankOf);
+        registerFluidSide(AllBlockEntityTypes.ITEM_DRAIN, be -> be.internalTank.getCapability());
         registerFluidSide(AllBlockEntityTypes.BASIN, be -> be.fluidCapability);
         registerFluidSide(AllBlockEntityTypes.PORTABLE_FLUID_INTERFACE, be -> be.capability);
         registerFluidSide(AllBlockEntityTypes.HOSE_PULLEY, be -> be.handler);
         registerFluidSide(AllBlockEntityTypes.SPOUT, be -> be.tank.getCapability());
+    }
+
+    private static FluidInventory tankOf(FluidTankBlockEntity tank) {
+        if (tank.fluidCapability == null) {
+            tank.refreshCapability();
+        }
+        return tank.fluidCapability;
     }
 }

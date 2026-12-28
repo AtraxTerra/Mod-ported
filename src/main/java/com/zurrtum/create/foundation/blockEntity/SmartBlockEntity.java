@@ -7,6 +7,7 @@ import com.zurrtum.create.content.schematics.requirement.ItemRequirement;
 import com.zurrtum.create.foundation.advancement.AdvancementBehaviour;
 import com.zurrtum.create.foundation.advancement.CreateTrigger;
 import com.zurrtum.create.foundation.blockEntity.behaviour.BehaviourType;
+import com.zurrtum.create.foundation.blockEntity.behaviour.CachedFluidInventoryBehaviour;
 import com.zurrtum.create.foundation.blockEntity.behaviour.CachedInventoryBehaviour;
 import com.zurrtum.create.foundation.utility.IInteractionChecker;
 import com.zurrtum.create.ponder.api.VirtualBlockEntity;
@@ -302,10 +303,21 @@ public abstract class SmartBlockEntity extends CachedRenderBBBlockEntity impleme
         }
     }
 
+    /**
+     * To call when the inventory or the tank behind this block is another one than before, as when a
+     * vault or a fluid tank grows: what other mods keep of it, theirs and ours, is asked again.
+     */
     public void resetTransferCache() {
-        CachedInventoryBehaviour<?> behaviour = getBehaviour(CachedInventoryBehaviour.TYPE);
-        if (behaviour != null) {
-            behaviour.reset();
+        CachedInventoryBehaviour<?> items = getBehaviour(CachedInventoryBehaviour.TYPE);
+        if (items != null) {
+            items.reset();
+        }
+        CachedFluidInventoryBehaviour<?> fluids = getBehaviour(CachedFluidInventoryBehaviour.TYPE);
+        if (fluids != null) {
+            fluids.reset();
+        }
+        if (hasLevel()) {
+            invalidateCapabilities();
         }
     }
 }

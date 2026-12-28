@@ -36,9 +36,11 @@ public abstract class FluidInventoryWrapper<T extends ResourceHandler<FluidResou
      * {@link ResourceHandler} is always indexed, and it exposes no insert/extract capability
      * query to branch on -- see {@link ResourceView#supportsInsertion}. A handler that refuses an
      * operation simply returns 0, so the unfiltered wrapper is correct for every case.
+     *
+     * <p>The handler counts in millibuckets, and Create in droplets: see {@link DropletHandler}.
      */
     public static FluidInventory of(ResourceHandler<FluidResource> storage) {
-        return new Slotted(storage);
+        return new Slotted(new DropletHandler(storage));
     }
 
     @Override

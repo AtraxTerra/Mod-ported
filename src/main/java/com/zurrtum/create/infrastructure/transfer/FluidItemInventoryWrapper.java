@@ -26,7 +26,8 @@ public class FluidItemInventoryWrapper extends FluidInventoryWrapper<ResourceHan
         super(storage);
     }
 
-    public static FluidItemInventory of(ResourceHandler<FluidResource> storage, ItemAccess access) {
+    public static FluidItemInventory of(ResourceHandler<FluidResource> handler, ItemAccess access) {
+        ResourceHandler<FluidResource> storage = new DropletHandler(handler);
         FluidItemInventoryWrapper inventory = POOL.pollFirst();
         if (inventory == null) {
             inventory = new FluidItemInventoryWrapper(storage);

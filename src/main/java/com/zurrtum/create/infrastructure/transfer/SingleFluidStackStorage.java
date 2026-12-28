@@ -2,6 +2,7 @@ package com.zurrtum.create.infrastructure.transfer;
 
 import com.zurrtum.create.AllDataComponents;
 import com.zurrtum.create.infrastructure.fluids.FluidStack;
+import com.zurrtum.create.platform.FluidUnits;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.TransferPreconditions;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -20,6 +21,10 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
  * <p>So this becomes a handler whose {@link #size()} is 1, and every operation ignores the index.
  * The insert and extract bodies are upstream's, unchanged apart from the index parameter and
  * {@code long} becoming {@code int} -- NeoForge's amounts are ints, where Fabric's were longs.
+ *
+ * <p>The stack counts in droplets and the handler in millibuckets, as other mods do: amounts are
+ * converted here, and only whole millibuckets move. What is left of a millibucket stays in the
+ * stack, and is not reported.
  *
  * <p>{@link SnapshotJournal} is NeoForge's {@code SnapshotParticipant}: same contract, and
  * {@code readSnapshot} is spelled {@code revertToSnapshot}.
@@ -62,12 +67,12 @@ public abstract class SingleFluidStackStorage extends SnapshotJournal<FluidStack
 
     @Override
     public long getAmountAsLong(int index) {
-        return getStack().getAmount();
+        return FluidUnits.toMillibuckets(getStack().getAmount());
     }
 
     @Override
     public long getCapacityAsLong(int index, FluidResource resource) {
-        return getCapacity(resource, getStack());
+        return FluidUnits.toMillibuckets(getCapacity(resource, getStack()));
     }
 
     @Override
@@ -87,7 +92,7 @@ public abstract class SingleFluidStackStorage extends SnapshotJournal<FluidStack
             insertedVariant)) {
             int insertedAmount = Math.min(
                 maxAmount,
-                getCapacity(insertedVariant, currentStack) - currentStack.getAmount()
+                FluidUnits.toMillibuckets(getCapacity(insertedVariant, currentStack) - currentStack.getAmount())
             );
 
             if (insertedAmount > 0) {
@@ -98,14 +103,14 @@ public abstract class SingleFluidStackStorage extends SnapshotJournal<FluidStack
                     Integer capacity = currentStack.get(AllDataComponents.FLUID_MAX_CAPACITY);
                     currentStack = new FluidStack(
                         insertedVariant.getFluid(),
-                        insertedAmount,
+                        FluidUnits.toDroplets(insertedAmount),
                         insertedVariant.getComponentsPatch()
                     );
                     if (capacity != null) {
                         currentStack.set(AllDataComponents.FLUID_MAX_CAPACITY, capacity);
                     }
                 } else {
-                    currentStack.increment(insertedAmount);
+                    currentStack.increment(FluidUnits.toDroplets(insertedAmount));
                 }
 
                 setStack(currentStack);
@@ -124,12 +129,12 @@ public abstract class SingleFluidStackStorage extends SnapshotJournal<FluidStack
         FluidStack currentStack = getStack();
 
         if (FluidInventoryStorage.matches(variant, currentStack) && canExtract(variant)) {
-            int extracted = Math.min(currentStack.getAmount(), maxAmount);
+            int extracted = Math.min(FluidUnits.toMillibuckets(currentStack.getAmount()), maxAmount);
 
             if (extracted > 0) {
                 updateSnapshots(transaction);
                 currentStack = getStack();
-                currentStack.decrement(extracted);
+                currentStack.decrement(FluidUnits.toDroplets(extracted));
                 setStack(currentStack);
 
                 return extracted;
