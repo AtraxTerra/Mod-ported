@@ -132,6 +132,13 @@ the case of the item vault, the stock ticker, the creative fluid tank and the ta
 (`invalidateCapabilities`), and vaults and tanks call it when they grow or shrink: a pipe or a crane
 of another mod which kept the handler of a lone block saw one block of a tank of eighteen.
 
+The same goes for addons: Diesel Generators only implements the two provider interfaces, so its engines,
+barrels and tanks took fuel from Create's pipes and from no other. `ProvidedCapabilities` registers a
+capability for every block with a provider and none of its own, whatever mod it comes from. It runs at the
+lowest priority, after the addons which register theirs, and its handler asks the block at every use, since
+an addon does not tell NeoForge when a tank has grown. Checked with diesel of NTM NEXT, through its pipes, in
+seven blocks of Diesel Generators.
+
 **Custom ingredients look alike.** `Ingredient.values` is empty for a custom ingredient, so
 `ItemHelper.matchIngredients` found any two of them equal, and a shapeless recipe of four or nine
 different ones was taken for a compacting recipe: the press claimed it and the mixer never saw it.

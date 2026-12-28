@@ -27,6 +27,7 @@ import com.zurrtum.create.content.trains.GlobalRailwayManager;
 import com.zurrtum.create.content.trains.bogey.AllBogeySizes;
 import com.zurrtum.create.content.trains.track.AllPortalTracks;
 import com.zurrtum.create.foundation.CreateNBTProcessors;
+import com.zurrtum.create.infrastructure.transfer.ProvidedCapabilities;
 import com.zurrtum.create.infrastructure.config.AllConfigs;
 import com.zurrtum.create.infrastructure.worldgen.AllConfiguredFeatures;
 import com.zurrtum.create.infrastructure.worldgen.AllFeatures;
@@ -35,6 +36,7 @@ import com.zurrtum.create.infrastructure.worldgen.AllPlacementModifiers;
 import com.zurrtum.create.platform.BreathingHooks;
 import com.zurrtum.create.platform.RecipeSync;
 import com.zurrtum.create.platform.Platform;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
@@ -93,6 +95,7 @@ public class Create {
     public Create(IEventBus modEventBus) {
         AllConfigs.register();
         modEventBus.addListener(AllTransfer::registerCapabilities);
+        modEventBus.addListener(EventPriority.LOWEST, ProvidedCapabilities::register);
         // A NeoForge fluid type for each of Create's fluids and its addons' (see FlowableFluidTypes).
         modEventBus.addListener(com.zurrtum.create.platform.FlowableFluidTypes::register);
         // Diving helmet breathing; replaces two LivingEntity.baseTick wraps NeoForge patches away.
