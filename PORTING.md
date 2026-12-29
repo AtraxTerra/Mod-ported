@@ -413,6 +413,22 @@ defaults too.
 
 ---
 
+## 1j. What a sweep of every block and entity found (build 5)
+
+Every block of a server's pack was placed, saved, read again and broken, and every entity spawned,
+ticked, hurt, saved and read again. In Create Fly:
+
+- **The owner of a machine was forgotten at each restart**, and with it the advancements the machine
+  earns. `AdvancementBehaviour` is only made when a player places the block; its saved `Owner` had
+  nobody to read it back. `SmartBlockEntity` makes the behaviour when there is an owner in the data.
+- **An `ejector_item` without an ejector stopped the server** from its tick, and could not be saved:
+  it is now a common item. A `potato_projectile` without an item, and a `crafting_blueprint` without
+  a side, both made by a command, threw as well.
+- **`Train.disassemble` without a player** threw at its last line, after the train was already gone:
+  a computer of CC: Tweaked disassembles a train without anybody. It asks the level for the server.
+
+---
+
 ## 2. What changed
 
 ### Build and metadata

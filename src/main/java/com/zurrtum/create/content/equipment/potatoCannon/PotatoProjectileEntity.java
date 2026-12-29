@@ -139,6 +139,10 @@ public class PotatoProjectileEntity extends AbstractHurtingProjectile {
 
     @Override
     public void tick() {
+        if (type == null) {
+            // Port note: made without an item, as by a command
+            setItem(stack);
+        }
         Entity stuckEntity = getStuckEntity();
         if (stuckEntity != null) {
             if (getY() < stuckEntity.getY() - 0.1) {

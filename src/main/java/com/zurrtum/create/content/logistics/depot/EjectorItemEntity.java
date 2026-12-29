@@ -99,7 +99,7 @@ public class EjectorItemEntity extends ItemEntity {
     public void addAdditionalSaveData(ValueOutput view) {
         view.putBoolean("Alive", alive);
         view.putInt("Progress", progress);
-        if (!alive && !(level().getBlockEntity(blockPosition()) instanceof EjectorBlockEntity)) {
+        if (!alive && launcher != null && direction != null && !(level().getBlockEntity(blockPosition()) instanceof EjectorBlockEntity)) {
             view.store("Launcher", EntityLauncher.CODEC, launcher);
             view.store("Direction", Direction.CODEC, direction);
         }
@@ -151,6 +151,10 @@ public class EjectorItemEntity extends ItemEntity {
     @Override
     public void tick() {
         boolean isClient = level().isClientSide();
+        if (!alive && (launcher == null || direction == null)) {
+            // Port note: made without an ejector, as by a command, it has no flight to follow and is a common item
+            alive = true;
+        }
         if (alive) {
             if (isClient) {
                 data.tick();

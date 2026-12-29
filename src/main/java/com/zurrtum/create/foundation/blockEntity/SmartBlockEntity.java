@@ -13,6 +13,7 @@ import com.zurrtum.create.foundation.utility.IInteractionChecker;
 import com.zurrtum.create.ponder.api.VirtualBlockEntity;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -133,6 +134,15 @@ public abstract class SmartBlockEntity extends CachedRenderBBBlockEntity impleme
                 getType())) {
                 BlockEntityBehaviour<?> behaviour = factory.apply(this);
                 behaviours.put(behaviour.getType(), behaviour);
+            }
+            if (!clientPacket && !behaviours.containsKey(AdvancementBehaviour.TYPE) && view.read("Owner", UUIDUtil.CODEC).isPresent()) {
+                List<CreateTrigger> awardables = getAwardables();
+                if (awardables != null) {
+                    behaviours.put(
+                        AdvancementBehaviour.TYPE,
+                        new AdvancementBehaviour(this, awardables.toArray(CreateTrigger[]::new))
+                    );
+                }
             }
         }
         super.loadAdditional(view);

@@ -81,7 +81,7 @@ public class BlueprintEntity extends HangingEntity implements SpecialEntityItemR
     );
 
     public int size;
-    protected Direction verticalOrientation;
+    protected Direction verticalOrientation = Direction.DOWN;
 
     public BlueprintEntity(EntityType<? extends BlueprintEntity> p_i50221_1_, Level p_i50221_2_) {
         super(p_i50221_1_, p_i50221_2_);

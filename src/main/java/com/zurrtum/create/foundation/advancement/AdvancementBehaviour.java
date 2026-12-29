@@ -36,6 +36,15 @@ public class AdvancementBehaviour extends BlockEntityBehaviour<SmartBlockEntity>
         blockEntity.setChanged();
     }
 
+    /**
+     * Port note: for a block entity read from the world, whose owner {@link #read} takes from its data. Upstream only
+     * makes this behaviour when the block is placed, so machines had no owner anymore after a restart.
+     */
+    public AdvancementBehaviour(SmartBlockEntity be, CreateTrigger... advancements) {
+        super(be);
+        this.advancements = new HashSet<>(List.of(advancements));
+    }
+
     public boolean isOwnerPresent() {
         return playerId != null;
     }

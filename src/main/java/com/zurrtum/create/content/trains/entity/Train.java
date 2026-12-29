@@ -886,7 +886,8 @@ public class Train {
         }
 
         Create.RAILWAYS.removeTrain(id);
-        sender.level().getServer().getPlayerList().broadcastAll(new RemoveTrainPacket(this));
+        // Port note: asked of the level, upstream asks the sender. A computer of CC: Tweaked has none.
+        level.getServer().getPlayerList().broadcastAll(new RemoveTrainPacket(this));
         return true;
     }
 
