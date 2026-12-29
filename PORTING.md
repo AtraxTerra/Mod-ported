@@ -154,6 +154,14 @@ which it keeps on players and synchronizes: a deployer which breaks a block took
 different ones was taken for a compacting recipe: the press claimed it and the mixer never saw it.
 Custom ingredients are now compared with `equals`.
 
+**Every screen of Create threw its player out.** `OpenScreenPacket` names the menu by its number in the
+`create:menu_type` registry, and NeoForge refuses to send the number of an entry of a registry which it does
+not synchronize: `Cannot use ID syncing for non-synced built-in registry`. The server failed to encode the
+packet and closed the connection, for the filters, the toolbox, the schematicannon, the stock keeper and the menus
+of the addons. The attributes of a filter and the targets of a frogport go through the same check. The registries
+of `CreateRegistries` are now built with `RegistryBuilder.sync(true)`. Checked with a real client on a dedicated
+server: the three filters, the schematicannon, the schematic table, and the entity filter of Diesel Generators.
+
 ### Two lessons worth keeping
 
 **A falling error count can be a lie.** A regex that matched `DebugMessages.forGlobalPos(...)` up to

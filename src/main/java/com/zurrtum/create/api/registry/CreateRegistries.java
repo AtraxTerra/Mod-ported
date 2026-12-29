@@ -1,6 +1,5 @@
 package com.zurrtum.create.api.registry;
 
-import com.mojang.serialization.Lifecycle;
 import com.mojang.serialization.MapCodec;
 import com.zurrtum.create.api.behaviour.display.DisplaySource;
 import com.zurrtum.create.api.behaviour.display.DisplayTarget;
@@ -15,12 +14,12 @@ import com.zurrtum.create.content.kinetics.mechanicalArm.ArmInteractionPointType
 import com.zurrtum.create.content.logistics.item.filter.attribute.ItemAttributeType;
 import com.zurrtum.create.content.logistics.packagePort.PackagePortTargetType;
 import com.zurrtum.create.foundation.gui.menu.MenuType;
-import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.RegistrationInfo;
 import net.minecraft.core.Registry;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
+import net.neoforged.neoforge.registries.RegistryBuilder;
 
 public class CreateRegistries {
     public static final Registry<ArmInteractionPointType> ARM_INTERACTION_POINT_TYPE = register(CreateRegistryKeys.ARM_INTERACTION_POINT_TYPE);
@@ -51,10 +50,16 @@ public class CreateRegistries {
 
     @SuppressWarnings("unchecked")
     private static <T> Registry<T> register(ResourceKey<? extends Registry<T>> key, boolean intrusive) {
-        MappedRegistry<T> registry = new MappedRegistry<>(key, Lifecycle.stable(), intrusive);
+        // Create's packets name menus, attributes of filters and package targets by their number in these registries, and
+        // NeoForge refuses that for a registry it does not synchronize: every screen of Create threw its player out
+        RegistryBuilder<T> builder = new RegistryBuilder<>(key).sync(true).disableRegistrationCheck();
+        if (intrusive) {
+            builder.withIntrusiveHolders();
+        }
+        Registry<T> registry = builder.create();
         BuiltInRegistries.WRITABLE_REGISTRY.register(
             (ResourceKey<WritableRegistry<?>>) (Object) key,
-            registry,
+            (WritableRegistry<?>) registry,
             RegistrationInfo.BUILT_IN
         );
         return registry;
