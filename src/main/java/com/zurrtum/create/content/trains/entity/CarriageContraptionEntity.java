@@ -499,14 +499,14 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
     @Override
     protected void writeAdditional(ValueOutput view, boolean spawnPacket) {
         super.writeAdditional(view, spawnPacket);
-        view.store("TrainId", UUIDUtil.CODEC, trainId);
+        view.storeNullable("TrainId", UUIDUtil.CODEC, trainId);
         view.putInt("CarriageIndex", carriageIndex);
     }
 
     @Override
     protected void readAdditional(ValueInput view, boolean spawnPacket) {
         super.readAdditional(view, spawnPacket);
-        trainId = view.read("TrainId", UUIDUtil.CODEC).orElseThrow();
+        trainId = view.read("TrainId", UUIDUtil.CODEC).orElse(null);
         carriageIndex = view.getIntOr("CarriageIndex", 0);
         if (spawnPacket) {
             xOld = getX();

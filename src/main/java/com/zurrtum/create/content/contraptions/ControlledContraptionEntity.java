@@ -89,7 +89,9 @@ public class ControlledContraptionEntity extends AbstractContraptionEntity {
     @Override
     protected void writeAdditional(ValueOutput view, boolean spawnPacket) {
         super.writeAdditional(view, spawnPacket);
-        view.store("ControllerRelative", BlockPos.CODEC, controllerPos.subtract(blockPosition()));
+        if (controllerPos != null) {
+            view.store("ControllerRelative", BlockPos.CODEC, controllerPos.subtract(blockPosition()));
+        }
         if (rotationAxis != null) {
             view.store("Axis", Axis.CODEC, rotationAxis);
         }

@@ -155,7 +155,7 @@ public class GantryContraptionEntity extends AbstractContraptionEntity {
 
     @Override
     protected void writeAdditional(ValueOutput view, boolean spawnPacket) {
-        view.store("GantryAxis", Direction.CODEC, movementAxis);
+        view.storeNullable("GantryAxis", Direction.CODEC, movementAxis);
         if (sequencedOffsetLimit >= 0) {
             view.putDouble("SequencedOffsetLimit", sequencedOffsetLimit);
         }

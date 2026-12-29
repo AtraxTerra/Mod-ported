@@ -26,7 +26,7 @@ public class EjectorItemSpawnPacket extends ClientboundAddEntityPacket {
     public EjectorItemSpawnPacket(EjectorItemEntity entity, ServerEntity entityTrackerEntry) {
         super(entity, entityTrackerEntry);
         alive = entity.isAlive();
-        hasLauncher = !alive && !(entity.level().getBlockEntity(entity.blockPosition()) instanceof EjectorBlockEntity);
+        hasLauncher = !alive && entity.launcher != null && entity.direction != null && !(entity.level().getBlockEntity(entity.blockPosition()) instanceof EjectorBlockEntity);
         if (hasLauncher) {
             progress = entity.progress;
             launcher = entity.launcher;

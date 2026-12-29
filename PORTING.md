@@ -425,7 +425,14 @@ ticked, hurt, saved and read again. In Create Fly:
   it is now a common item. A `potato_projectile` without an item, and a `crafting_blueprint` without
   a side, both made by a command, threw as well.
 - **A `package` without its box disconnected every player around**: one made by a command, or saved with a box
-  whose mod is gone. Its spawn packet took a box for granted.
+  whose mod is gone. Its spawn packet took a box for granted, and the one of `ejector_item` an ejector.
+- **The potato cannon had no ammunition at all**, on a vehicle or in hand. NeoForge reads the elements of a mod's
+  registry in `data/<pack>/<mod>/<registry>`, the game (and Fabric) in `data/<pack>/<registry>`: the 25
+  `create:potato_projectile/type` were never found. They are in `data/create/create/potato_projectile/type` now, as in
+  the official mod, and the folder of Fabric is read too (`ResourceManagerRegistryLoadTaskMixin`), for the paint
+  pitchers of Steam 'n' Rails.
+- **Trains burned what their vaults carry**, portable interfaces filled the dispensers of a contraption, and the
+  controls of a train stayed closed: the same for the tags of Create's own registries, now in `tags/create/…`.
 - **`Train.disassemble` without a player** threw at its last line, after the train was already gone:
   a computer of CC: Tweaked disassembles a train without anybody. It asks the level for the server.
 

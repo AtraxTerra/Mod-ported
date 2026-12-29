@@ -57,6 +57,7 @@
     "RecipeManagerMixin",
     "RedStoneWireBlockMixin",
     "RegistryDataLoaderMixin",
+    "ResourceManagerRegistryLoadTaskMixin",
     "ReloadableServerResourcesMixin",
     "ServerConfigurationPacketListenerImplMixin",
     "ServerGamePacketListenerImplMixin",
