@@ -162,6 +162,12 @@ of the addons. The attributes of a filter and the targets of a frogport go throu
 of `CreateRegistries` are now built with `RegistryBuilder.sync(true)`. Checked with a real client on a dedicated
 server: the three filters, the schematicannon, the schematic table, and the entity filter of Diesel Generators.
 
+**One reader of tanks for two threads.** `FluidItemInventoryWrapper` and `AllFluidItemInventory` recycle their
+readers through an `ArrayDeque`. The integrated server and the client share those classes, and the game builds the
+tooltips of every item on worker threads, for the search of the creative menu: an addon which reads the fluid of an
+item in its tooltip got a reader which another thread had just closed (`"this.val$handler" is null`). The search
+tree then fails, and the search with it. Both pools are now a `ConcurrentLinkedDeque`.
+
 ### Two lessons worth keeping
 
 **A falling error count can be a lie.** A regex that matched `DebugMessages.forGlobalPos(...)` up to

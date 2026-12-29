@@ -9,9 +9,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
+import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.function.Supplier;
 
 public class AllFluidItemInventory {
@@ -45,7 +45,8 @@ public class AllFluidItemInventory {
 
     public static class Entry {
         private final Supplier<FluidItemInventoryWrapper> factory;
-        private final Deque<FluidItemInventoryWrapper> pool = new ArrayDeque<>();
+        // Port note: concurrent, for the same reason as the pool of infrastructure.transfer.FluidItemInventoryWrapper.
+        private final Deque<FluidItemInventoryWrapper> pool = new ConcurrentLinkedDeque<>();
 
         public Entry(Supplier<FluidItemInventoryWrapper> factory) {
             this.factory = factory;

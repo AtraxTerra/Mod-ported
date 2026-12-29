@@ -9,11 +9,13 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.concurrent.ConcurrentLinkedDeque;
 
 public class FluidItemInventoryWrapper extends FluidInventoryWrapper<ResourceHandler<FluidResource>, ResourceView<FluidResource>> implements FluidItemInventory {
-    private static final Deque<FluidItemInventoryWrapper> POOL = new ArrayDeque<>();
+    // Port note: concurrent, where upstream has an ArrayDeque. The integrated server and the client share this
+    // class, and the game builds tooltips for its search on worker threads: two of them got the same wrapper.
+    private static final Deque<FluidItemInventoryWrapper> POOL = new ConcurrentLinkedDeque<>();
     // Upstream carries a FluidItemContext here, Create's own port of Fabric's
     // ContainerItemContext, whose job was to describe where the stack lives and write the emptied
     // or filled stack back when the context closed. NeoForge's ItemAccess is that same concept,
