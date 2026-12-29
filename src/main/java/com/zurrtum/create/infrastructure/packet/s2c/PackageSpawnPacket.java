@@ -24,13 +24,13 @@ public class PackageSpawnPacket extends ClientboundAddEntityPacket {
 
     private PackageSpawnPacket(RegistryFriendlyByteBuf buf) {
         super(buf);
-        box = ItemStack.STREAM_CODEC.decode(buf);
+        box = ItemStack.OPTIONAL_STREAM_CODEC.decode(buf);
     }
 
     @Override
     public void write(RegistryFriendlyByteBuf buf) {
         super.write(buf);
-        ItemStack.STREAM_CODEC.encode(buf, box);
+        ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, box);
     }
 
     public ItemStack getBox() {

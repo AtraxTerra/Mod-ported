@@ -37,7 +37,7 @@ public class AllSynchedDatas {
         MinecartController.PACKET_CODEC.apply(ByteBufCodecs::optional));
     public static final EntityDataSerializer<Optional<UUID>> OPTIONAL_UUID_HANDLER = register(UUIDUtil.STREAM_CODEC.apply(
         ByteBufCodecs::optional));
-    public static final EntityDataSerializer<Optional<List<ItemStack>>> CAPTURE_DROPS_HANDLER = register(ItemStack.STREAM_CODEC.apply(
+    public static final EntityDataSerializer<Optional<List<ItemStack>>> CAPTURE_DROPS_HANDLER = register(ItemStack.OPTIONAL_STREAM_CODEC.apply(
         ByteBufCodecs.list()).apply(ByteBufCodecs::optional));
     public static final EntityDataSerializer<CarriageSyncData> CARRIAGE_DATA_HANDLER = register(
         CarriageSyncDataSerializer::new);

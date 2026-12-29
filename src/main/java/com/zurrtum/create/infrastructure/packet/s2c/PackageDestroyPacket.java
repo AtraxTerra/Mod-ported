@@ -14,7 +14,7 @@ public record PackageDestroyPacket(Vec3 location, ItemStack box) implements Pack
     public static final StreamCodec<RegistryFriendlyByteBuf, PackageDestroyPacket> CODEC = StreamCodec.composite(
         Vec3.STREAM_CODEC,
         PackageDestroyPacket::location,
-        ItemStack.STREAM_CODEC,
+        ItemStack.OPTIONAL_STREAM_CODEC,
         PackageDestroyPacket::box,
         PackageDestroyPacket::new
     );

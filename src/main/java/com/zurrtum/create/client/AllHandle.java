@@ -712,6 +712,9 @@ public class AllHandle extends AllClientHandle {
     public void onPackageDestroy(ClientGamePacketListener listener, PackageDestroyPacket packet) {
         Minecraft mc = Minecraft.getInstance();
         forceMainThread(listener, mc, packet);
+        if (packet.box().isEmpty()) {
+            return;
+        }
         ClientLevel world = mc.level;
         Vec3 motion = VecHelper.offsetRandomly(Vec3.ZERO, world.getRandom(), 0.125f);
         Vec3 pos = packet.location().add(motion.scale(4));
