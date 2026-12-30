@@ -95,6 +95,11 @@ public class PortableItemInterfaceBlockEntity extends PortableStorageInterfaceBl
         }
 
         @Override
+        public ItemStack onExtract(ItemStack stack) {
+            return wrapped.onExtract(stack);
+        }
+
+        @Override
         public ItemStack getItem(int slot) {
             mark = true;
             return wrapped.getItem(slot);

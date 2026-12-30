@@ -362,16 +362,7 @@ public class NixieTubeBlock extends DoubleFaceAttachedBlock implements IBE<Nixie
     }
 
     private static int getPower(Level worldIn, BlockState state, BlockPos pos) {
-        int power = 0;
-        for (Direction direction : Iterate.directions) {
-            power = Math.max(worldIn.getSignal(pos.relative(direction), direction), power);
-        }
-        for (Direction direction : Iterate.directions) {
-            if (state.getValue(FACING).getOpposite() != direction) {
-                power = Math.max(worldIn.getSignal(pos.relative(direction), Direction.UP), power);
-            }
-        }
-        return power;
+        return worldIn.getBestNeighborSignal(pos);
     }
 
     @Override

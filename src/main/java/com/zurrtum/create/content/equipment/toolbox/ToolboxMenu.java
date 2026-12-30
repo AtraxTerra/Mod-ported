@@ -53,12 +53,9 @@ public class ToolboxMenu extends MenuBase<ToolboxBlockEntity> {
         } else {
             space = stack.getMaxStackSize() - count;
         }
-        if (space != 0) {
-            ItemStack extract = contentHolder.inventory.takeFromCompartment(
-                space,
-                index + 1,
-                index + STACKS_PER_COMPARTMENT - 1
-            );
+        int last = index - index % STACKS_PER_COMPARTMENT + STACKS_PER_COMPARTMENT - 1;
+        if (space != 0 && index < last) {
+            ItemStack extract = contentHolder.inventory.takeFromCompartment(space, index + 1, last);
             if (!extract.isEmpty()) {
                 if (count == 0) {
                     stack = extract;

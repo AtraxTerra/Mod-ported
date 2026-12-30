@@ -72,6 +72,7 @@ public class CombinedInvWrapper implements SidedItemInventory {
         if (handler == null) {
             return false;
         }
+        slot = getSlotFromIndex(slot, index);
         if (handler.canPlaceItem(slot, stack)) {
             if (sideInventory[index]) {
                 return ((WorldlyContainer) handler).canPlaceItemThroughFace(slot, stack, dir);
@@ -89,6 +90,7 @@ public class CombinedInvWrapper implements SidedItemInventory {
             return false;
         }
         if (sideInventory[index]) {
+            slot = getSlotFromIndex(slot, index);
             return ((WorldlyContainer) handler).canTakeItemThroughFace(slot, stack, dir);
         }
         return true;
@@ -219,14 +221,13 @@ public class CombinedInvWrapper implements SidedItemInventory {
                 markInventoryDirty();
                 return findStack;
             }
-            i++;
-            if (i == size) {
+            if (i == size - 1) {
                 break;
             }
             int[] extracts = new int[size];
             extracts[i] = count;
             int remaining = maxAmount - count;
-            for (; i < size; i++) {
+            for (i++; i < size; i++) {
                 int extract = itemHandler[i].count(findStack, remaining, side);
                 if (extract == 0) {
                     continue;

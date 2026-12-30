@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.logistics.tableCloth;
 
+import net.minecraft.world.Clearable;
 import com.zurrtum.create.*;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.api.contraption.transformable.TransformableBlockEntity;
@@ -48,7 +49,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-public class TableClothBlockEntity extends SmartBlockEntity implements TransformableBlockEntity {
+public class TableClothBlockEntity extends SmartBlockEntity implements TransformableBlockEntity, Clearable {
 
     public AutoRequestData requestData;
     public List<ItemStack> manuallyAddedItems;
@@ -379,5 +380,10 @@ public class TableClothBlockEntity extends SmartBlockEntity implements Transform
             facing = transform.rotateFacing(facing);
         }
         notifyUpdate();
+    }
+
+    @Override
+    public void clearContent() {
+        manuallyAddedItems.clear();
     }
 }

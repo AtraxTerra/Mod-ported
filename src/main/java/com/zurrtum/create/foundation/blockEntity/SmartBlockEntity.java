@@ -267,11 +267,7 @@ public abstract class SmartBlockEntity extends CachedRenderBBBlockEntity impleme
         if (level == null || level.getBlockEntity(worldPosition) != this) {
             return false;
         }
-        return player.distanceToSqr(
-            worldPosition.getX() + 0.5D,
-            worldPosition.getY() + 0.5D,
-            worldPosition.getZ() + 0.5D
-        ) <= 64.0D;
+        return player.isWithinBlockInteractionRange(worldPosition, 8);
     }
 
     public void sendToMenu(RegistryFriendlyByteBuf buffer) {

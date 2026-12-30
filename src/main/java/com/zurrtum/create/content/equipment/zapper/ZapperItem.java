@@ -58,14 +58,11 @@ public abstract class ZapperItem extends Item implements SwingControlItem {
         }
     }
 
-    //TODO
-    //    @Override
-    //    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-    //        boolean differentBlock = false;
-    //        if (oldStack.contains(AllDataComponents.SHAPER_BLOCK_USED) && newStack.contains(AllDataComponents.SHAPER_BLOCK_USED))
-    //            differentBlock = oldStack.get(AllDataComponents.SHAPER_BLOCK_USED) != newStack.get(AllDataComponents.SHAPER_BLOCK_USED);
-    //        return slotChanged || !isZapper(newStack) || differentBlock;
-    //    }
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !isZapper(newStack) || oldStack.get(AllDataComponents.SHAPER_BLOCK_USED) != newStack.get(
+            AllDataComponents.SHAPER_BLOCK_USED);
+    }
 
     public boolean isZapper(ItemStack newStack) {
         return newStack.getItem() instanceof ZapperItem;

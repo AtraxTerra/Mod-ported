@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.logistics.tunnel;
 
+import net.minecraft.world.Clearable;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
@@ -36,7 +37,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
-public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity {
+public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity implements Clearable {
     ServerSidedFilteringBehaviour filtering;
 
     boolean connectedLeft;
@@ -801,5 +802,10 @@ public class BrassTunnelBlockEntity extends BeltTunnelBlockEntity {
 
     public boolean canTakeItems() {
         return stackToDistribute.isEmpty() && !syncedOutputActive;
+    }
+
+    @Override
+    public void clearContent() {
+        stackToDistribute = ItemStack.EMPTY;
     }
 }

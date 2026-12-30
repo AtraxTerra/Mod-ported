@@ -44,6 +44,21 @@ public abstract class WrapperMountedFluidStorage<T extends FluidInventory> exten
     }
 
     @Override
+    public int getMaxAmount(int slot, FluidStack stack) {
+        return wrapped.getMaxAmount(slot, stack);
+    }
+
+    @Override
+    public boolean isValid(int slot, FluidStack stack) {
+        return wrapped.isValid(slot, stack);
+    }
+
+    @Override
+    public FluidStack onExtract(FluidStack stack) {
+        return wrapped.onExtract(stack);
+    }
+
+    @Override
     public int insert(FluidStack stack) {
         return wrapped.insert(stack);
     }

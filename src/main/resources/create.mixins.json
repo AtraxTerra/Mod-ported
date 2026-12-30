@@ -5,6 +5,7 @@
   "mixins": [
     "AbstractBoatMixin",
     "AbstractMinecartMixin",
+    "BeehiveBlockMixin",
     "BlockEntityLegacyDataMixin",
     "BlockItemMixin",
     "EntityLegacyDataMixin",
@@ -53,6 +54,7 @@
     "PistonHeadBlockMixin",
     "PlayerListMixin",
     "PlayerMixin",
+    "ProjectileUtilMixin",
     "RailStateMixin",
     "RecipeManagerMixin",
     "RedStoneWireBlockMixin",
@@ -68,10 +70,12 @@
     "SignBlockEntityMixin",
     "SmithingMenuMixin",
     "StartAttackingMixin",
+    "StructureTemplateLegacyDataMixin",
     "SynchedEntityDataBuilderMixin",
     "SynchedEntityDataMixin",
     "TooltipContextMixin",
     "UtilMixin",
+    "WaterWheelFluidSpreadMixin",
     "WeatheringCopperMixin",
     "WorldlyContainerMixin"
   ],

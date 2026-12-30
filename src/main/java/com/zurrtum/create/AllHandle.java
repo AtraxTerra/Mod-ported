@@ -1594,7 +1594,7 @@ public class AllHandle {
         String messagePrefix = sender.getName().getString() + " could not relocate Train ";
 
         if (train == null || !(entity instanceof CarriageContraptionEntity cce)) {
-            Create.LOGGER.warn(messagePrefix + train.id.toString().substring(0, 5) + ": not present on server");
+            Create.LOGGER.warn(messagePrefix + packet.trainId().toString().substring(0, 5) + ": not present on server");
             return;
         }
 
@@ -1653,7 +1653,7 @@ public class AllHandle {
             return;
         }
 
-        if (ace.toGlobalVector(Vec3.atCenterOf(packet.controlsPos()), 0).closerThan(player.position(), 16)) {
+        if (ace.canInteractWithBlock(player, packet.controlsPos(), 16)) {
             ControlsServerHandler.receivePressed(
                 world,
                 ace,
@@ -1679,9 +1679,8 @@ public class AllHandle {
         PacketUtils.ensureRunningOnSameThread(packet, listener, listener.server.packetProcessor());
         ServerPlayer player = listener.player;
         ServerLevel world = player.level();
-        double range = player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) + 2;
         BlockPos to = packet.to();
-        if (player.distanceToSqr(Vec3.atCenterOf(to)) > range * range) {
+        if (!player.isWithinBlockInteractionRange(to, 2)) {
             return;
         }
         BlockPos from = packet.from();
@@ -1836,7 +1835,7 @@ public class AllHandle {
             if (!world.isLoaded(targetedBlock)) {
                 return;
             }
-            if (!targetedBlock.closerThan(sender.blockPosition(), 20)) {
+            if (!sender.isWithinBlockInteractionRange(targetedBlock, 20)) {
                 return;
             }
             if (world.getBlockEntity(targetedBlock) instanceof ClipboardBlockEntity cbe) {

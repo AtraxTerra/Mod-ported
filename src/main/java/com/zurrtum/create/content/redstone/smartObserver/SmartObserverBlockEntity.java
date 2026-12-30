@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.redstone.smartObserver;
 
+import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.catnip.data.Iterate;
@@ -82,9 +83,15 @@ public class SmartObserverBlockEntity extends SmartBlockEntity implements Cleara
         BlockPos targetPos = worldPosition.relative(SmartObserverBlock.getTargetDirection(state));
         Block block = level.getBlockState(targetPos).getBlock();
 
-        if (!filtering.getFilter().isEmpty() && block.asItem() != null && filtering.test(new ItemStack(block))) {
-            activate(3);
-            return;
+        if (!filtering.getFilter().isEmpty() && block.asItem() != null) {
+            ItemStack stack = new ItemStack(block);
+            if (level.getBlockEntity(targetPos) instanceof ShulkerBoxBlockEntity shulkerBox && !shulkerBox.isEmpty()) {
+                stack.applyComponents(shulkerBox.collectComponents());
+            }
+            if (filtering.test(stack)) {
+                activate(3);
+                return;
+            }
         }
 
         // Detect items on belt

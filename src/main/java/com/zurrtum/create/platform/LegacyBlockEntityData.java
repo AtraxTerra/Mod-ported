@@ -2,11 +2,18 @@ package com.zurrtum.create.platform;
 
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
+import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JsonOps;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.datafix.DataFixers;
+import net.minecraft.util.datafix.fixes.References;
+import net.minecraft.world.item.DyeColor;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -16,7 +23,8 @@ import java.util.regex.Pattern;
  * Port-only: rewrites block entity NBT saved by the original Create (and so by Create: Adapted,
  * whose worlds this port has to take over) into Create Fly's layout, before the block entity reads
  * it. Hooked into {@code BlockEntity.loadStatic} by {@code BlockEntityLegacyDataMixin}, which every
- * chunk load and every schematic / contraption block placement goes through.
+ * chunk load goes through, and into {@code StructureTemplate.load} by
+ * {@code StructureTemplateLegacyDataMixin}, for schematics.
  *
  * <p>Create Fly rewrote most of Create's serialization for the {@code ValueInput} API; the data a
  * Create: Adapted world holds differs in three ways:
@@ -48,11 +56,63 @@ public final class LegacyBlockEntityData {
     private static final Set<String> LOWER_CASE_KEYS = Set.of("Dye");
     /** Keys holding a block position the original Create wrote as {@code BlockPos.asLong()}. */
     private static final Set<String> LONG_POS_KEYS = Set.of("LastKnownPosition");
+    /** 1.20.4 */
+    private static final int LAST_VERSION_WITHOUT_COMPONENTS = 3700;
     private static final Map<String, Consumer<CompoundTag>> BY_TYPE = new HashMap<>();
+    /** What a display link reads had one name per block before Create 6. */
+    private static final Map<String, String> DISPLAY_SOURCES = new HashMap<>();
     /** Mods whose block entities and entities are converted: Create, and addons that ask. */
     private static final Set<String> NAMESPACES = new java.util.concurrent.CopyOnWriteArraySet<>(Set.of("create"));
 
     private LegacyBlockEntityData() {
+    }
+
+    /**
+     * The block entity of a structure file, written by the game at {@code version}. Minecraft brings the blocks of the file up
+     * to date, not the item stacks inside the block entities of mods.
+     */
+    public static void upgrade(CompoundTag tag, int version) {
+        String id = tag.getStringOr("id", "");
+        int colon = id.indexOf(':');
+        if (colon < 0 || !NAMESPACES.contains(id.substring(0, colon))) {
+            return;
+        }
+        if (version < currentVersion()) {
+            stacks(tag, version);
+        }
+        upgrade(tag);
+    }
+
+    private static void stacks(CompoundTag tag, int version) {
+        for (String key : List.copyOf(tag.keySet())) {
+            Tag value = tag.get(key);
+            Tag fixed = stack(value, version);
+            if (fixed != value) {
+                tag.put(key, fixed);
+            }
+        }
+    }
+
+    private static Tag stack(Tag value, int version) {
+        if (value instanceof CompoundTag compound) {
+            if (compound.get("id") instanceof StringTag && (compound.get("count") instanceof NumericTag || compound.get("Count") instanceof NumericTag)) {
+                return stackFrom(compound, version);
+            }
+            stacks(compound, version);
+        } else if (value instanceof ListTag list) {
+            for (int i = 0; i < list.size(); i++) {
+                Tag element = list.get(i);
+                Tag fixed = stack(element, version);
+                if (fixed != element) {
+                    list.set(i, fixed);
+                }
+            }
+        }
+        return value;
+    }
+
+    private static int currentVersion() {
+        return SharedConstants.getCurrentVersion().dataVersion().version();
     }
 
     /** Rewrites {@code tag} in place when it is a Create block entity saved in the original layout. */
@@ -96,6 +156,9 @@ public final class LegacyBlockEntityData {
 
     private static Tag value(String key, Tag value) {
         if (value instanceof CompoundTag compound) {
+            if (compound.contains("Count") && compound.get("id") instanceof StringTag && !compound.contains("count")) {
+                return stackFrom(compound, LAST_VERSION_WITHOUT_COMPONENTS);
+            }
             int[] pos = blockPos(compound);
             if (pos != null) {
                 return new IntArrayTag(pos);
@@ -143,6 +206,16 @@ public final class LegacyBlockEntityData {
         return value;
     }
 
+    /** An item stack as Minecraft wrote it at {@code version}: up to 1.20.4, {@code {id, Count, tag}}. */
+    private static Tag stackFrom(CompoundTag stack, int version) {
+        return DataFixers.getDataFixer().update(
+            References.ITEM_STACK,
+            new Dynamic<>(NbtOps.INSTANCE, stack),
+            version,
+            currentVersion()
+        ).getValue();
+    }
+
     /** {@code {X:1,Y:2,Z:3}} (and nothing else) -> {@code [I;1,2,3]}. */
     private static int[] blockPos(CompoundTag compound) {
         if (compound.size() != 3 || !(compound.get("X") instanceof NumericTag x) || !(compound.get(
@@ -184,8 +257,8 @@ public final class LegacyBlockEntityData {
                 CompoundTag fluid = fluidOf(openEnd.contains("Tank") ? openEnd.get("Tank") : openEnd);
                 if (fluid != null) {
                     millibucketsToDroplets(fluid);
-                    fixed.put("Fluid", fluid);
                 }
+                fixed.put("Fluid", fluid == null ? new CompoundTag() : fluid);
                 fixed.putString("Direction", openEnd.getCompoundOrEmpty("Location").getStringOr("direction", key));
                 side.put("OpenEnd", fixed);
             }
@@ -385,6 +458,64 @@ public final class LegacyBlockEntityData {
             }
         }, "table_cloth");
         type(t -> text(t, "PrevTrainName"), "track_station");
+        type(t -> text(t, "CustomText"), "nixie_tube");
+        type(t -> {
+            for (String key : List.copyOf(t.keySet())) {
+                if (key.startsWith("Display") && t.get(key) instanceof CompoundTag line) {
+                    for (Tag section : line.getListOrEmpty("Sections")) {
+                        if (section instanceof CompoundTag compound) {
+                            text(compound, "Text");
+                        }
+                    }
+                }
+            }
+        }, "flap_display");
+        type(t -> {
+            if (t.get("Source") instanceof CompoundTag source) {
+                String name = DISPLAY_SOURCES.get(source.getStringOr("Id", ""));
+                if (name != null) {
+                    source.putString("Id", name);
+                }
+            }
+        }, "display_link");
+    }
+
+    static {
+        String[] names = {
+            "death_count_display_source", "death_count",
+            "scoreboard_display_source", "scoreboard",
+            "enchant_power_display_source", "enchant_power",
+            "redstone_power_display_source", "redstone_power",
+            "nixie_tube_source", "nixie_tube",
+            "belt_source_combine_item_names", "item_names",
+            "depot_source_combine_item_names", "item_names",
+            "weighted_ejector_source_combine_item_names", "item_names",
+            "cuckoo_clock_source_time_of_day", "time_of_day",
+            "cuckoo_clock_source_stop_watch", "stopwatch",
+            "speedometer_source_kinetic_speed", "kinetic_speed",
+            "stressometer_source_kinetic_stress", "kinetic_stress",
+            "fluid_tank_source_boiler_status", "boiler",
+            "elevator_contact_source_current_floor", "current_floor",
+            "track_station_source_station_summary", "station_summary",
+            "track_station_source_train_status", "train_status",
+            "track_observer_source_observed_train_name", "observed_train_name",
+            "andesite_tunnel_source_accumulate_items", "accumulate_items",
+            "andesite_tunnel_source_item_throughput", "item_throughput",
+            "brass_tunnel_source_accumulate_items", "accumulate_items",
+            "brass_tunnel_source_item_throughput", "item_throughput",
+            "content_observer_source_count_items", "count_items",
+            "content_observer_source_list_items", "list_items",
+            "content_observer_source_count_fluids", "count_fluids",
+            "content_observer_source_list_fluids", "list_fluids",
+            "stockpile_switch_source_fill_level", "fill_level",
+            "factory_gauge_source_gauge_status", "gauge_status"
+        };
+        for (int i = 0; i < names.length; i += 2) {
+            DISPLAY_SOURCES.put("create:" + names[i], "create:" + names[i + 1]);
+        }
+        for (DyeColor color : DyeColor.values()) {
+            DISPLAY_SOURCES.put("create:" + color.getSerializedName() + "_seat_source_entity_name", "create:entity_name");
+        }
     }
 
     private static void type(Consumer<CompoundTag> fixer, String... ids) {
@@ -556,7 +687,12 @@ public final class LegacyBlockEntityData {
         if (id.equals("minecraft:empty") || fluid.getIntOr("amount", 0) <= 0) {
             return null;
         }
-        return fluid.copy();
+        CompoundTag copy = fluid.copy();
+        // NeoForge's milk, which only exists when a mod asks for it
+        if (id.equals("minecraft:milk") && !BuiltInRegistries.FLUID.containsKey(Identifier.withDefaultNamespace("milk"))) {
+            copy.putString("id", "create:milk");
+        }
+        return copy;
     }
 
     private static void millibucketsToDroplets(CompoundTag fluid) {

@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.schematics.requirement;
 
+import net.minecraft.core.component.DataComponentType;
 import com.zurrtum.create.api.schematic.requirement.SchematicRequirementRegistries;
 import com.zurrtum.create.api.schematic.requirement.SpecialBlockEntityItemRequirement;
 import com.zurrtum.create.api.schematic.requirement.SpecialBlockItemRequirement;
@@ -226,6 +227,31 @@ public class ItemRequirement {
         @Override
         public boolean matches(ItemStack other) {
             return ItemStack.isSameItemSameComponents(stack, other);
+        }
+    }
+
+    /** As strict as {@link StrictNbtStackRequirement}, but for the components a schematic may set by itself. */
+    public static class PartialStrictNbtStackRequirement extends StrictNbtStackRequirement {
+        private final List<DataComponentType<?>> ignoredComponents;
+
+        public PartialStrictNbtStackRequirement(
+            ItemStack stack,
+            ItemUseType usage,
+            List<DataComponentType<?>> ignoredComponents
+        ) {
+            super(without(stack, ignoredComponents), usage);
+            this.ignoredComponents = ignoredComponents;
+        }
+
+        @Override
+        public boolean matches(ItemStack other) {
+            return super.matches(without(other, ignoredComponents));
+        }
+
+        private static ItemStack without(ItemStack stack, List<DataComponentType<?>> components) {
+            ItemStack copy = stack.copy();
+            components.forEach(copy::remove);
+            return copy;
         }
     }
 }

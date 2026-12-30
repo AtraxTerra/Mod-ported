@@ -73,7 +73,7 @@ public class PostboxBlockEntity extends PackagePortBlockEntity {
             return;
         }
 
-        level.setBlockAndUpdate(worldPosition, getBlockState().setValue(PostboxBlock.OPEN, open));
+        level.setBlockAndUpdate(worldPosition, state.setValue(PostboxBlock.OPEN, open));
         level.playSound(
             null,
             worldPosition,

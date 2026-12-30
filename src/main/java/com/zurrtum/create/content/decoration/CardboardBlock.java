@@ -1,5 +1,7 @@
 package com.zurrtum.create.content.decoration;
 
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
@@ -25,16 +27,15 @@ public class CardboardBlock extends Block {
         return defaultBlockState().setValue(HORIZONTAL_AXIS, pContext.getHorizontalDirection().getAxis());
     }
 
-    //TODO
-    //    @Override
-    //    public int getFireSpreadSpeed(BlockState state, BlockView level, BlockPos pos, Direction direction) {
-    //        return 100;
-    //    }
-    //TODO
-    //    @Override
-    //    public int getFlammability(BlockState state, BlockView level, BlockPos pos, Direction direction) {
-    //        return 20;
-    //    }
+    @Override
+    public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return 100;
+    }
+
+    @Override
+    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return 20;
+    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

@@ -1,9 +1,12 @@
 package com.zurrtum.create.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.zurrtum.create.content.contraptions.AbstractContraptionEntity;
 import com.zurrtum.create.content.kinetics.deployer.DeployerPlayer;
 import com.zurrtum.create.infrastructure.config.AllConfigs;
 import com.zurrtum.create.infrastructure.config.CKinetics;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Creeper;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,6 +16,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Mob.class)
 public class MobMixin {
+    /** A mob seated on a contraption does not strike from all around it. Missing from Create Fly. */
+    @ModifyExpressionValue(method = "getAttackBoundingBox(D)Lnet/minecraft/world/phys/AABB;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Mob;getVehicle()Lnet/minecraft/world/entity/Entity;"))
+    private Entity create$keepOwnAttackBox(Entity vehicle) {
+        return vehicle instanceof AbstractContraptionEntity ? null : vehicle;
+    }
+
     @Inject(method = "setTarget(Lnet/minecraft/world/entity/LivingEntity;)V", at = @At("HEAD"), cancellable = true)
     private void ignoreAttack(LivingEntity target, CallbackInfo ci) {
         if (target instanceof DeployerPlayer) {

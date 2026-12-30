@@ -160,12 +160,12 @@ public class ClipboardScreen extends AbstractSimiScreen {
         frameTick++;
 
         if (targetedBlock != null) {
-            if (!minecraft.player.blockPosition().closerThan(targetedBlock, 10)) {
-                removed();
+            if (!minecraft.player.isWithinBlockInteractionRange(targetedBlock, 10)) {
+                minecraft.gui.setScreen(null);
                 return;
             }
             if (!minecraft.level.getBlockState(targetedBlock).is(AllBlocks.CLIPBOARD)) {
-                removed();
+                minecraft.gui.setScreen(null);
                 return;
             }
         }
@@ -379,11 +379,8 @@ public class ClipboardScreen extends AbstractSimiScreen {
         content = content.setPages(pages);
         content = content.setType(ClipboardType.WRITTEN);
 
-        if (pages.isEmpty()) {
-            content = null;
-        }
-
-        minecraft.player.connection.send(new ClipboardEditPacket(targetSlot, content, targetedBlock));
+        // content itself stays: the screen reads it again when it closes
+        minecraft.player.connection.send(new ClipboardEditPacket(targetSlot, pages.isEmpty() ? null : content, targetedBlock));
     }
 
     @Override

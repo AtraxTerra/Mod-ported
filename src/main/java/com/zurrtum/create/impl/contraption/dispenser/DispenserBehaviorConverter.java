@@ -1,5 +1,7 @@
 package com.zurrtum.create.impl.contraption.dispenser;
 
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import com.zurrtum.create.AllItemTags;
 import com.zurrtum.create.Create;
 import com.zurrtum.create.api.contraption.dispenser.DefaultMountedDispenseBehavior;
@@ -71,12 +73,11 @@ public enum DispenserBehaviorConverter implements SimpleRegistry.Provider<Item, 
     @Override
     public void onRegister(Runnable invalidate) {
         // invalidate if the blacklist tag might've changed
-        //TODO
-        //        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> {
-        //            if (event.shouldUpdateStaticData()) {
-        //                invalidate.run();
-        //            }
-        //        });
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> {
+            if (event.shouldUpdateStaticData()) {
+                invalidate.run();
+            }
+        });
     }
 
     private static final class FallbackBehavior extends DefaultMountedDispenseBehavior {

@@ -136,6 +136,11 @@ public abstract class FilterItem extends Item implements MenuProvider, SupportsI
         return true;
     }
 
+    /** The components which make the filter: a schematic may set these ones, and no other. */
+    public List<DataComponentType<?>> getComponentTypes() {
+        return List.of(getComponentType());
+    }
+
     @Override
     public abstract DataComponentType<?> getComponentType();
 

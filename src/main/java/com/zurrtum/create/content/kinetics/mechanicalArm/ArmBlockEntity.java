@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.mechanicalArm;
 
+import net.minecraft.world.Clearable;
 import com.zurrtum.create.platform.LegacyEnumCodec;
 
 import com.mojang.serialization.Codec;
@@ -46,7 +47,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class ArmBlockEntity extends KineticBlockEntity implements TransformableBlockEntity {
+public class ArmBlockEntity extends KineticBlockEntity implements TransformableBlockEntity, Clearable {
     public @Nullable Codec<ArmInteractionPoint> pointCodec;
 
     // Server
@@ -699,5 +700,10 @@ public class ArmBlockEntity extends KineticBlockEntity implements TransformableB
 
     public enum SelectionMode {
         ROUND_ROBIN, FORCED_ROUND_ROBIN, PREFER_FIRST
+    }
+
+    @Override
+    public void clearContent() {
+        heldItem = ItemStack.EMPTY;
     }
 }

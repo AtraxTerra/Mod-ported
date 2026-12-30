@@ -1,5 +1,7 @@
 package com.zurrtum.create.content.contraptions.actors.seat;
 
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.pathfinder.PathType;
 import com.google.common.base.Optional;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllEntityTags;
@@ -99,11 +101,10 @@ public class SeatBlock extends Block implements ProperWaterloggedBlock, EntityCo
         }
     }
 
-    //TODO
-    //    @Override
-    //    public PathType getBlockPathType(BlockState state, BlockView world, BlockPos pos, @Nullable Mob entity) {
-    //        return PathType.RAIL;
-    //    }
+    @Override
+    public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+        return PathType.RAIL;
+    }
 
     @Override
     public VoxelShape getShape(

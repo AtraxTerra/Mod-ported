@@ -155,29 +155,19 @@ public class ToolboxInventory implements ItemInventory {
         }
         int index = compartment * STACKS_PER_COMPARTMENT;
         if (simulate) {
-            for (int i = index + STACKS_PER_COMPARTMENT - 1; i >= index; i--) {
-                ItemStack findStack = stacks.get(i);
-                if (findStack.isEmpty()) {
+            ItemStack found = ItemStack.EMPTY;
+            int count = 0;
+            for (int i = index + STACKS_PER_COMPARTMENT - 1; i >= index && count < maxAmount; i--) {
+                ItemStack stack = stacks.get(i);
+                if (stack.isEmpty()) {
                     continue;
                 }
-                int count = findStack.getCount();
-                if (count >= maxAmount) {
-                    return directCopy(findStack, maxAmount);
+                if (found.isEmpty()) {
+                    found = stack;
                 }
-                for (int j = i - 1; j >= index; j--) {
-                    ItemStack stack = getItem(i);
-                    if (stack.isEmpty()) {
-                        continue;
-                    }
-                    count += stack.getCount();
-                    if (count < maxAmount) {
-                        continue;
-                    }
-                    return directCopy(findStack, maxAmount);
-                }
-                return directCopy(findStack, count);
+                count += stack.getCount();
             }
-            return ItemStack.EMPTY;
+            return found.isEmpty() ? ItemStack.EMPTY : directCopy(found, Math.min(count, maxAmount));
         }
         ItemStack stack = takeFromCompartment(maxAmount, index, index + STACKS_PER_COMPARTMENT - 1);
         if (stack == ItemStack.EMPTY) {
@@ -188,44 +178,27 @@ public class ToolboxInventory implements ItemInventory {
     }
 
     protected ItemStack takeFromCompartment(int maxAmount, int start, int end) {
-        for (int i = end; i >= start; i--) {
-            ItemStack findStack = stacks.get(i);
-            if (findStack.isEmpty()) {
+        ItemStack taken = ItemStack.EMPTY;
+        int remaining = maxAmount;
+        for (int i = end; i >= start && remaining > 0; i--) {
+            ItemStack stack = stacks.get(i);
+            if (stack.isEmpty()) {
                 continue;
             }
-            int count = findStack.getCount();
-            if (count > maxAmount) {
-                findStack.setCount(count - maxAmount);
-                return directCopy(findStack, maxAmount);
+            int count = Math.min(stack.getCount(), remaining);
+            if (taken.isEmpty()) {
+                taken = directCopy(stack, count);
+            } else {
+                taken.grow(count);
             }
-            setItem(i, ItemStack.EMPTY);
-            if (count == maxAmount) {
-                return findStack;
+            remaining -= count;
+            if (count == stack.getCount()) {
+                setItem(i, ItemStack.EMPTY);
+            } else {
+                stack.shrink(count);
             }
-            int remaining = maxAmount - count;
-            for (int j = i - 1; j >= start; j--) {
-                ItemStack stack = stacks.get(j);
-                if (stack.isEmpty()) {
-                    continue;
-                }
-                count = stack.getCount();
-                if (count < remaining) {
-                    setItem(i, ItemStack.EMPTY);
-                    remaining -= count;
-                    continue;
-                }
-                if (count == remaining) {
-                    setItem(i, ItemStack.EMPTY);
-                } else {
-                    stack.setCount(count - remaining);
-                }
-                findStack.setCount(maxAmount);
-                return findStack;
-            }
-            findStack.setCount(maxAmount - remaining);
-            return findStack;
         }
-        return ItemStack.EMPTY;
+        return taken;
     }
 
     @Override
@@ -296,7 +269,7 @@ public class ToolboxInventory implements ItemInventory {
             return false;
         }
 
-        return limitedMode == that.limitedMode && filters.equals(that.filters) && Objects.equals(
+        return limitedMode == that.limitedMode && ItemStack.listMatches(filters, that.filters) && Objects.equals(
             blockEntity,
             that.blockEntity
         );
@@ -304,7 +277,7 @@ public class ToolboxInventory implements ItemInventory {
 
     @Override
     public int hashCode() {
-        int result = filters.hashCode();
+        int result = ItemStack.hashStackList(filters);
         result = 31 * result + Objects.hashCode(blockEntity);
         result = 31 * result + Boolean.hashCode(limitedMode);
         return result;

@@ -35,6 +35,16 @@ public abstract class WrapperMountedItemStorage<T extends Container> extends Mou
     }
 
     @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        return wrapped.canPlaceItem(slot, stack);
+    }
+
+    @Override
+    public ItemStack onExtract(ItemStack stack) {
+        return wrapped.onExtract(stack);
+    }
+
+    @Override
     public int getMaxStackSize() {
         return wrapped.getMaxStackSize();
     }

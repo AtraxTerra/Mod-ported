@@ -1,5 +1,9 @@
 package com.zurrtum.create.mixin;
 
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.Inject;
+import net.minecraft.world.InteractionResult;
+import com.zurrtum.create.content.kinetics.deployer.DeployerPlayer;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -23,6 +27,14 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(BlockItem.class)
 public class BlockItemMixin {
+    /** A deployer which faces a full block does not put its block beside it, in its own way. Missing from Create Fly. */
+    @Inject(method = "place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult;", at = @At("HEAD"), cancellable = true)
+    private void create$fixDeployerPlacement(BlockPlaceContext context, CallbackInfoReturnable<InteractionResult> cir) {
+        if (context.getPlayer() instanceof DeployerPlayer && !context.getLevel().getBlockState(context.getHitResult().getBlockPos()).canBeReplaced()) {
+            cir.setReturnValue(InteractionResult.PASS);
+        }
+    }
+
     @WrapOperation(method = "useOn(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "NEW", target = "(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/item/context/BlockPlaceContext;"))
     private BlockPlaceContext replaceContext(UseOnContext context, Operation<BlockPlaceContext> original) {
         if (context instanceof SymmetryPlacementContext placementContext) {

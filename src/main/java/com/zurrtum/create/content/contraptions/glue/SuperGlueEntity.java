@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.contraptions.glue;
 
+import net.minecraft.world.level.Explosion;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllEntityTypes;
 import com.zurrtum.create.AllItems;
@@ -174,6 +175,12 @@ public class SuperGlueEntity extends Entity implements SpecialEntityItemRequirem
     @Override
     public boolean hurtServer(ServerLevel world, DamageSource source, float amount) {
         return false;
+    }
+
+    /** Glue cannot be hurt: checking every piece of it made the explosions of glued builds slow. */
+    @Override
+    public boolean ignoreExplosion(Explosion explosion) {
+        return true;
     }
 
     @Override

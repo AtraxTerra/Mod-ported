@@ -27,6 +27,10 @@ public final class LegacyEntityData {
     public static void upgrade(CompoundTag tag) {
         try {
             LegacyBlockEntityData.values(tag);
+            // super glue
+            if (!tag.contains("Box") && tag.get("From") instanceof ListTag from && tag.get("To") instanceof ListTag to) {
+                tag.put("Box", box(from, to));
+            }
             if (tag.get("Contraption") instanceof CompoundTag contraption) {
                 contraption(contraption);
             }
@@ -71,19 +75,24 @@ public final class LegacyEntityData {
             ListTag boxes = new ListTag();
             for (Tag e : glue) {
                 if (e instanceof CompoundTag box && box.get("From") instanceof ListTag from && box.get("To") instanceof ListTag to) {
-                    ListTag fixed = new ListTag();
-                    for (ListTag corner : new ListTag[]{from, to}) {
-                        for (int i = 0; i < 3; i++) {
-                            fixed.add(DoubleTag.valueOf(i < corner.size() ? corner.get(i).asDouble().orElse(0d) : 0d));
-                        }
-                    }
-                    boxes.add(fixed);
+                    boxes.add(box(from, to));
                 } else {
                     boxes.add(e);
                 }
             }
             c.put("Superglue", boxes);
         }
+    }
+
+    /** Two corners -> {@code [minX, minY, minZ, maxX, maxY, maxZ]} (BOX_CODEC). */
+    private static ListTag box(ListTag from, ListTag to) {
+        ListTag box = new ListTag();
+        for (ListTag corner : new ListTag[]{from, to}) {
+            for (int i = 0; i < 3; i++) {
+                box.add(DoubleTag.valueOf(i < corner.size() ? corner.get(i).asDouble().orElse(0d) : 0d));
+            }
+        }
+        return box;
     }
 
     /** {@code [{Pos: p}, ...]} -> {@code [p, ...]} (BLOCK_POS_LIST_CODEC). */

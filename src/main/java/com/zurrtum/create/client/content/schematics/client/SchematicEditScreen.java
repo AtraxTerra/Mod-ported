@@ -161,7 +161,7 @@ public class SchematicEditScreen extends AbstractSimiScreen {
         if (input.isPaste()) {
             String coords = minecraft.keyboardHandler.getClipboard();
             if (coords != null && !coords.isEmpty()) {
-                coords.replaceAll(" ", "");
+                coords = coords.replace(" ", "");
                 String[] split = coords.split(",");
                 if (split.length == 3) {
                     boolean valid = true;

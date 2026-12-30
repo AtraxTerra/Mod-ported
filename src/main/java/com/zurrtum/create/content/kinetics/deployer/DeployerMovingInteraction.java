@@ -59,7 +59,7 @@ public class DeployerMovingInteraction extends MovingInteractionBehaviour {
 
             if (!(ctx.temporaryData instanceof DeployerFakePlayer) && ctx.world instanceof ServerLevel) {
                 UUID owner = ctx.blockEntityData.read("Owner", UUIDUtil.CODEC).orElse(null);
-                String ownerName = ctx.blockEntityData.read("Owner", Codec.STRING).orElse(null);
+                String ownerName = ctx.blockEntityData.read("OwnerName", Codec.STRING).orElse(null);
                 DeployerPlayer deployerFakePlayer = DeployerPlayer.create((ServerLevel) ctx.world, owner, ownerName);
                 deployerFakePlayer.setOnMinecartContraption(ctx.contraption instanceof MountedContraption);
                 try (ProblemReporter.ScopedCollector logging = new ProblemReporter.ScopedCollector(

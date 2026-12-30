@@ -69,7 +69,7 @@ public interface SidedFluidInventory extends FluidInventory {
                 continue;
             }
             if (canExtract(slot, stack, side) && predicate.test(stack)) {
-                return onExtract(stack);
+                return onExtract(stack.directCopy(stack.getAmount()));
             }
         }
         return FluidStack.EMPTY;
@@ -88,7 +88,7 @@ public interface SidedFluidInventory extends FluidInventory {
         int[] slots = getAvailableSlots(side);
         for (int i = 0, size = slots.length; i < size; i++) {
             int slot = slots[i];
-            FluidStack findStack = getStack(i);
+            FluidStack findStack = getStack(slot);
             if (findStack.isEmpty()) {
                 continue;
             }
@@ -138,7 +138,7 @@ public interface SidedFluidInventory extends FluidInventory {
 
     @Override
     default FluidStack countAny(int maxAmount) {
-        return extractAny(maxAmount, null);
+        return countAny(maxAmount, null);
     }
 
     @Override
@@ -204,12 +204,12 @@ public interface SidedFluidInventory extends FluidInventory {
             if (canInsert(slot, stack, side) && isValid(slot, stack)) {
                 FluidStack target = getStack(slot);
                 if (target.isEmpty()) {
-                    amount += getMaxAmount(stack);
+                    amount += Math.min(maxAmount - amount, getMaxAmount(slot, stack));
                     if (amount >= maxAmount) {
                         return maxAmount;
                     }
                 } else if (matches(target, stack)) {
-                    amount += target.getMaxAmount() - target.getAmount();
+                    amount += Math.clamp(getMaxAmount(slot, target) - target.getAmount(), 0, maxAmount - amount);
                     if (amount >= maxAmount) {
                         return maxAmount;
                     }
@@ -257,7 +257,7 @@ public interface SidedFluidInventory extends FluidInventory {
                 if (canInsert(slot, stack, side) && isValid(slot, stack)) {
                     if (empty) {
                         int remaining = entry.getIntValue();
-                        int insert = Math.min(remaining, getMaxAmount(stack));
+                        int insert = Math.min(remaining, getMaxAmount(slot, stack));
                         if (remaining == insert) {
                             iterator.remove();
                             if (entries.isEmpty()) {
@@ -269,9 +269,9 @@ public interface SidedFluidInventory extends FluidInventory {
                         break;
                     }
                     if (matches(target, stack)) {
-                        int maxAmount = target.getMaxAmount();
+                        int maxAmount = getMaxAmount(slot, target);
                         int amount = target.getAmount();
-                        if (amount != maxAmount) {
+                        if (amount < maxAmount) {
                             int remaining = entry.getIntValue();
                             int insert = Math.min(remaining, maxAmount - amount);
                             if (remaining == insert) {
@@ -452,7 +452,7 @@ public interface SidedFluidInventory extends FluidInventory {
             if (canInsert(slot, stack, side) && isValid(slot, stack)) {
                 FluidStack target = getStack(slot);
                 if (target.isEmpty()) {
-                    int insert = Math.min(remaining, getMaxAmount(stack));
+                    int insert = Math.min(remaining, getMaxAmount(slot, stack));
                     setStack(slot, stack.directCopy(insert));
                     if (remaining == insert) {
                         markDirty();
@@ -460,9 +460,9 @@ public interface SidedFluidInventory extends FluidInventory {
                     }
                     remaining -= insert;
                 } else if (matches(target, stack)) {
-                    int maxCount = target.getMaxAmount();
+                    int maxCount = getMaxAmount(slot, target);
                     int amount = target.getAmount();
-                    if (amount != maxCount) {
+                    if (amount < maxCount) {
                         int insert = Math.min(remaining, maxCount - amount);
                         target.setAmount(amount + insert);
                         if (remaining == insert) {
@@ -534,7 +534,7 @@ public interface SidedFluidInventory extends FluidInventory {
                 if (canInsert(slot, stack, side) && isValid(slot, stack)) {
                     if (empty) {
                         int remaining = entry.getIntValue();
-                        int insert = Math.min(remaining, getMaxAmount(stack));
+                        int insert = Math.min(remaining, getMaxAmount(slot, stack));
                         setStack(slot, stack.directCopy(insert));
                         if (remaining == insert) {
                             iterator.remove();
@@ -549,9 +549,9 @@ public interface SidedFluidInventory extends FluidInventory {
                         break;
                     }
                     if (matches(target, stack)) {
-                        int maxAmount = target.getMaxAmount();
+                        int maxAmount = getMaxAmount(slot, target);
                         int amount = target.getAmount();
-                        if (amount != maxAmount) {
+                        if (amount < maxAmount) {
                             int remaining = entry.getIntValue();
                             int insert = Math.min(remaining, maxAmount - amount);
                             target.setAmount(amount + insert);
@@ -607,9 +607,9 @@ public interface SidedFluidInventory extends FluidInventory {
                 if (target.isEmpty()) {
                     emptys.add(slot);
                 } else if (matches(target, stack)) {
-                    int maxCount = target.getMaxAmount();
+                    int maxCount = getMaxAmount(slot, target);
                     int amount = target.getAmount();
-                    if (amount != maxCount) {
+                    if (amount < maxCount) {
                         int insert = Math.min(remaining, maxCount - amount);
                         target.setAmount(amount + insert);
                         if (remaining == insert) {
@@ -622,7 +622,7 @@ public interface SidedFluidInventory extends FluidInventory {
             }
         }
         for (int slot : emptys) {
-            int insert = Math.min(remaining, getMaxAmount(stack));
+            int insert = Math.min(remaining, getMaxAmount(slot, stack));
             setStack(slot, stack.directCopy(insert));
             if (remaining == insert) {
                 markDirty();
@@ -775,7 +775,7 @@ public interface SidedFluidInventory extends FluidInventory {
             if (canInsert(slot, stack, side) && isValid(slot, stack)) {
                 FluidStack target = getStack(slot);
                 if (target.isEmpty()) {
-                    int insert = Math.min(maxAmount, getMaxAmount(stack));
+                    int insert = Math.min(maxAmount, getMaxAmount(slot, stack));
                     if (maxAmount == insert) {
                         changes.forEach(Runnable::run);
                         setStack(slot, stack.directCopy(insert));
@@ -785,9 +785,9 @@ public interface SidedFluidInventory extends FluidInventory {
                     changes.add(() -> setStack(slot, stack.directCopy(insert)));
                     maxAmount -= insert;
                 } else if (matches(target, stack)) {
-                    int maxCount = target.getMaxAmount();
+                    int maxCount = getMaxAmount(slot, target);
                     int amount = target.getAmount();
-                    if (amount != maxCount) {
+                    if (amount < maxCount) {
                         int insert = Math.min(maxAmount, maxCount - amount);
                         if (maxAmount == insert) {
                             changes.forEach(Runnable::run);
@@ -839,37 +839,35 @@ public interface SidedFluidInventory extends FluidInventory {
                 if (canInsert(slot, stack, side) && isValid(slot, stack)) {
                     if (empty) {
                         int remaining = entry.getIntValue();
-                        int insert = Math.min(remaining, getMaxAmount(stack));
+                        int insert = Math.min(remaining, getMaxAmount(slot, stack));
+                        changes.add(() -> setStack(slot, stack.directCopy(insert)));
                         if (remaining == insert) {
                             iterator.remove();
                             if (entries.isEmpty()) {
                                 changes.forEach(Runnable::run);
-                                setStack(slot, stack.directCopy(insert));
                                 markDirty();
                                 return true;
                             }
                         } else {
-                            changes.add(() -> setStack(slot, stack.directCopy(insert)));
                             entry.setValue(remaining - insert);
                         }
                         break;
                     }
                     if (matches(target, stack)) {
-                        int maxAmount = target.getMaxAmount();
+                        int maxAmount = getMaxAmount(slot, target);
                         int amount = target.getAmount();
-                        if (amount != maxAmount) {
+                        if (amount < maxAmount) {
                             int remaining = entry.getIntValue();
                             int insert = Math.min(remaining, maxAmount - amount);
+                            changes.add(() -> target.setAmount(amount + insert));
                             if (remaining == insert) {
                                 iterator.remove();
                                 if (entries.isEmpty()) {
                                     changes.forEach(Runnable::run);
-                                    target.setAmount(amount + insert);
                                     markDirty();
                                     return true;
                                 }
                             } else {
-                                changes.add(() -> target.setAmount(amount + insert));
                                 entry.setValue(remaining - insert);
                             }
                         }

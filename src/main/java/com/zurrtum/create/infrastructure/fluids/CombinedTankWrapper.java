@@ -68,6 +68,7 @@ public class CombinedTankWrapper implements SidedFluidInventory {
         if (handler == null) {
             return false;
         }
+        slot = getSlotFromIndex(slot, index);
         if (handler.isValid(slot, stack)) {
             if (sideInventory[index]) {
                 return ((SidedFluidInventory) handler).canInsert(slot, stack, dir);
@@ -85,6 +86,7 @@ public class CombinedTankWrapper implements SidedFluidInventory {
             return false;
         }
         if (sideInventory[index]) {
+            slot = getSlotFromIndex(slot, index);
             return ((SidedFluidInventory) handler).canExtract(slot, stack, dir);
         }
         return true;
@@ -93,6 +95,22 @@ public class CombinedTankWrapper implements SidedFluidInventory {
     @Override
     public int size() {
         return slots.length;
+    }
+
+    @Override
+    public int getMaxAmount(int slot, FluidStack stack) {
+        int index = getIndexForSlot(slot);
+        FluidInventory handler = getHandlerFromIndex(index);
+        return handler == null ? 0 : handler.getMaxAmount(getSlotFromIndex(slot, index), stack);
+    }
+
+    /** A tank marks its fluid with its capacity: what leaves it must not carry the mark into another mod. */
+    @Override
+    public FluidStack onExtract(FluidStack stack) {
+        for (FluidInventory handler : itemHandler) {
+            stack = handler.onExtract(stack);
+        }
+        return stack;
     }
 
     @Override

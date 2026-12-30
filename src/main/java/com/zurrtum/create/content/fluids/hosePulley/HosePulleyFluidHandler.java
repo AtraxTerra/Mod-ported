@@ -64,6 +64,12 @@ public class HosePulleyFluidHandler implements SidedFluidInventory {
         );
     }
 
+    /** The second slot is the world under the hose: what is put there is lost. */
+    @Override
+    public boolean isValid(int slot, FluidStack stack) {
+        return slot == 0;
+    }
+
     @Override
     public boolean canExtract(int slot, FluidStack stack, Direction dir) {
         if (slot == 1) {

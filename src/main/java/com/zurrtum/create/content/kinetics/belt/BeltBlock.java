@@ -1,5 +1,8 @@
 package com.zurrtum.create.content.kinetics.belt;
 
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.pathfinder.PathType;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.AllItemTags;
@@ -418,11 +421,10 @@ public class BeltBlock extends HorizontalKineticBlock implements IBE<BeltBlockEn
         super.createBlockStateDefinition(builder);
     }
 
-    //TODO
-    //    @Override
-    //    public PathType getBlockPathType(BlockState state, BlockView world, BlockPos pos, Mob entity) {
-    //        return PathType.RAIL;
-    //    }
+    @Override
+    public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+        return PathType.RAIL;
+    }
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {

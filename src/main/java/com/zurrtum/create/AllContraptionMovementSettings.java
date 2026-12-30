@@ -14,6 +14,7 @@ public class AllContraptionMovementSettings {
 
     public static void register() {
         register(Blocks.SPAWNER, () -> AllConfigs.server().kinetics.spawnerMovement.get());
+        register(Blocks.TRIAL_SPAWNER, () -> AllConfigs.server().kinetics.spawnerMovement.get());
         register(Blocks.BUDDING_AMETHYST, () -> AllConfigs.server().kinetics.amethystMovement.get());
         register(Blocks.OBSIDIAN, () -> AllConfigs.server().kinetics.obsidianMovement.get());
         register(Blocks.CRYING_OBSIDIAN, () -> AllConfigs.server().kinetics.obsidianMovement.get());

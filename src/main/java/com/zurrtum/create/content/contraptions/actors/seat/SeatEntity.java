@@ -1,5 +1,9 @@
 package com.zurrtum.create.content.contraptions.actors.seat;
 
+import net.minecraft.world.entity.animal.fish.Salmon;
+import net.minecraft.world.entity.animal.fish.Pufferfish;
+import net.minecraft.world.entity.animal.fish.TropicalFish;
+import net.minecraft.world.entity.animal.fish.Cod;
 import com.zurrtum.create.AllEntityTypes;
 import com.zurrtum.create.api.entity.FakePlayerHandler;
 import com.zurrtum.create.content.logistics.box.PackageEntity;
@@ -86,6 +90,15 @@ public class SeatEntity extends Entity {
         }
         if (entity instanceof PackageEntity) {
             return 3 / 32.0f;
+        }
+        if (entity instanceof Cod) {
+            return 1 / 8.0f;
+        }
+        if (entity instanceof TropicalFish || entity instanceof Pufferfish) {
+            return 1 / 16.0f;
+        }
+        if (entity instanceof Salmon) {
+            return 1 / 24.0f;
         }
         return 0;
     }

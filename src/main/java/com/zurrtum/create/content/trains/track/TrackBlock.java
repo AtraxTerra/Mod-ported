@@ -1,5 +1,8 @@
 package com.zurrtum.create.content.trains.track;
 
+import org.jspecify.annotations.Nullable;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.pathfinder.PathType;
 import com.google.common.base.Predicates;
 import com.zurrtum.create.*;
 import com.zurrtum.create.api.contraption.train.PortalTrackProvider;
@@ -87,11 +90,10 @@ public class TrackBlock extends Block implements IBE<TrackBlockEntity>, IWrencha
         super.createBlockStateDefinition(p_49915_.add(SHAPE, HAS_BE, WATERLOGGED));
     }
 
-    //TODO
-    //    @Override
-    //    public @Nullable PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
-    //        return PathType.RAIL;
-    //    }
+    @Override
+    public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+        return PathType.RAIL;
+    }
 
     @Override
     public FluidState getFluidState(BlockState state) {

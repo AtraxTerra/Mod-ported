@@ -1,5 +1,8 @@
 package com.zurrtum.create.content.equipment.blueprint;
 
+import net.minecraft.world.SimpleContainer;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 import com.google.common.cache.Cache;
 import com.zurrtum.create.AllEntityTypes;
 import com.zurrtum.create.AllItems;
@@ -372,8 +375,7 @@ public class BlueprintEntity extends HangingEntity implements SpecialEntityItemR
             int size = playerInv.getContainerSize();
             boolean firstPass = true;
             int amountCrafted = 0;
-            //TODO
-            //            CommonHooks.setCraftingPlayer(player);
+            CommonHooks.setCraftingPlayer(player);
             RecipeHolder<CraftingRecipe> recipe = null;
             List<ItemStack> results = null;
 
@@ -422,13 +424,12 @@ public class BlueprintEntity extends HangingEntity implements SpecialEntityItemR
                     } else {
                         CraftingRecipe craftingRecipe = recipe.value();
                         ItemStack result = craftingRecipe.assemble(input);
-                        if (result.isEmpty() || result.getCount() + amountCrafted > 64) {
+                        if (result.isEmpty() || result.getCount() + amountCrafted > result.getMaxStackSize()) {
                             success = false;
                         } else {
                             amountCrafted += result.getCount();
                             result.onCraftedBy(player, 1);
-                            //TODO
-                            //                        EventHooks.firePlayerCraftingEvent(player, result, craftingInventory);
+                            EventHooks.firePlayerCraftingEvent(player, result, new SimpleContainer(craftingStacks.toArray(ItemStack[]::new)));
 
                             results = new ArrayList<>();
                             results.add(result);
@@ -478,8 +479,7 @@ public class BlueprintEntity extends HangingEntity implements SpecialEntityItemR
                 }
 
             } while (player.isShiftKeyDown());
-            //TODO
-            //            CommonHooks.setCraftingPlayer(null);
+            CommonHooks.setCraftingPlayer(null);
             PREVIEW_CACHE.invalidate(getId() + "_" + section.index + "_" + player.getId() + (player.isShiftKeyDown() ?
                 "_sneaking" : ""));
             return InteractionResult.SUCCESS;

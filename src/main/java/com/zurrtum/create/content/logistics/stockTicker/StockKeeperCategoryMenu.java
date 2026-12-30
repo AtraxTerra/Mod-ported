@@ -43,10 +43,7 @@ public class StockKeeperCategoryMenu extends MenuBase<StockTickerBlockEntity> {
 
     @Override
     public boolean stillValid(Player player) {
-        return !contentHolder.isRemoved() && player.position().closerThan(
-            Vec3.atCenterOf(contentHolder.getBlockPos()),
-            player.getAttributeValue(Attributes.BLOCK_INTERACTION_RANGE) + 4
-        );
+        return !contentHolder.isRemoved() && player.isWithinBlockInteractionRange(contentHolder.getBlockPos(), 4);
     }
 
     class InactiveSlot extends Slot {

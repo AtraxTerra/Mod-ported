@@ -11,13 +11,12 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.function.Supplier;
 
+/** The tank beside a pipe. See {@link com.zurrtum.create.foundation.item.InventoryCache}. */
 public class FluidInventoryCache implements Supplier<@Nullable FluidInventory> {
     public final ServerLevel world;
     public final Direction direction;
     public final BlockPos pos;
-    public boolean cached;
-    public @Nullable FluidInventory inventory;
-    public @Nullable Supplier<@Nullable FluidInventory> getter = this::refresh;
+    private @Nullable Supplier<@Nullable FluidInventory> foreign;
 
     public FluidInventoryCache(ServerLevel world, BlockPos pos, Direction direction) {
         this.world = world;
@@ -28,30 +27,13 @@ public class FluidInventoryCache implements Supplier<@Nullable FluidInventory> {
     @Override
     @Nullable
     public FluidInventory get() {
-        if (cached) {
-            return inventory;
-        }
-        return inventory = getter.get();
-    }
-
-    public void invalidate() {
-        cached = false;
-        getter = this::refresh;
-    }
-
-    @Nullable
-    private FluidInventory refresh() {
-        cached = true;
         BlockState state = world.getBlockState(pos);
         if (state.getBlock() instanceof FluidInventoryProvider<?> provider) {
             return provider.getFluidInventory(state, world, pos, null, direction);
         }
-        getter = AllTransfer.getCacheFluidInventory(world, pos, direction);
-        if (getter == null) {
-            return null;
+        if (foreign == null) {
+            foreign = AllTransfer.getCacheFluidInventory(world, pos, direction);
         }
-        cached = false;
-        return getter.get();
+        return foreign == null ? null : foreign.get();
     }
 }
-

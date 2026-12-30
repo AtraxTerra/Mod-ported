@@ -1,5 +1,7 @@
 package com.zurrtum.create.impl.registry;
 
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import com.zurrtum.create.api.registry.SimpleRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -40,11 +42,10 @@ public class TagProviderImpl<K, V> implements SimpleRegistry.Provider<K, V> {
 
     @Override
     public void onRegister(Runnable invalidate) {
-        //TODO
-        //        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> {
-        //            if (event.shouldUpdateStaticData()) {
-        //                invalidate.run();
-        //            }
-        //        });
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> {
+            if (event.shouldUpdateStaticData()) {
+                invalidate.run();
+            }
+        });
     }
 }

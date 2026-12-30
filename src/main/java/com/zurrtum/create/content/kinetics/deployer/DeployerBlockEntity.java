@@ -435,7 +435,7 @@ public class DeployerBlockEntity extends KineticBlockEntity implements Clearable
         view.putBoolean("Powered", redstoneLocked);
         if (owner != null) {
             view.store("Owner", UUIDUtil.CODEC, owner);
-            view.store("OwnerName", Codec.STRING, ownerName);
+            view.storeNullable("OwnerName", Codec.STRING, ownerName);
         }
 
         if (player != null) {

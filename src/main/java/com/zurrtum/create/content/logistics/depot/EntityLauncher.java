@@ -94,7 +94,7 @@ public class EntityLauncher {
     }
 
     public Vec3 getGlobalPos(double t, Direction d, BlockPos launcher) {
-        return getGlobalPos(t, d, new Vec3(launcher.getX() + 0.5f, launcher.getY() + 0.5f, launcher.getZ() + 0.5f));
+        return getGlobalPos(t, d, new Vec3(launcher.getX() + 0.5, launcher.getY() + 0.5, launcher.getZ() + 0.5));
     }
 
     public Vec3 getGlobalPos(double t, Direction d, Vec3 start) {
@@ -105,7 +105,7 @@ public class EntityLauncher {
 
         Vec3 vec = new Vec3(
             0,
-            yt + (verticalDistance - yt) * correctionStrength * 0.5f,
+            yt + (verticalDistance - yt) * correctionStrength * 0.5,
             xt + (horizontalDistance - xt) * correctionStrength
         );
         return VecHelper.rotate(vec, 180 + AngleHelper.horizontalAngle(d), Axis.Y).add(start);

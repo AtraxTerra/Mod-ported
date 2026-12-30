@@ -539,6 +539,12 @@ public abstract class InventoryWrapper<T extends ResourceHandler<ItemResource>, 
         return capacity;
     }
 
+    /** What this slot holds at most of what is in it: a drawer takes far more than a stack. */
+    public int getSlotCapacity(int slot) {
+        ResourceView<ItemResource> view = slot < getContainerSize() ? getSlotView(slot) : null;
+        return view == null ? 0 : view.getCapacityAsInt();
+    }
+
     @Nullable
     protected abstract S getSlotView(int slot);
 

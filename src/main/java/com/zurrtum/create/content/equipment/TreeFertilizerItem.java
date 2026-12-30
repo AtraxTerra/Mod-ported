@@ -57,18 +57,22 @@ public class TreeFertilizerItem extends Item {
             for (BlockPos pos : treesDreamWorld.blocksAdded.keySet()) {
                 BlockPos actualPos = pos.offset(saplingPos).below(10);
                 BlockState newState = treesDreamWorld.blocksAdded.get(pos);
+                BlockState oldState = world.getBlockState(actualPos);
 
                 // Don't replace Bedrock
-                if (world.getBlockState(actualPos).getDestroySpeed(world, actualPos) == -1) {
+                if (oldState.getDestroySpeed(world, actualPos) == -1) {
                     continue;
                 }
                 // Don't replace solid blocks with leaves
-                if (!newState.isRedstoneConductor(treesDreamWorld, pos) && !world.getBlockState(actualPos)
-                    .getCollisionShape(world, actualPos).isEmpty()) {
+                if (!newState.isRedstoneConductor(treesDreamWorld, pos) && !oldState.getCollisionShape(world, actualPos)
+                    .isEmpty()) {
                     continue;
                 }
 
-                world.destroyBlock(actualPos, true);
+                // What a tree replaces when it grows does not drop, nor does the fertilized sapling
+                boolean shouldDrop = !(oldState.is(block) || oldState.is(newState.getBlock()) || oldState.is(BlockTags.REPLACEABLE_BY_TREES) || oldState.is(
+                    BlockTags.MANGROVE_ROOTS_CAN_GROW_THROUGH) || oldState.is(BlockTags.MANGROVE_LOGS_CAN_GROW_THROUGH));
+                world.destroyBlock(actualPos, shouldDrop);
                 world.setBlockAndUpdate(actualPos, newState);
             }
 

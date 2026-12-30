@@ -22,7 +22,10 @@ public class FillingBySpout {
     }
 
     public static int getRequiredAmountForItem(ServerLevel world, ItemStack stack, FluidStack availableFluid) {
-        FillingInput input = new FillingInput(stack, availableFluid);
+        // The recipe is looked up as if the spout were full: with too little fluid the item waits instead of moving on empty.
+        FluidStack enough = availableFluid.copy();
+        enough.setAmount(Integer.MAX_VALUE);
+        FillingInput input = new FillingInput(stack, enough);
         Optional<RecipeHolder<FillingRecipe>> findRecipe = world.recipeAccess()
             .getRecipeFor(AllRecipeTypes.FILLING, input, world);
         return findRecipe.map(fillingRecipeRecipeEntry -> fillingRecipeRecipeEntry.value().fluidIngredient().amount())

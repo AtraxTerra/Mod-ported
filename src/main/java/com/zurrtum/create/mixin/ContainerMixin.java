@@ -218,7 +218,7 @@ public interface ContainerMixin extends ContainerExtension {
                         return maxAmount;
                     }
                 } else if (matches(target, stack)) {
-                    count += target.getMaxStackSize() - target.getCount();
+                    count += Math.max(0, getMaxStackSize(target) - target.getCount());
                     if (count >= maxAmount) {
                         return maxAmount;
                     }
@@ -240,7 +240,7 @@ public interface ContainerMixin extends ContainerExtension {
                         return maxAmount;
                     }
                 } else if (matches(target, stack)) {
-                    count += target.getMaxStackSize() - target.getCount();
+                    count += Math.max(0, getMaxStackSize(target) - target.getCount());
                     if (count >= maxAmount) {
                         return maxAmount;
                     }
@@ -295,9 +295,9 @@ public interface ContainerMixin extends ContainerExtension {
                         break;
                     }
                     if (matches(target, stack)) {
-                        int maxCount = target.getMaxStackSize();
+                        int maxCount = getMaxStackSize(target);
                         int count = target.getCount();
-                        if (count != maxCount) {
+                        if (count < maxCount) {
                             int remaining = entry.getIntValue();
                             int insert = Math.min(remaining, maxCount - count);
                             if (remaining == insert) {
@@ -362,9 +362,9 @@ public interface ContainerMixin extends ContainerExtension {
                         break;
                     }
                     if (matches(target, stack)) {
-                        int maxCount = target.getMaxStackSize();
+                        int maxCount = getMaxStackSize(target);
                         int count = target.getCount();
-                        if (count != maxCount) {
+                        if (count < maxCount) {
                             int remaining = entry.getIntValue();
                             int insert = Math.min(remaining, maxCount - count);
                             if (remaining == insert) {
@@ -536,6 +536,7 @@ public interface ContainerMixin extends ContainerExtension {
                     if (count < remaining) {
                         setItem(i, ItemStack.EMPTY);
                         entry.setValue(remaining - count);
+                        dirty = true;
                         break;
                     }
                     if (count == remaining) {
@@ -774,9 +775,9 @@ public interface ContainerMixin extends ContainerExtension {
                     }
                     remaining -= insert;
                 } else if (matches(target, stack)) {
-                    int maxCount = target.getMaxStackSize();
+                    int maxCount = getMaxStackSize(target);
                     int count = target.getCount();
-                    if (count != maxCount) {
+                    if (count < maxCount) {
                         int insert = Math.min(remaining, maxCount - count);
                         target.setCount(count + insert);
                         if (remaining == insert) {
@@ -810,9 +811,9 @@ public interface ContainerMixin extends ContainerExtension {
                     }
                     remaining -= insert;
                 } else if (matches(target, stack)) {
-                    int maxCount = target.getMaxStackSize();
+                    int maxCount = getMaxStackSize(target);
                     int count = target.getCount();
-                    if (count != maxCount) {
+                    if (count < maxCount) {
                         int insert = Math.min(remaining, maxCount - count);
                         target.setCount(count + insert);
                         if (remaining == insert) {
@@ -894,9 +895,9 @@ public interface ContainerMixin extends ContainerExtension {
                         break;
                     }
                     if (matches(target, stack)) {
-                        int maxCount = target.getMaxStackSize();
+                        int maxCount = getMaxStackSize(target);
                         int count = target.getCount();
-                        if (count != maxCount) {
+                        if (count < maxCount) {
                             int remaining = entry.getIntValue();
                             int insert = Math.min(remaining, maxCount - count);
                             target.setCount(count + insert);
@@ -996,9 +997,9 @@ public interface ContainerMixin extends ContainerExtension {
                         break;
                     }
                     if (matches(target, stack)) {
-                        int maxCount = target.getMaxStackSize();
+                        int maxCount = getMaxStackSize(target);
                         int count = target.getCount();
-                        if (count != maxCount) {
+                        if (count < maxCount) {
                             int remaining = entry.getIntValue();
                             int insert = Math.min(remaining, maxCount - count);
                             target.setCount(count + insert);
@@ -1045,9 +1046,9 @@ public interface ContainerMixin extends ContainerExtension {
                 if (target.isEmpty()) {
                     emptys.add(i);
                 } else if (matches(target, stack)) {
-                    int maxCount = target.getMaxStackSize();
+                    int maxCount = getMaxStackSize(target);
                     int count = target.getCount();
-                    if (count != maxCount) {
+                    if (count < maxCount) {
                         int insert = Math.min(remaining, maxCount - count);
                         target.setCount(count + insert);
                         if (remaining == insert) {
@@ -1190,9 +1191,9 @@ public interface ContainerMixin extends ContainerExtension {
                     changes.add(() -> setItem(slot, directCopy(stack, insert)));
                     maxAmount -= insert;
                 } else if (matches(target, stack)) {
-                    int maxCount = target.getMaxStackSize();
+                    int maxCount = getMaxStackSize(target);
                     int count = target.getCount();
-                    if (count != maxCount) {
+                    if (count < maxCount) {
                         int insert = Math.min(maxAmount, maxCount - count);
                         if (maxAmount == insert) {
                             changes.forEach(Runnable::run);
@@ -1240,37 +1241,35 @@ public interface ContainerMixin extends ContainerExtension {
                     if (empty) {
                         int remaining = entry.getIntValue();
                         int insert = Math.min(remaining, getMaxStackSize(stack));
+                        int slot = i;
+                        changes.add(() -> setItem(slot, directCopy(stack, insert)));
                         if (remaining == insert) {
                             iterator.remove();
                             if (entries.isEmpty()) {
                                 changes.forEach(Runnable::run);
-                                setItem(i, directCopy(stack, insert));
                                 setChanged();
                                 return true;
                             }
                         } else {
-                            int slot = i;
-                            changes.add(() -> setItem(slot, directCopy(stack, insert)));
                             entry.setValue(remaining - insert);
                         }
                         break;
                     }
                     if (matches(target, stack)) {
-                        int maxCount = target.getMaxStackSize();
+                        int maxCount = getMaxStackSize(target);
                         int count = target.getCount();
-                        if (count != maxCount) {
+                        if (count < maxCount) {
                             int remaining = entry.getIntValue();
                             int insert = Math.min(remaining, maxCount - count);
+                            changes.add(() -> target.setCount(count + insert));
                             if (remaining == insert) {
                                 iterator.remove();
                                 if (entries.isEmpty()) {
                                     changes.forEach(Runnable::run);
-                                    target.setCount(count + insert);
                                     setChanged();
                                     return true;
                                 }
                             } else {
-                                changes.add(() -> target.setCount(count + insert));
                                 entry.setValue(remaining - insert);
                             }
                         }

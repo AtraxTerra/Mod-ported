@@ -28,6 +28,8 @@ import com.zurrtum.create.content.trains.bogey.AllBogeySizes;
 import com.zurrtum.create.content.trains.track.AllPortalTracks;
 import com.zurrtum.create.foundation.CreateNBTProcessors;
 import com.zurrtum.create.infrastructure.transfer.ProvidedCapabilities;
+import com.zurrtum.create.content.logistics.itemHatch.ItemHatchHandler;
+import com.zurrtum.create.content.processing.burner.BlazeBurnerHandler;
 import com.zurrtum.create.infrastructure.config.AllConfigs;
 import com.zurrtum.create.infrastructure.worldgen.AllConfiguredFeatures;
 import com.zurrtum.create.infrastructure.worldgen.AllFeatures;
@@ -102,6 +104,8 @@ public class Create {
         NeoForge.EVENT_BUS.addListener(BreathingHooks::onLivingBreathe);
         // Create's recipe types to clients, for JEI; upstream does it through Fabric API.
         NeoForge.EVENT_BUS.addListener(RecipeSync::onDatapackSync);
+        NeoForge.EVENT_BUS.addListener(BlazeBurnerHandler::onThrowableImpact);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOW, ItemHatchHandler::useOnItemHatchIgnoresSneak);
     }
 
     public static void register() {

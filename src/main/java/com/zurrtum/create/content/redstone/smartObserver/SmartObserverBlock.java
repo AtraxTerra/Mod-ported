@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.redstone.smartObserver;
 
+import com.zurrtum.create.foundation.blockEntity.behaviour.inventory.TankManipulationBehaviour;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
@@ -129,6 +130,10 @@ public class SmartObserverBlock extends DirectedDirectionalBlock implements IBE<
         InvManipulationBehaviour behaviour = BlockEntityBehaviour.get(worldIn, pos, InvManipulationBehaviour.TYPE);
         if (behaviour != null) {
             behaviour.onNeighborChanged(fromPos);
+        }
+        TankManipulationBehaviour tankBehaviour = BlockEntityBehaviour.get(worldIn, pos, TankManipulationBehaviour.OBSERVE);
+        if (tankBehaviour != null) {
+            tankBehaviour.onNeighborChanged(fromPos);
         }
     }
 

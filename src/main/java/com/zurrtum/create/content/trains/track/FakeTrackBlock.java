@@ -1,5 +1,9 @@
 package com.zurrtum.create.content.trains.track;
 
+import net.minecraft.world.level.BlockGetter;
+import org.jspecify.annotations.Nullable;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.pathfinder.PathType;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.foundation.block.LandingEffectControlBlock;
 import com.zurrtum.create.foundation.block.ProperWaterloggedBlock;
@@ -34,11 +38,10 @@ public class FakeTrackBlock extends Block implements EntityBlock, ProperWaterlog
         return Shapes.empty();
     }
 
-    //TODO
-    //    @Override
-    //    public @Nullable PathType getBlockPathType(BlockState state, BlockView level, BlockPos pos, @Nullable Mob mob) {
-    //        return PathType.DAMAGE_OTHER;
-    //    }
+    @Override
+    public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
+        return PathType.DAMAGING;
+    }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {

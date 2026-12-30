@@ -17,14 +17,20 @@ import org.jspecify.annotations.Nullable;
 import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
+/**
+ * The inventory beside a machine.
+ *
+ * <p>Create's own blocks and vanilla containers are asked every time. Upstream kept what they answered until the block
+ * entity changed, and remembered one asker for each position, so a second machine on the same block was never told: it went
+ * on filling a chest which had been broken, or the half of a double chest which was gone. A belt under construction, which
+ * has no inventory yet, was remembered as having none. Only the blocks of other mods go through a cache, NeoForge's.
+ */
 public class InventoryCache implements Supplier<@Nullable Container> {
     private final @Nullable BiPredicate<BlockEntity, Direction> filter;
     public final ServerLevel world;
     public final Direction direction;
     public final BlockPos pos;
-    public boolean cached;
-    public @Nullable Container inventory;
-    public @Nullable Supplier<@Nullable Container> getter = this::refresh;
+    private @Nullable Supplier<@Nullable Container> foreign;
 
     public InventoryCache(
         ServerLevel world,
@@ -41,23 +47,9 @@ public class InventoryCache implements Supplier<@Nullable Container> {
     @Override
     @Nullable
     public Container get() {
-        if (cached) {
-            return inventory;
-        }
-        return inventory = getter.get();
-    }
-
-    public void invalidate() {
-        cached = false;
-        getter = this::refresh;
-    }
-
-    @Nullable
-    private Container refresh() {
-        cached = true;
         BlockState state = world.getBlockState(pos);
         Block block = state.getBlock();
-        BlockEntity blockEntity = world.getBlockEntity(pos);
+        BlockEntity blockEntity = state.hasBlockEntity() ? world.getBlockEntity(pos) : null;
         if (blockEntity != null && filter != null && !filter.test(blockEntity, direction)) {
             return null;
         }
@@ -73,11 +65,9 @@ public class InventoryCache implements Supplier<@Nullable Container> {
             }
             return container;
         }
-        getter = AllTransfer.getCacheInventory(world, pos, direction, filter);
-        if (getter == null) {
-            return null;
+        if (foreign == null) {
+            foreign = AllTransfer.getCacheInventory(world, pos, direction, filter);
         }
-        cached = false;
-        return getter.get();
+        return foreign == null ? null : foreign.get();
     }
 }

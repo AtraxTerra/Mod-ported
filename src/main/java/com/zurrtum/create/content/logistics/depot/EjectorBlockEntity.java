@@ -161,7 +161,7 @@ public class EjectorBlockEntity extends KineticBlockEntity {
                 continue;
             }
 
-            entity.setPos(worldPosition.getX() + 0.5f, worldPosition.getY() + 1, worldPosition.getZ() + 0.5f);
+            entity.setPos(worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5);
             launcher.applyMotion(entity, facing);
 
             if (!isPlayerEntity) {

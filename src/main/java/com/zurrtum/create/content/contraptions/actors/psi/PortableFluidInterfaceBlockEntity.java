@@ -87,6 +87,16 @@ public class PortableFluidInterfaceBlockEntity extends PortableStorageInterfaceB
         }
 
         @Override
+        public int getMaxAmount(int slot, FluidStack stack) {
+            return wrapped.getMaxAmount(slot, stack);
+        }
+
+        @Override
+        public FluidStack onExtract(FluidStack stack) {
+            return wrapped.onExtract(stack);
+        }
+
+        @Override
         public FluidStack getStack(int slot) {
             return wrapped.getStack(slot);
         }

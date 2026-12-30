@@ -280,9 +280,8 @@ public class DeployerHandler {
             if (BlockHelper.extinguishFire(level, serverPlayer, clickedPos, face)) {
                 return;
             }
-            //TODO
-            //            if (event.getUseBlock() != TriState.FALSE)
-            //                clickedState.attack(level, clickedPos, player);
+            // Note blocks ring, dragon eggs jump: missing from Create Fly.
+            clickedState.attack(level, clickedPos, serverPlayer);
             if (stack.isEmpty()) {
                 return;
             }
@@ -326,11 +325,9 @@ public class DeployerHandler {
         //        }
 
         // Item has custom active use
-        //        if (useItem != TriState.FALSE) {
-        //            ActionResult actionresult = stack.onItemUseFirst(itemusecontext);
-        //            if (actionresult != ActionResult.PASS)
-        //                return;
-        //        }
+        if (stack.onItemUseFirst(itemusecontext) != InteractionResult.PASS) {
+            return;
+        }
 
         boolean holdingSomething = !serverPlayer.getMainHandItem().isEmpty();
         boolean flag1 = !(serverPlayer.isShiftKeyDown() && holdingSomething) || !serverPlayer.getMainHandItem()
@@ -440,7 +437,7 @@ public class DeployerHandler {
         ItemStack prevHeldItem = serverPlayer.getMainHandItem();
         ItemStack heldItem = prevHeldItem.copy();
 
-        boolean canHarvest = serverPlayer.hasCorrectToolForDrops(blockstate) && serverPlayer.mayBuild();
+        boolean canHarvest = blockstate.canHarvestBlock(world, pos, serverPlayer) && serverPlayer.mayBuild();
         prevHeldItem.mineBlock(world, blockstate, pos, player.cast());
 
         BlockPos posUp = pos.above();

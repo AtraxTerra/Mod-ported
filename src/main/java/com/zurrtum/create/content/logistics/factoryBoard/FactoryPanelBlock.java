@@ -1,5 +1,7 @@
 package com.zurrtum.create.content.logistics.factoryBoard;
 
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import com.mojang.serialization.MapCodec;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllItems;
@@ -140,11 +142,9 @@ public class FactoryPanelBlock extends FaceAttachedHorizontalDirectionalBlock im
                     return InteractionResult.SUCCESS;
                 }
 
-                //TODO
-                //                BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(world, pos, world.getBlockState(pos), player);
-                //                NeoForge.EVENT_BUS.post(event);
-                //                if (event.isCanceled())
-                //                    return ActionResult.SUCCESS;
+                if (NeoForge.EVENT_BUS.post(new BreakBlockEvent(world, pos, state, player)).isCanceled()) {
+                    return InteractionResult.SUCCESS;
+                }
 
                 if (!be.removePanel(slot)) {
                     return InteractionResult.SUCCESS;

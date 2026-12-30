@@ -1,12 +1,7 @@
 package com.zurrtum.create.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
 import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
 import com.zurrtum.create.foundation.blockEntity.SyncedBlockEntity;
-import com.zurrtum.create.foundation.fluid.FluidHelper;
-import com.zurrtum.create.foundation.item.ItemHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -28,34 +23,6 @@ public abstract class LevelChunkMixin {
 
     @Shadow
     public abstract Map<BlockPos, BlockEntity> getBlockEntities();
-
-    @Inject(method = "setBlockEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/LevelChunk;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))
-    private void setBlockEntity(BlockEntity blockEntity, CallbackInfo info, @Local BlockPos pos) {
-        if (getLevel() instanceof ServerLevel) {
-            ItemHelper.invalidateInventoryCache(pos);
-            FluidHelper.invalidateInventoryCache(pos);
-        }
-    }
-
-    @WrapOperation(method = "getBlockEntity(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/chunk/LevelChunk$EntityCreationType;)Lnet/minecraft/world/level/block/entity/BlockEntity;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/entity/BlockEntity;isRemoved()Z"))
-    private boolean onRemoveBlockEntity(
-        BlockEntity instance,
-        Operation<Boolean> original,
-        @Local(argsOnly = true) BlockPos pos
-    ) {
-        if (original.call(instance)) {
-            ItemHelper.invalidateInventoryCache(pos);
-            FluidHelper.invalidateInventoryCache(pos);
-            return true;
-        }
-        return false;
-    }
-
-    @Inject(method = "removeBlockEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/chunk/LevelChunk;removeGameEventListener(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/server/level/ServerLevel;)V"))
-    private void onRemoveBlockEntity(BlockPos pos, CallbackInfo ci) {
-        ItemHelper.invalidateInventoryCache(pos);
-        FluidHelper.invalidateInventoryCache(pos);
-    }
 
     // Port note: NeoForge patches this call to blockEntity.handleUpdateTag(input), and
     // SyncedBlockEntity.handleUpdateTag(ValueInput) has exactly that signature -- so on NeoForge

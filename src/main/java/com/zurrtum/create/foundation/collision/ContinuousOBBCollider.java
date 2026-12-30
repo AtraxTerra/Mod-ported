@@ -282,7 +282,8 @@ public class ContinuousOBBCollider {
                 return true;
             }
 
-            double sTL = signum(TL);
+            // Unlike signum, 1 when TL is 0: centres on the same axis collide too
+            double sTL = Math.copySign(1.0, TL);
             double separation = sTL * abs(diff);
 
             if (!discreteCollision) {
@@ -299,7 +300,7 @@ public class ContinuousOBBCollider {
                 earliestCollisionExitTime = Math.min(exitTime, earliestCollisionExitTime);
             }
 
-            if (axisOfObjA && distance != 0 && -diff <= abs(normalSeparation)) {
+            if (axisOfObjA && -diff <= abs(normalSeparation)) {
                 normalAxis = axis;
                 normalSeparation = separation;
             }
@@ -328,10 +329,10 @@ public class ContinuousOBBCollider {
                 }
             }
 
-            if (distance != 0 && -diff <= abs(this.separation)) {
+            if (-diff <= abs(this.separation)) {
                 this.axis = axis;
                 this.separation = separation;
-                double scale = signum(TL) * (axisOfObjA ? -rA : -rB) - signum(separation) * 0.125;
+                double scale = sTL * (axisOfObjA ? -rA : -rB) - signum(separation) * 0.125;
 
                 collisionX = axis.x * scale;
                 collisionY = axis.y * scale;

@@ -1,5 +1,7 @@
 package com.zurrtum.create.content.equipment.wrench;
 
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import com.zurrtum.create.AllSoundEvents;
 import com.zurrtum.create.catnip.math.VoxelShaper;
 import com.zurrtum.create.content.kinetics.base.*;
@@ -56,13 +58,9 @@ public interface IWrenchable {
             return InteractionResult.SUCCESS;
         }
 
-        BlockEntity be = world.getBlockEntity(pos);
-        //TODO
-        //        boolean shouldBreak = PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(world, player, pos, state, be);
-        //        if (!shouldBreak) {
-        //            PlayerBlockBreakEvents.CANCELED.invoker().onBlockBreakCanceled(world, player, pos, state, be);
-        //            return ActionResult.SUCCESS;
-        //        }
+        if (player != null && NeoForge.EVENT_BUS.post(new BreakBlockEvent(world, pos, state, player)).isCanceled()) {
+            return InteractionResult.SUCCESS;
+        }
 
         if (player != null && !player.isCreative()) {
             Block.getDrops(state, serverLevel, pos, world.getBlockEntity(pos), player, context.getItemInHand())
@@ -74,7 +72,6 @@ public interface IWrenchable {
         state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true);
         world.destroyBlock(pos, false);
         playRemoveSound(world, pos);
-        //        PlayerBlockBreakEvents.AFTER.invoker().afterBlockBreak(world, player, pos, state, be);
         return InteractionResult.SUCCESS;
     }
 

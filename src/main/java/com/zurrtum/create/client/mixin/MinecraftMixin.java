@@ -1,5 +1,8 @@
 package com.zurrtum.create.client.mixin;
 
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import com.zurrtum.create.content.logistics.box.PackageEntity;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -118,6 +121,22 @@ public abstract class MinecraftMixin {
 
     @Shadow
     private int rightClickDelay;
+    @Shadow
+    protected int missTime;
+    @Shadow
+    @Nullable
+    public HitResult hitResult;
+
+    /**
+     * Minecraft waits after a click which hits a block or nothing, not after one on an entity: in creative mode, the block
+     * behind a package broke with it. Missing from Create Fly.
+     */
+    @Inject(method = "startAttack()Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;attack(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/Entity;)V"))
+    private void create$waitAfterPackage(CallbackInfoReturnable<Boolean> cir) {
+        if (hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof PackageEntity) {
+            missTime = 10;
+        }
+    }
 
     @Inject(method = "pick(F)V", at = @At("TAIL"))
     private void bigShapePick(CallbackInfo ci) {
@@ -295,6 +314,7 @@ public abstract class MinecraftMixin {
     @Inject(method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;ZZ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/GameNarrator;clear()V"))
     private void onLeave(Screen screen, boolean keepResourcePacks, boolean stopSound, CallbackInfo ci) {
         Create.RAILWAYS.cleanUp();
+        CameraDistanceModifier.reset();
     }
 
     @Inject(method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;ZZ)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;onDisconnected()V"))

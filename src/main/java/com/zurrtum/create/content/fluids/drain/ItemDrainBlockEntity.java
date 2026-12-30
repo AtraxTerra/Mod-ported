@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.fluids.drain;
 
+import net.minecraft.world.Clearable;
 import com.zurrtum.create.AllAdvancements;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
@@ -31,7 +32,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-public class ItemDrainBlockEntity extends SmartBlockEntity {
+public class ItemDrainBlockEntity extends SmartBlockEntity implements Clearable {
 
     public static final int FILLING_TIME = 20;
 
@@ -319,5 +320,10 @@ public class ItemDrainBlockEntity extends SmartBlockEntity {
             }
             return super.getAvailableSlots(side);
         }
+    }
+
+    @Override
+    public void clearContent() {
+        heldItem = null;
     }
 }

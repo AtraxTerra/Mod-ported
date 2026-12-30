@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.logistics.item.filter.attribute.attributes;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.zurrtum.create.AllItemAttributeTypes;
 import com.zurrtum.create.content.logistics.item.filter.attribute.ItemAttribute;
@@ -18,7 +19,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public record InTagAttribute(TagKey<Item> tag) implements ItemAttribute {
-    public static final MapCodec<InTagAttribute> CODEC = TagKey.hashedCodec(Registries.ITEM)
+    public static final MapCodec<InTagAttribute> CODEC = Codec.withAlternative(TagKey.hashedCodec(Registries.ITEM), TagKey.codec(Registries.ITEM))
         .xmap(InTagAttribute::new, InTagAttribute::tag).fieldOf("value");
 
     public static final StreamCodec<ByteBuf, InTagAttribute> PACKET_CODEC = TagKey.streamCodec(Registries.ITEM)

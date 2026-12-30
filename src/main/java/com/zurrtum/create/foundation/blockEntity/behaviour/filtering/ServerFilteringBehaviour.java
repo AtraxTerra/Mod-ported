@@ -165,7 +165,11 @@ public class ServerFilteringBehaviour extends BlockEntityBehaviour<SmartBlockEnt
     @Override
     public ItemRequirement getRequiredItems() {
         if (filter.isFilterItem()) {
-            return new ItemRequirement(ItemRequirement.ItemUseType.CONSUME, getFilter());
+            return new ItemRequirement(new ItemRequirement.PartialStrictNbtStackRequirement(
+                getFilter(),
+                ItemRequirement.ItemUseType.CONSUME,
+                ((FilterItem) getFilter().getItem()).getComponentTypes()
+            ));
         }
 
         return ItemRequirement.NONE;

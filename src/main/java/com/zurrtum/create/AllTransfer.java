@@ -174,7 +174,8 @@ public class AllTransfer {
     }
 
     public static boolean hasFluidInventory(ItemStack stack) {
-        if (DISABLE) {
+        // ItemAccess refuses an empty stack: the last bucket of a stack, once a spout filled it, stopped the server
+        if (DISABLE || stack.isEmpty()) {
             return false;
         }
         // An ItemAccess replaces Fabric's ContainerItemContext: it describes the stack being
@@ -185,7 +186,7 @@ public class AllTransfer {
 
     @Nullable
     public static FluidItemInventory getFluidInventory(ItemStack stack) {
-        if (DISABLE) {
+        if (DISABLE || stack.isEmpty()) {
             return null;
         }
         ItemAccess access = ItemAccess.forStack(stack);

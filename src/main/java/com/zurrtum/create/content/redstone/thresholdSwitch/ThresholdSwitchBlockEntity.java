@@ -1,5 +1,7 @@
 package com.zurrtum.create.content.redstone.thresholdSwitch;
 
+import com.zurrtum.create.infrastructure.transfer.InventoryWrapper;
+import net.minecraft.world.item.Item;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.catnip.math.BlockFace;
@@ -49,9 +51,6 @@ public class ThresholdSwitchBlockEntity extends SmartBlockEntity implements Clea
     private InvManipulationBehaviour observedInventory;
     private TankManipulationBehaviour observedTank;
     private VersionedInventoryTrackerBehaviour invVersionTracker;
-
-    //TODO
-    //    private static final List<ThresholdSwitchCompat> COMPAT = List.of(new FunctionalStorage(), new SophisticatedStorage(), new StorageDrawers());
 
     public ThresholdSwitchBlockEntity(BlockPos pos, BlockState state) {
         super(AllBlockEntityTypes.THRESHOLD_SWITCH, pos, state);
@@ -153,7 +152,7 @@ public class ThresholdSwitchBlockEntity extends SmartBlockEntity implements Clea
                     invVersionTracker.awaitNewVersion(inv);
                     for (int slot = 0, size = inv.getContainerSize(); slot < size; slot++) {
                         ItemStack stackInSlot = inv.getItem(slot);
-                        int space = stackInSlot.isEmpty() ? 64 : inv.getMaxStackSize(stackInSlot);
+                        int space = getSpaceInSlot(inv, slot, stackInSlot);
                         if (space == 0) {
                             continue;
                         }
@@ -339,5 +338,12 @@ public class ThresholdSwitchBlockEntity extends SmartBlockEntity implements Clea
         }
         this.inverted = inverted;
         updatePowerAfterDelay();
+    }
+
+    private static int getSpaceInSlot(Container inv, int slot, ItemStack stack) {
+        int space = inv instanceof InventoryWrapper<?, ?> wrapper ? wrapper.getSlotCapacity(slot) :
+            stack.isEmpty() ? inv.getMaxStackSize() : inv.getMaxStackSize(stack);
+        // An empty slot counts as a stack of ordinary items, as in an ordinary chest
+        return stack.isEmpty() && space <= Item.ABSOLUTE_MAX_STACK_SIZE ? Math.min(space, Item.DEFAULT_MAX_STACK_SIZE) : space;
     }
 }

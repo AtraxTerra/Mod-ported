@@ -1,5 +1,10 @@
 package com.zurrtum.create.mixin;
 
+import net.minecraft.world.entity.Pose;
+import com.zurrtum.create.infrastructure.config.AllConfigs;
+import com.zurrtum.create.content.equipment.armor.CardboardArmorHandler;
+import com.zurrtum.create.content.contraptions.AbstractContraptionEntity;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -32,6 +37,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin {
+    /** A seat on a contraption does not pick up the items lying all along it. Missing from Create Fly. */
+    @ModifyExpressionValue(method = "aiStep()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isPassenger()Z", ordinal = 1))
+    private boolean create$pickUpFromSeat(boolean passenger) {
+        return passenger && !(((Player) (Object) this).getVehicle() instanceof AbstractContraptionEntity && !AllConfigs.server().kinetics.syncPlayerPickupHitboxWithContraptionHitbox.get());
+    }
+
+    @ModifyExpressionValue(method = "canPlayerFitWithinBlocksAndEntitiesWhen(Lnet/minecraft/world/entity/Pose;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;noCollision(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Z"))
+    private boolean create$hidingAsBoxIsNotSwimming(boolean original, @Local(argsOnly = true) Pose pose) {
+        return original || pose == Pose.CROUCHING && CardboardArmorHandler.testForStealth((Player) (Object) this);
+    }
+
     @Inject(method = "interactOn(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/InteractionResult;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getItemInHand(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack;", ordinal = 0), cancellable = true)
     private void interact(
         Entity entity,

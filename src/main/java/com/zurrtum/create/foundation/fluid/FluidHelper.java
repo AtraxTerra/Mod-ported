@@ -1,5 +1,6 @@
 package com.zurrtum.create.foundation.fluid;
 
+import net.neoforged.neoforge.common.SoundActions;
 import com.zurrtum.create.AllFluidItemInventory;
 import com.zurrtum.create.AllTransfer;
 import com.zurrtum.create.catnip.data.Pair;
@@ -11,7 +12,6 @@ import com.zurrtum.create.infrastructure.fluids.FluidInventory;
 import com.zurrtum.create.infrastructure.fluids.FluidInventoryProvider;
 import com.zurrtum.create.infrastructure.fluids.FluidItemInventory;
 import com.zurrtum.create.infrastructure.fluids.FluidStack;
-import it.unimi.dsi.fastutil.objects.Object2ReferenceOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -36,8 +36,6 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 public class FluidHelper {
-    private static final Map<BlockPos, FluidInventoryCache> INV_CACHE = new Object2ReferenceOpenHashMap<>();
-
     public enum FluidExchange {
         ITEM_TO_TANK, TANK_TO_ITEM
     }
@@ -72,8 +70,7 @@ public class FluidHelper {
     }
 
     public static SoundEvent getFillSound(FluidStack fluid) {
-        //TODO
-        SoundEvent soundevent = null;//fluid.getFluid().getFluidType().getSound(fluid, SoundActions.BUCKET_FILL);
+        SoundEvent soundevent = fluid.getFluid().getFluidType().getSound(SoundActions.BUCKET_FILL);
         if (soundevent == null) {
             soundevent = isTag(fluid, FluidTags.LAVA) ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL;
         }
@@ -81,8 +78,7 @@ public class FluidHelper {
     }
 
     public static SoundEvent getEmptySound(FluidStack fluid) {
-        //TODO
-        SoundEvent soundevent = null;//fluid.getFluid().getFluidType().getSound(fluid, SoundActions.BUCKET_EMPTY);
+        SoundEvent soundevent = fluid.getFluid().getFluidType().getSound(SoundActions.BUCKET_EMPTY);
         if (soundevent == null) {
             soundevent = isTag(fluid, FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
         }
@@ -230,7 +226,7 @@ public class FluidHelper {
             if (fluid.isEmpty()) {
                 continue;
             }
-            int requiredAmountForItem = GenericItemFilling.getRequiredAmountForItem(world, heldItem, fluid.copy());
+            int requiredAmountForItem = GenericItemFilling.getRequiredAmountForItem(world, heldItem.copyWithCount(1), fluid.copy());
             if (requiredAmountForItem == -1) {
                 continue;
             }
@@ -266,15 +262,6 @@ public class FluidHelper {
         BlockPos pos,
         Direction direction
     ) {
-        FluidInventoryCache cache = new FluidInventoryCache(world, pos, direction);
-        INV_CACHE.put(pos, cache);
-        return cache;
-    }
-
-    public static void invalidateInventoryCache(BlockPos pos) {
-        FluidInventoryCache cache = INV_CACHE.get(pos);
-        if (cache != null) {
-            cache.invalidate();
-        }
+        return new FluidInventoryCache(world, pos, direction);
     }
 }

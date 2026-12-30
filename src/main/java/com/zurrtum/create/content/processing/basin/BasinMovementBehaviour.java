@@ -51,7 +51,7 @@ public class BasinMovementBehaviour extends MovementBehaviour {
         if (inventory == null) {
             return;
         }
-        Vec3 velocity = facingVec.scale(0.5);
+        Vec3 velocity = facingVec.scale(0.05);
         Level world = context.world;
         for (ItemStack stack : inventory) {
             ItemEntity item = new ItemEntity(world, context.position.x, context.position.y, context.position.z, stack);

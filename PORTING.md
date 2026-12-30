@@ -431,10 +431,53 @@ ticked, hurt, saved and read again. In Create Fly:
   `create:potato_projectile/type` were never found. They are in `data/create/create/potato_projectile/type` now, as in
   the official mod, and the folder of Fabric is read too (`ResourceManagerRegistryLoadTaskMixin`), for the paint
   pitchers of Steam 'n' Rails.
+- **A toolbox duplicated items**: to complete a stack from several slots of a compartment, `takeFromCompartment` counted the
+  second and third slots without emptying them. Clicking its hidden slots looked past the last one, too.
 - **Trains burned what their vaults carry**, portable interfaces filled the dispensers of a contraption, and the
   controls of a train stayed closed: the same for the tags of Create's own registries, now in `tags/create/…`.
 - **`Train.disassemble` without a player** threw at its last line, after the train was already gone:
   a computer of CC: Tweaked disassembles a train without anybody. It asks the level for the server.
+
+---
+
+## 1k. What Create's own game tests found (build 5)
+
+The 67 scenes of the official mod's `gametest` suite (MIT code, run from its repository, not copied here) and
+random insert/extract/count tests over every container and tank of a pack. 37 scenes passed at first, 66 do now;
+the last, `fluids/thresholdSwitch`, stores its thresholds in millibuckets where this build counts droplets.
+
+**Items and fluids made or lost**
+
+- `CombinedInvWrapper.preciseExtract`, `ContainerMixin.preciseInsert(List)` and `extract(List)` duplicated or lost items
+  of a request spread over several slots; container limits below 64 were ignored.
+- The tanks behind a smart observer or a combined wrapper counted emptied tanks, and lost their capacity mark: endless
+  fluid. `FluidInventory`, `SidedFluidInventory` and `CombinedTankWrapper` count and mark like the item side.
+- The caches of neighbouring inventories were shared by position and outlived their block: two machines on one chest went
+  on filling a chest broken since. `InventoryCache` and `FluidInventoryCache` look Create's and the game's blocks up each
+  time, and keep NeoForge's capability cache for the others, as the official mod does.
+- A chute under a belt took nothing. A deployer could not be saved once it had an owner.
+
+**Crashes**: a spout which filled the last bucket of a stack on a belt; `fluidHandler(EMPTY)`, which NeoForge refuses.
+
+**Old data**: schematics and structures of the official mod (1.20–1.21) keep their items, fluids, glue, display links and
+nixie texts: `StructureTemplateLegacyDataMixin`, `platform/LegacyBlockEntityData`, `platform/LegacyEntityData`.
+
+**Redstone wire** did not turn towards links, nixie tubes, observers and diodes: `RedStoneWireBlockMixin` answers
+`shouldConnectTo`, which NeoForge no longer calls. `RedStoneConnectBlock` answers NeoForge's `canConnectRedstone` as well.
+(A list of every injection of a mod into a method without callers left found no other.)
+
+**Experience** of ores and spawners broken by drills was lost: NeoForge gives it through `BlockDropsEvent`.
+
+**Missing from Create Fly**, now there: water running along water wheels, eggs and water bottles thrown at blaze burners,
+putting an item in a hatch while sneaking, reaching a passenger of the same contraption, the pickup and attack boxes of
+passengers, bees which leave deployers alone, deployers punching note blocks and using tools with a first use, no enchantment a
+backtank cannot take from the smithing table, mobs avoiding tracks, belts and seats, cardboard which burns, the wait after punching a package.
+
+**Fixed in the official mod after 6.0.9**, and now here (its numbers): #9621, #9808, #9891, #9294, #10151, #10026, #10141,
+#10351, #10395, #10400, #10426, #10456, #10471, #10696, #10740, #10741, #10742, #10843, #10844, #8734, #8160, #8535.
+Schematics cannot print a filter or a clipboard with components of their choice any more.
+
+A basin turned over by a bearing threw its items ten times too far (0.5 for 0.05).
 
 ---
 

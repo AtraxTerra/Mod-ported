@@ -1,5 +1,8 @@
 package com.zurrtum.create.foundation.utility;
 
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import com.zurrtum.create.AllBlockTags;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.api.schematic.nbt.PartialSafeNBT;
@@ -325,28 +328,29 @@ public class BlockHelper {
         BlockEntity blockEntity = state.hasBlockEntity() ? world.getBlockEntity(pos) : null;
 
         if (player != null) {
-            //TODO
-            //            BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(world, pos, state, player);
-            //            NeoForge.EVENT_BUS.post(event);
-            //            if (event.isCanceled())
-            //                return;
+            if (NeoForge.EVENT_BUS.post(new BreakBlockEvent(world, pos, state, player)).isCanceled()) {
+                return;
+            }
 
             usedTool.mineBlock(world, state, pos, player);
             player.awardStat(Stats.BLOCK_MINED.get(state.getBlock()));
         }
 
-        //TODO check restoringBlockSnapshots
         if (world instanceof ServerLevel serverLevel && serverLevel.getGameRules()
             .get(GameRules.BLOCK_DROPS) && (player == null || !player.isCreative())) {
             List<ItemStack> drops = Block.getDrops(state, serverLevel, pos, blockEntity, player, usedTool);
-            if (player != null) {
-                //TODO
-                //                BlockDropsEvent event = new BlockDropsEvent(serverLevel, pos, state, blockEntity, List.of(), player, usedTool);
-                //                NeoForge.EVENT_BUS.post(event);
-                //                if (!event.isCanceled()) {
-                //                    if (event.getDroppedExperience() > 0)
-                //                        state.getBlock().popExperience(serverLevel, pos, event.getDroppedExperience());
-                //                }
+            // NeoForge gives the experience of ores and spawners here: its spawnAfterBreak no longer does.
+            BlockDropsEvent event = new BlockDropsEvent(
+                serverLevel,
+                pos,
+                state,
+                blockEntity,
+                new ArrayList<>(),
+                player,
+                usedTool
+            );
+            if (!NeoForge.EVENT_BUS.post(event).isCanceled() && event.getDroppedExperience() > 0) {
+                state.getBlock().popExperience(serverLevel, pos, event.getDroppedExperience());
             }
             for (ItemStack itemStack : drops) {
                 droppedItemCallback.accept(itemStack);
