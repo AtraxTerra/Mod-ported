@@ -26,6 +26,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
@@ -254,6 +255,11 @@ public class TrackBlockEntity extends SmartBlockEntity implements TransformableB
                 view.read("BoundDimension", Level.RESOURCE_KEY_CODEC)
                     .orElseThrow(), pos
             ));
+    }
+
+    @Override
+    public AABB getRenderBoundingBox() {
+        return AABB.INFINITE;
     }
 
     @Override

@@ -518,6 +518,10 @@ client was refused (`ResourceManagerRegistryLoadTaskMixin`).
 - the Ponder scene of the crushing wheels stopped the client: `CrushingWheelControllerBlockEntity.findRecipe` took any level for the
   server's.
 
+**What is taller than its block** (tanks, belts, ropes, arms, lasers, flames) vanished as soon as its first block left the screen, on the
+vehicles of Aeronautics with Sodium, everywhere without it. NeoForge asks each renderer for the box it fills, one block by default, and Fabric
+has no such question: `BlockEntityRendererExtensionMixin` answers with the box the block entities already know.
+
 ---
 
 ## 2. What changed

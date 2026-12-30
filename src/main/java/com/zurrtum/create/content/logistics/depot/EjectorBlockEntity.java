@@ -94,6 +94,11 @@ public class EjectorBlockEntity extends KineticBlockEntity {
     }
 
     @Override
+    public AABB getRenderBoundingBox() {
+        return AABB.INFINITE;
+    }
+
+    @Override
     public void addBehaviours(List<BlockEntityBehaviour<?>> behaviours) {
         super.addBehaviours(behaviours);
         behaviours.add(depotBehaviour = new DepotBehaviour(this));

@@ -965,14 +965,13 @@ public class StationBlockEntity extends SmartBlockEntity implements Transformabl
         sendData();
     }
 
-    //TODO
-    //    @Override
-    //    @OnlyIn(Dist.CLIENT)
-    //    public AABB getRenderBoundingBox() {
-    //        if (isAssembling())
-    //            return AABB.INFINITE;
-    //        return super.getRenderBoundingBox();
-    //    }
+    @Override
+    public AABB getRenderBoundingBox() {
+        if (isAssembling()) {
+            return AABB.INFINITE;
+        }
+        return super.getRenderBoundingBox();
+    }
 
     @Override
     protected AABB createRenderBoundingBox() {

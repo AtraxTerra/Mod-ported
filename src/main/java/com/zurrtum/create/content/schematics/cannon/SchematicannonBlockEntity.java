@@ -46,6 +46,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.piston.PistonHeadBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -908,11 +909,10 @@ public class SchematicannonBlockEntity extends SmartBlockEntity implements MenuP
         findInventories();
     }
 
-    //TODO
-    //    @Override
-    //    public AABB getRenderBoundingBox() {
-    //        return AABB.INFINITE;
-    //    }
+    @Override
+    public AABB getRenderBoundingBox() {
+        return AABB.INFINITE;
+    }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter componentInput) {

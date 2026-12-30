@@ -11,6 +11,7 @@
     "BlockDestructionProgressMixin",
     "BlockEntityMixin",
     "BlockEntityRenderDispatcherMixin",
+    "BlockEntityRendererExtensionMixin",
     "BlockEntityTypeMixin",
     "BlockStateModelLoaderMixin",
     "CameraMixin",
