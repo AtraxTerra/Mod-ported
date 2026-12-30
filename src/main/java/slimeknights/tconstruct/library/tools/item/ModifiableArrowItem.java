@@ -78,7 +78,8 @@ public class ModifiableArrowItem extends ArrowItem implements IModifiableDisplay
     return createArrow(level, stack, shooter, null);
   }
 
-  public boolean isInfinite(ItemStack stack, ItemStack bow, Player player) {
+  @Override
+  public boolean isInfinite(ItemStack stack, ItemStack bow, LivingEntity shooter) {
     return false;
   }
 

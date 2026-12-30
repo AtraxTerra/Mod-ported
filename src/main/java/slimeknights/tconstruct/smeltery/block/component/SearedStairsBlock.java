@@ -39,12 +39,6 @@ public class SearedStairsBlock extends StairBlock implements EntityBlock {
   }
 
 
-  @Deprecated
-  public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
-    if (state.getBlock() != newState.getBlock()) {
-      SmelteryComponentBlockEntity.notifyMasterOfChangeFromNeighbors(world, pos, newState);
-    }
-  }
   @Override
   public void setPlacedBy(Level world, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
     SmelteryComponentBlockEntity.updateNeighbors(world, pos, state);

@@ -17,7 +17,8 @@ public class SoulGlassBlock extends TransparentBlock {
     return Shapes.block();
   }
 
-  public boolean isPathfindable(BlockState pState, BlockGetter pLevel, BlockPos pPos, PathComputationType pType) {
+  @Override
+  protected boolean isPathfindable(BlockState pState, PathComputationType pType) {
     return false;
   }
 }

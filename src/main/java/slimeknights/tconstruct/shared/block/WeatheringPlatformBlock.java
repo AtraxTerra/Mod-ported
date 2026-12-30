@@ -86,8 +86,8 @@ public class WeatheringPlatformBlock extends PlatformBlock implements Weathering
     return null;
   }
 
-  protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-    ItemStack stack = player.getItemInHand(hand);
+  @Override
+  protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
     if (stack.getItem() == Items.HONEYCOMB) {
       if (player instanceof ServerPlayer serverPlayer) {
         CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, pos, stack);
@@ -97,8 +97,8 @@ public class WeatheringPlatformBlock extends PlatformBlock implements Weathering
       }
       level.setBlock(pos, TinkerCommons.waxedCopperPlatform.get(age).withPropertiesOf(state), 11);
       level.levelEvent(player, LevelEvent.PARTICLES_AND_SOUND_WAX_ON, pos, 0);
-      return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS;
+      return InteractionResult.SUCCESS;
     }
-    return InteractionResult.PASS;
+    return super.useItemOn(stack, state, level, pos, player, hand, hit);
   }
 }

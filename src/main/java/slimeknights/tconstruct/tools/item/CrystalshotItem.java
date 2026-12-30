@@ -66,8 +66,9 @@ public class CrystalshotItem extends ArrowItem {
     return createArrow(pLevel, pStack, pShooter, null);
   }
 
-  public boolean isInfinite(ItemStack stack, ItemStack bow, Player player) {
-    return EnchantmentHelper.getItemEnchantmentLevel(player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.INFINITY), bow) > 0;
+  @Override
+  public boolean isInfinite(ItemStack stack, ItemStack bow, LivingEntity shooter) {
+    return EnchantmentHelper.getItemEnchantmentLevel(shooter.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.INFINITY), bow) > 0;
   }
 
   /** Creates a crystal shot with the given variant */

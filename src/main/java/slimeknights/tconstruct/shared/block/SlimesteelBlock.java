@@ -1,14 +1,13 @@
 package slimeknights.tconstruct.shared.block;
 
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.phys.Vec3;
 
 public class SlimesteelBlock extends Block {
   public SlimesteelBlock(Properties properties) {
@@ -32,18 +31,17 @@ public class SlimesteelBlock extends Block {
     }
   }
 
-  public void updateEntityAfterFallOn(BlockGetter worldIn, Entity entity) {
-    if (entity.isSuppressingBounce()) {
-    } else {
-      Vec3 vector3d = entity.getDeltaMovement();
-      if (vector3d.y < 0) {
-        double d0 = entity instanceof LivingEntity ? 0.75 : 0.6;
-        entity.setDeltaMovement(vector3d.x, -vector3d.y * d0, vector3d.z);
-      }
+  /** Living entities bounce back at three quarters of their speed, dropped items a little less; sneaking stops the bounce. */
+  @Override
+  public float getBounceRestitution(Level level, BlockPos pos, BlockState state, Entity entity) {
+    if (entity.isSuppressingBounce() || !(entity instanceof LivingEntity) && !(entity instanceof ItemEntity)) {
+      return super.getBounceRestitution(level, pos, state, entity);
     }
+    return entity instanceof LivingEntity ? 0.75f : 0.6f;
   }
 
-  public boolean isPathfindable(BlockState state, BlockGetter worldIn, BlockPos pos, PathComputationType type) {
+  @Override
+  protected boolean isPathfindable(BlockState state, PathComputationType type) {
     return false;
   }
 }

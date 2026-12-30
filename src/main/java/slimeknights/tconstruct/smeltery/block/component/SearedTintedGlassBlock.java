@@ -1,7 +1,5 @@
 package slimeknights.tconstruct.smeltery.block.component;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class SearedTintedGlassBlock extends SearedGlassBlock {
@@ -14,7 +12,8 @@ public class SearedTintedGlassBlock extends SearedGlassBlock {
     return false;
   }
 
-  public int getLightBlock(BlockState state, BlockGetter world, BlockPos pos) {
+  @Override
+  protected int getLightDampening(BlockState state) {
     return 15;
   }
 }

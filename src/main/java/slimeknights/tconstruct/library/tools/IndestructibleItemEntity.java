@@ -1,8 +1,6 @@
 package slimeknights.tconstruct.library.tools;
 
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -24,6 +22,8 @@ public class IndestructibleItemEntity extends ItemEntity {
     // using setUnlimitedLifetime() makes the item no longer spin, dumb design
     // since age is a short, this value should never be reachable so the item will never despawn
     this.lifespan = Integer.MAX_VALUE;
+    // prevent any damage besides out of world
+    this.setInvulnerable(true);
   }
 
   public IndestructibleItemEntity(Level worldIn, double x, double y, double z, ItemStack stack) {
@@ -45,11 +45,6 @@ public class IndestructibleItemEntity extends ItemEntity {
   public boolean fireImmune() {
     return true;
   }
-  public boolean isInvulnerableTo(DamageSource pSource) {
-    // prevent any damage besides out of world
-    return !pSource.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
-  }
-
   /** Checks if the given stack has a custom entity */
   public static boolean hasCustomEntity(ItemStack stack) {
     return ModifierUtil.checkVolatileFlag(stack, INDESTRUCTIBLE_ENTITY);

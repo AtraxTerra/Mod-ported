@@ -133,7 +133,8 @@ public class ModifiableItem extends Item implements IModifiableDisplay {
   public boolean isEnchantable(ItemStack stack) {
     return false;
   }
-  public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
+  @Override
+  public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
     return false;
   }
   public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
@@ -194,7 +195,8 @@ public class ModifiableItem extends Item implements IModifiableDisplay {
 
 
   /* Damage/Durability */
-  public boolean isRepairable(ItemStack stack) {
+  @Override
+  public boolean isCombineRepairable(ItemStack stack) {
     // handle in the tinker station
     return false;
   }

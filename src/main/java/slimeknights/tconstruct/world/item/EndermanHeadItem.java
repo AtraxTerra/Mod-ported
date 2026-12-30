@@ -1,7 +1,8 @@
 package slimeknights.tconstruct.world.item;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.core.Direction;
-import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.StandingAndWallBlockItem;
@@ -13,7 +14,8 @@ public class EndermanHeadItem extends StandingAndWallBlockItem {
     super(pBlock, pWallBlock, pAttachmentDirection, pProperties);
   }
 
-  public boolean isEnderMask(ItemStack stack, Player player, EnderMan endermanEntity) {
+  @Override
+  public boolean isGazeDisguise(ItemStack stack, Player player, @Nullable LivingEntity entity) {
     return true;
   }
 }
