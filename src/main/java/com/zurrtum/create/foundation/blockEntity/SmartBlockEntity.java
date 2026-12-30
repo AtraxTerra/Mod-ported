@@ -277,7 +277,11 @@ public abstract class SmartBlockEntity extends CachedRenderBBBlockEntity impleme
 
     @SuppressWarnings("deprecation")
     public void refreshBlockState() {
-        setBlockState(getLevel().getBlockState(getBlockPos()));
+        // 26.2 checks the state: on a client whose chunk is already gone (a teleport), it is void air and would crash the game
+        BlockState state = getLevel().getBlockState(getBlockPos());
+        if (isValidBlockState(state)) {
+            setBlockState(state);
+        }
     }
 
     public void addAdvancementBehaviour(ServerPlayer player) {

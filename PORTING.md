@@ -522,6 +522,15 @@ client was refused (`ResourceManagerRegistryLoadTaskMixin`).
 vehicles of Aeronautics with Sodium, everywhere without it. NeoForge asks each renderer for the box it fills, one block by default, and Fabric
 has no such question: `BlockEntityRendererExtensionMixin` answers with the box the block entities already know.
 
+## 1l. Build 6: a contraption with a nearly full chest, and a teleport
+
+- **Items made out of nothing.** `MovementBehaviour.collectOrDropItem` put what it could in the storage of the contraption, then dropped
+  the whole stack instead of what was left of it (`stack.setCount(count)` for `count - insert`): a drill, a saw or a harvester with room for
+  2 of 4 items stored 2 and dropped 4.
+- **A client which closed on a teleport**: « Invalid block entity create:chute ... state at ». 26.2 checks the state given to a block
+  entity (`BlockEntity.setBlockState`). `SmartBlockEntity.refreshBlockState` reads it back from the level in the first tick of chutes, tanks,
+  stations, blaze burners...: when the chunk has just been dropped, that is void air. A state which is not of the block is left alone now.
+
 ---
 
 ## 2. What changed
