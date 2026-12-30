@@ -506,6 +506,18 @@ done there with the block entity was lost: the items, cover and connections of a
 shafts and pipes, the signal of an analog lever. It is in `preRemoveSideEffects` and the behaviours' `destroy()` now. What
 a saw held stayed marked as a stack of one when the saw was broken.
 
+**Registries of an addon in the Fabric folder** (the paint pitcher of Steam 'n' Rails): the element is sent whole to the
+clients. Announced as part of a known pack, it is read in the client's own jar at the vanilla place, where it is not: the
+client was refused (`ResourceManagerRegistryLoadTaskMixin`).
+
+**Every screen, every recipe page and every Ponder scene of a pack, opened one after the other** (438 machines, 722 items,
+882 pages of JEI, 276 scenes, 4208 states of blocks with a block entity) found two more:
+
+- a track coupler of Steam 'n' Rails which gets a signal once its track is broken stopped the server:
+  `TrackTargetingBehaviour.determineGraphLocation` asked a block for its track without looking whether it is one;
+- the Ponder scene of the crushing wheels stopped the client: `CrushingWheelControllerBlockEntity.findRecipe` took any level for the
+  server's.
+
 ---
 
 ## 2. What changed

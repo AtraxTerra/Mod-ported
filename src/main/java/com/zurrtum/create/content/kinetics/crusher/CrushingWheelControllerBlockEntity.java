@@ -321,7 +321,11 @@ public class CrushingWheelControllerBlockEntity extends SmartBlockEntity impleme
 
     @Nullable
     public CreateSingleStackRollableRecipe findRecipe() {
-        RecipeManager recipeManager = ((ServerLevel) level).recipeAccess();
+        // a Ponder scene puts items here too, in a level of the client, which has no recipes
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return null;
+        }
+        RecipeManager recipeManager = serverLevel.recipeAccess();
         SingleRecipeInput input = new SingleRecipeInput(inventory.getItem(0));
         CreateSingleStackRollableRecipe crushingRecipe = recipeManager.getRecipeFor(
             AllRecipeTypes.CRUSHING,

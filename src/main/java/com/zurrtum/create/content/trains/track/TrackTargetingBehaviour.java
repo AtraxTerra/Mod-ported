@@ -297,6 +297,10 @@ public class TrackTargetingBehaviour<T extends TrackEdgePoint> extends BlockEnti
 
     @Nullable
     public TrackGraphLocation determineGraphLocation() {
+        // the track may have been broken since, and an addon may ask without looking (coupler of Steam 'n' Rails when powered)
+        if (!hasValidTrack()) {
+            return null;
+        }
         Level level = getLevel();
         BlockPos pos = getGlobalPosition();
         BlockState state = getTrackBlockState();
