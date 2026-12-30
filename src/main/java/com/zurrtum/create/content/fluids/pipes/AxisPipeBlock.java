@@ -49,9 +49,6 @@ public class AxisPipeBlock extends RotatedPillarBlock implements IWrenchableWith
     @Override
     public void affectNeighborsAfterRemoval(BlockState state, ServerLevel world, BlockPos pos, boolean isMoving) {
         FluidPropagator.propagateChangedPipe(world, pos, state);
-        if (!isMoving) {
-            removeBracket(world, pos, true).ifPresent(stack -> popResource(world, pos, stack));
-        }
     }
 
     @Override

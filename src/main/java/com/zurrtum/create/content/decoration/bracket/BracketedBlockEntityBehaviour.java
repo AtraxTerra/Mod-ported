@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.decoration.bracket;
 
+import net.minecraft.world.item.ItemStack;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.content.contraptions.StructureTransform;
 import com.zurrtum.create.content.schematics.requirement.ItemRequirement;
@@ -53,6 +54,16 @@ public class BracketedBlockEntityBehaviour extends BlockEntityBehaviour<SmartBlo
         if (isBracketPresent()) {
             BlockState transformedBracket = transform.apply(bracket);
             applyBracket(transformedBracket);
+        }
+    }
+
+    /** A shaft or a pipe which is broken drops its bracket; its block no longer finds it once it is removed. */
+    @Override
+    public void destroy() {
+        super.destroy();
+        BlockState removed = removeBracket(true);
+        if (removed != null) {
+            Block.popResource(getLevel(), getPos(), new ItemStack(removed.getBlock()));
         }
     }
 

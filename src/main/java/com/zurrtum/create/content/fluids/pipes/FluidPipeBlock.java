@@ -159,9 +159,6 @@ public class FluidPipeBlock extends PipeBlock implements SimpleWaterloggedBlock,
         if (!world.isClientSide()) {
             FluidPropagator.propagateChangedPipe(world, pos, state);
         }
-        if (!isMoving) {
-            removeBracket(world, pos, true).ifPresent(stack -> popResource(world, pos, stack));
-        }
         if (state.hasBlockEntity()) {
             world.removeBlockEntity(pos);
         }

@@ -1,5 +1,8 @@
 package com.zurrtum.create.content.kinetics.crafter;
 
+import com.zurrtum.create.AllItems;
+import com.zurrtum.create.catnip.data.Iterate;
+import net.minecraft.world.level.block.Block;
 import com.zurrtum.create.*;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.api.contraption.transformable.TransformableBlockEntity;
@@ -504,6 +507,29 @@ public class MechanicalCrafterBlockEntity extends KineticBlockEntity implements 
         }
         if (!inserted.isEmpty() || chagedPhase) {
             sendData();
+        }
+    }
+
+    /**
+     * What a broken crafter gives back, and the inputs it leaves. The game now removes the block entity before it calls
+     * the block's affectNeighborsAfterRemoval: from there, items, cover and connections were lost.
+     */
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState oldState) {
+        super.preRemoveSideEffects(pos, oldState);
+        if (covered) {
+            Block.popResource(level, pos, AllItems.CRAFTER_SLOT_COVER.getDefaultInstance());
+        }
+        ejectWholeGrid();
+        for (Direction direction : Iterate.directions) {
+            BlockPos otherPos = pos.relative(direction);
+            if (direction.getAxis() != oldState.getValue(HORIZONTAL_FACING).getAxis() && CrafterHelper.areCraftersConnected(
+                level,
+                pos,
+                otherPos
+            )) {
+                ConnectedInputHandler.toggleConnection(level, pos, otherPos);
+            }
         }
     }
 

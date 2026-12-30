@@ -479,6 +479,11 @@ Schematics cannot print a filter or a clipboard with components of their choice 
 
 A basin turned over by a bearing threw its items ten times too far (0.5 for 0.05).
 
+**Broken blocks**: the game now removes a block entity before it calls the block's `affectNeighborsAfterRemoval`. What was
+done there with the block entity was lost: the items, cover and connections of a mechanical crafter, the brackets of
+shafts and pipes, the signal of an analog lever. It is in `preRemoveSideEffects` and the behaviours' `destroy()` now. What
+a saw held stayed marked as a stack of one when the saw was broken.
+
 ---
 
 ## 2. What changed

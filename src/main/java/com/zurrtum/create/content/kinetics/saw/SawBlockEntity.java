@@ -245,7 +245,19 @@ public class SawBlockEntity extends BlockBreakingKineticBlockEntity implements C
     @Override
     public void destroy() {
         super.destroy();
-        Containers.dropContents(level, worldPosition, inventory);
+        // onExtract: what the saw holds is marked as a stack of one, which it must not stay
+        for (int slot = 0, size = inventory.getContainerSize(); slot < size; slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (!stack.isEmpty()) {
+                Containers.dropItemStack(
+                    level,
+                    worldPosition.getX(),
+                    worldPosition.getY(),
+                    worldPosition.getZ(),
+                    inventory.onExtract(stack)
+                );
+            }
+        }
     }
 
     public void spawnEventParticles(@Nullable ItemStack stack) {

@@ -112,21 +112,6 @@ public class AnalogLeverBlock extends FaceAttachedHorizontalDirectionalBlock imp
         );
     }
 
-    @Override
-    public void affectNeighborsAfterRemoval(BlockState state, ServerLevel worldIn, BlockPos pos, boolean isMoving) {
-        if (isMoving) {
-            return;
-        }
-        withBlockEntityDo(
-            worldIn, pos, be -> {
-                if (be.state != 0) {
-                    updateNeighbors(state, worldIn, pos);
-                }
-                worldIn.removeBlockEntity(pos);
-            }
-        );
-    }
-
     private static void addParticles(BlockState state, LevelAccessor worldIn, BlockPos pos, float alpha) {
         Direction direction = state.getValue(FACING).getOpposite();
         Direction direction1 = getConnectedDirection(state).getOpposite();

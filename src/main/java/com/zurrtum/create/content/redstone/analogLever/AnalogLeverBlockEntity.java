@@ -40,6 +40,15 @@ public class AnalogLeverBlockEntity extends SmartBlockEntity {
         super.read(view, clientPacket);
     }
 
+    /** What the lever powered is told it is gone; in affectNeighborsAfterRemoval, its state was already lost. */
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState oldState) {
+        super.preRemoveSideEffects(pos, oldState);
+        if (state != 0) {
+            AnalogLeverBlock.updateNeighbors(oldState, level, pos);
+        }
+    }
+
     @Override
     public void tick() {
         super.tick();

@@ -29,13 +29,6 @@ public abstract class AbstractSimpleShaftBlock extends AbstractShaftBlock implem
     }
 
     @Override
-    public void affectNeighborsAfterRemoval(BlockState state, ServerLevel world, BlockPos pos, boolean isMoving) {
-        if (!isMoving) {
-            removeBracket(world, pos, true).ifPresent(stack -> popResource(world, pos, stack));
-        }
-    }
-
-    @Override
     public Optional<ItemStack> removeBracket(BlockGetter world, BlockPos pos, boolean inOnReplacedContext) {
         BracketedBlockEntityBehaviour behaviour = BlockEntityBehaviour.get(
             world,

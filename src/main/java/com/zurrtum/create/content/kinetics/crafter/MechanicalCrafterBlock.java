@@ -103,42 +103,6 @@ public class MechanicalCrafterBlock extends HorizontalKineticBlock implements IB
         }
     }
 
-    @Override
-    public void affectNeighborsAfterRemoval(BlockState state, ServerLevel worldIn, BlockPos pos, boolean isMoving) {
-        if (state.hasBlockEntity()) {
-            MechanicalCrafterBlockEntity crafter = CrafterHelper.getCrafter(worldIn, pos);
-            if (crafter != null) {
-                if (crafter.covered) {
-                    popResource(worldIn, pos, AllItems.CRAFTER_SLOT_COVER.getDefaultInstance());
-                }
-                if (!isMoving) {
-                    crafter.ejectWholeGrid();
-                }
-            }
-
-            for (Direction direction : Iterate.directions) {
-                if (direction.getAxis() == state.getValue(HORIZONTAL_FACING).getAxis()) {
-                    continue;
-                }
-
-                BlockPos otherPos = pos.relative(direction);
-                ConnectedInput thisInput = CrafterHelper.getInput(worldIn, pos);
-                ConnectedInput otherInput = CrafterHelper.getInput(worldIn, otherPos);
-
-                if (thisInput == null || otherInput == null) {
-                    continue;
-                }
-                if (!pos.offset(thisInput.data.getFirst()).equals(otherPos.offset(otherInput.data.getFirst()))) {
-                    continue;
-                }
-
-                ConnectedInputHandler.toggleConnection(worldIn, pos, otherPos);
-            }
-        }
-
-        super.affectNeighborsAfterRemoval(state, worldIn, pos, isMoving);
-    }
-
     public static Pointing pointingFromFacing(Direction pointingFace, Direction blockFacing) {
         boolean positive = blockFacing.getAxisDirection() == AxisDirection.POSITIVE;
 
