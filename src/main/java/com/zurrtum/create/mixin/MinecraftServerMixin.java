@@ -3,7 +3,6 @@ package com.zurrtum.create.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.mojang.datafixers.DataFixer;
 import com.zurrtum.create.Create;
 import com.zurrtum.create.catnip.data.WorldAttached;
 import com.zurrtum.create.content.contraptions.ContraptionHandler;
@@ -15,28 +14,17 @@ import com.zurrtum.create.content.kinetics.drill.CobbleGenOptimisation;
 import com.zurrtum.create.content.redstone.link.controller.LinkedControllerServerHandler;
 import com.zurrtum.create.foundation.utility.ServerSpeedProvider;
 import com.zurrtum.create.foundation.utility.TickBasedCache;
-import com.zurrtum.create.infrastructure.worldgen.AllPlacedFeatures;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.Services;
-import net.minecraft.server.WorldStem;
-import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.progress.LevelLoadListener;
-import net.minecraft.server.notifications.NotificationManager;
-import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.level.storage.LevelStorageSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.net.Proxy;
 import java.util.Map;
-import java.util.Optional;
 import java.util.function.BooleanSupplier;
 
 @Mixin(MinecraftServer.class)
@@ -97,26 +85,5 @@ public abstract class MinecraftServerMixin {
     @Inject(method = "runServer()V", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/MinecraftServer;onServerExit()V"))
     private void onStopServer(CallbackInfo ci) {
         Create.SERVER = null;
-    }
-
-    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-    @Inject(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/LayeredRegistryAccess;compositeAccess()Lnet/minecraft/core/RegistryAccess$Frozen;", ordinal = 0))
-    private void addBiomeFeatures(
-        Thread serverThread,
-        LevelStorageSource.LevelStorageAccess storageSource,
-        PackRepository packRepository,
-        WorldStem worldStem,
-        Optional<GameRules> gameRules,
-        Proxy proxy,
-        DataFixer fixerUpper,
-        Services services,
-        LevelLoadListener levelLoadListener,
-        boolean propagatesCrashes,
-        NotificationManager notificationManager,
-        CallbackInfo ci
-    ) {
-        if ((Object) this instanceof DedicatedServer) {
-            AllPlacedFeatures.register(registryAccess());
-        }
     }
 }

@@ -492,6 +492,12 @@ A basin turned over by a bearing threw its items ten times too far (0.5 for 0.05
 - *Deployers* keep what a block gives when they use it: berries, combs (`BlockMixin`).
 - *Spouts* pour into the casting tables and basins of Tinkers' Construct (`compat/tconstruct/SpoutCasting`).
 
+- *Ores*: zinc and the striated ores come from NeoForge's biome modifiers, in every biome of the overworld and the nether.
+  Upstream adds them to the biomes the two dimensions knew of when the server was made: 141 of 207 in the pack, none of those
+  of Biomes O' Plenty.
+- *Recipes* of Create for NeoForge which were missing: quartz from diorite, and the milling of Biomes O' Plenty and Tinkers'
+  Construct (names checked against the 26.2 versions).
+
 Of upstream itself: nobody was hidden in cardboard armor (the wrong entity was asked), the last block of a stack did not wear
 the extendo grip, the cardboard sword wore out, `allowShapedSquareInPress` was not read.
 

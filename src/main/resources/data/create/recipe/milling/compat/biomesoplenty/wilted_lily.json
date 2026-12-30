@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "biomesoplenty"
+    }
+  ],
+  "type": "create:milling",
+  "ingredient": "biomesoplenty:wilted_lily",
+  "processing_time": 50,
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:gray_dye"
+    }
+  ]
+}

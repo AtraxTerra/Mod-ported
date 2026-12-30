@@ -64,8 +64,7 @@
     "RenderTypeMixin",
     "SectionCompilerMixin",
     "TextureAtlasMixin",
-    "TrimSpriteKeyMixin",
-    "WorldOpenFlowsMixin"
+    "TrimSpriteKeyMixin"
   ],
   "plugin": "com.zurrtum.create.client.mixin.MixinPlugin",
   "injectors": {
