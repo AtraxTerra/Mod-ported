@@ -1,5 +1,8 @@
 package com.zurrtum.create.mixin;
 
+import org.spongepowered.asm.mixin.Unique;
+import net.minecraft.server.packs.repository.KnownPack;
+import java.util.Optional;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.serialization.Lifecycle;
@@ -47,8 +50,22 @@ public abstract class ResourceManagerRegistryLoadTaskMixin<T> extends RegistryLo
         Map<Identifier, Resource> all = new HashMap<>(resources);
         fabricLister.listMatchingResources(resourceManager).forEach((file, resource) -> all.putIfAbsent(
             lister.idToFile(fabricLister.fileToId(file)),
-            resource
+            create$sentToClients(resource)
         ));
         return all;
+    }
+
+    /**
+     * A client which has the same mod is told to read the element from its own copy, where the game looks in the other folder: it
+     * would not find it, and could not join. Of no known pack, the element is sent whole.
+     */
+    @Unique
+    private static Resource create$sentToClients(Resource resource) {
+        return new Resource(resource.source(), resource::open, resource::metadata) {
+            @Override
+            public Optional<KnownPack> knownPackInfo() {
+                return Optional.empty();
+            }
+        };
     }
 }
