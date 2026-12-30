@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.smeltery.block.entity;
 
+import slimeknights.mantle.block.InventoryBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -61,6 +62,15 @@ public class HeaterBlockEntity extends NameableBlockEntity {
     super.saveAdditional(output);
     if (!itemHandler.getStack().isEmpty()) {
       output.store(TAG_ITEM, ItemStack.OPTIONAL_CODEC, itemHandler.getStack());
+    }
+  }
+
+  /** Drops what the block holds. The game removes this block entity before the block's affectNeighborsAfterRemoval. */
+  @Override
+  public void preRemoveSideEffects(BlockPos pos, BlockState oldState) {
+    super.preRemoveSideEffects(pos, oldState);
+    if (level != null) {
+      InventoryBlock.dropInventoryItems(level, pos, itemHandler);
     }
   }
 }

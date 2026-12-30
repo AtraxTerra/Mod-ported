@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.smeltery.block.entity;
 
+import slimeknights.mantle.block.InventoryBlock;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -149,6 +150,15 @@ public class ProxyTankBlockEntity extends MantleBlockEntity implements IFluidTan
     super.saveAdditional(output);
     if (!itemTank.getStack().isEmpty()) {
       output.store(TAG_ITEM, ItemStack.OPTIONAL_CODEC, itemTank.getStack());
+    }
+  }
+
+  /** Drops what the block holds. The game removes this block entity before the block's affectNeighborsAfterRemoval. */
+  @Override
+  public void preRemoveSideEffects(BlockPos pos, BlockState oldState) {
+    super.preRemoveSideEffects(pos, oldState);
+    if (level != null) {
+      InventoryBlock.dropInventoryItems(level, pos, itemTank);
     }
   }
 }

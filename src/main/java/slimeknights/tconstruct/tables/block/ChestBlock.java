@@ -93,20 +93,8 @@ public class ChestBlock extends TabbedTableBlock {
     return super.useItemOn(heldItem, state, worldIn, pos, player, handIn, hit);
   }
 
-  @Override
-  protected void dropInventoryItems(BlockState state, Level worldIn, BlockPos pos, IItemHandler inventory) {
-    if (dropsItems) {
-      dropInventoryItems(worldIn, pos, inventory);
-    }
-  }
-
-  @Override
-  @Deprecated
-  public boolean onDestroyedByPlayer(BlockState state, Level worldIn, BlockPos pos, Player player, ItemStack toolStack, boolean willHarvest, FluidState fluid) {
-    if (!worldIn.isClientSide() && worldIn.getBlockEntity(pos) instanceof AbstractChestBlockEntity chest) {
-      dropInventoryItems(state, worldIn, pos, chest.getItemHandler());
-      worldIn.updateNeighbourForOutputSignal(pos, this);
-    }
-    return super.onDestroyedByPlayer(state, worldIn, pos, player, toolStack, willHarvest, fluid);
+  /** If true, the chest drops what it holds, else its item keeps it */
+  public boolean dropsItems() {
+    return dropsItems;
   }
 }

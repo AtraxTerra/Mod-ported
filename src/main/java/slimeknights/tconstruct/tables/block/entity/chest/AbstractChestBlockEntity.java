@@ -1,5 +1,7 @@
 package slimeknights.tconstruct.tables.block.entity.chest;
 
+import slimeknights.tconstruct.tables.block.ChestBlock;
+import slimeknights.mantle.block.InventoryBlock;
 import lombok.Getter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
@@ -148,6 +150,15 @@ public abstract class AbstractChestBlockEntity extends NameableBlockEntity {
         break;
       }
       itemHandler.setStackInSlot(slot++, stack);
+    }
+  }
+
+  /** Drops what the chest holds however it is broken, unless it keeps it in its item */
+  @Override
+  public void preRemoveSideEffects(BlockPos pos, BlockState oldState) {
+    super.preRemoveSideEffects(pos, oldState);
+    if (level != null && oldState.getBlock() instanceof ChestBlock chest && chest.dropsItems()) {
+      InventoryBlock.dropInventoryItems(level, pos, itemHandler);
     }
   }
 }

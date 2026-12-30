@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.smeltery.block.entity.controller;
 
+import slimeknights.mantle.block.InventoryBlock;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -770,5 +771,19 @@ public abstract class HeatingStructureBlockEntity extends NameableBlockEntity im
   @Nullable
   public static <HAVE extends HeatingStructureBlockEntity, RET extends BlockEntity> BlockEntityTicker<RET> getTicker(Level level, BlockEntityType<RET> expected, BlockEntityType<HAVE> have) {
     return BlockEntityHelper.castTicker(expected, have, level.isClientSide() ? CLIENT_TICKER : SERVER_TICKER);
+  }
+
+  /** Drops what the block holds. The game removes this block entity before the block's affectNeighborsAfterRemoval. */
+  @Override
+  public void preRemoveSideEffects(BlockPos pos, BlockState oldState) {
+    super.preRemoveSideEffects(pos, oldState);
+    if (level != null) {
+      InventoryBlock.dropInventoryItems(level, pos, meltingInventory);
+    }
+    // the blocks of the structure forget this controller; invalidateStructure would put the controller back
+    if (structure != null) {
+      structure.clearMaster(this);
+      structure = null;
+    }
   }
 }

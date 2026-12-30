@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.smeltery.block.entity;
 
+import slimeknights.mantle.block.InventoryBlock;
 import static slimeknights.tconstruct.library.fluid.FluidActions.EXECUTE;
 
 import lombok.Getter;
@@ -218,6 +219,15 @@ public class FluidCannonBlockEntity extends TankBlockEntity implements ITankInve
         BlockPos pos = parent.getBlockPos();
         TinkerNetwork.getInstance().sendToClientsAround(new InventorySlotSyncPacket(newStack, 0, pos), world, pos);
       }
+    }
+  }
+
+  /** Drops what the block holds. The game removes this block entity before the block's affectNeighborsAfterRemoval. */
+  @Override
+  public void preRemoveSideEffects(BlockPos pos, BlockState oldState) {
+    super.preRemoveSideEffects(pos, oldState);
+    if (level != null) {
+      InventoryBlock.dropInventoryItems(level, pos, itemHandler);
     }
   }
 }

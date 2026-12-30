@@ -45,15 +45,6 @@ public class FoundryControllerBlock extends HeatingControllerBlock {
   }
 
   @Override
-  @Deprecated
-  protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel worldIn, BlockPos pos, boolean isMoving) {
-    if (!worldIn.getBlockState(pos).is(this)) {
-      BlockEntityHelper.get(FoundryBlockEntity.class, worldIn, pos).ifPresent(FoundryBlockEntity::invalidateStructure);
-    }
-    super.affectNeighborsAfterRemoval(state, worldIn, pos, isMoving);
-  }
-
-  @Override
   public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource rand) {
     if (state.getValue(ACTIVE)) {
       double x = pos.getX() + 0.5D;

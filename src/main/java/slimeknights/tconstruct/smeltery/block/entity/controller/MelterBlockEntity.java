@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.smeltery.block.entity.controller;
 
+import slimeknights.mantle.block.InventoryBlock;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.core.BlockPos;
@@ -203,5 +204,14 @@ public class MelterBlockEntity extends NameableBlockEntity implements ITankInven
     }
     output.store(TAG_INVENTORY, CompoundTag.CODEC, meltingInventory.writeToTag());
     output.store("fuel_data", CompoundTag.CODEC, fuelModule.writeToTag(new CompoundTag()));
+  }
+
+  /** Drops what the block holds. The game removes this block entity before the block's affectNeighborsAfterRemoval. */
+  @Override
+  public void preRemoveSideEffects(BlockPos pos, BlockState oldState) {
+    super.preRemoveSideEffects(pos, oldState);
+    if (level != null) {
+      InventoryBlock.dropInventoryItems(level, pos, meltingInventory);
+    }
   }
 }

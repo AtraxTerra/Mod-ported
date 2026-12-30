@@ -1,5 +1,6 @@
 package slimeknights.tconstruct.smeltery.block.entity.component;
 
+import slimeknights.mantle.block.InventoryBlock;
 import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -136,5 +137,14 @@ public class DuctBlockEntity extends SmelteryFluidIO implements MenuProvider {
   public void saveAdditional(ValueOutput output) {
     super.saveAdditional(output);
     output.store(TAG_ITEM, CompoundTag.CODEC, itemHandler.writeToNBT());
+  }
+
+  /** Drops what the block holds. The game removes this block entity before the block's affectNeighborsAfterRemoval. */
+  @Override
+  public void preRemoveSideEffects(BlockPos pos, BlockState oldState) {
+    super.preRemoveSideEffects(pos, oldState);
+    if (level != null) {
+      InventoryBlock.dropInventoryItems(level, pos, itemHandler);
+    }
   }
 }

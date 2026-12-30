@@ -102,13 +102,6 @@ public class ProxyTankBlock extends Block implements EntityBlock {
     return InteractionResult.SUCCESS;
   }
 
-  @Deprecated
-  public void onRemove(BlockState state, Level world, BlockPos pos, BlockState newState, boolean isMoving) {
-    if (state.getBlock() != newState.getBlock() && world.getBlockEntity(pos) instanceof ProxyTankBlockEntity tank) {
-      InventoryBlock.dropInventoryItems(world, pos, tank.getItemTank());
-    }
-  }
-
 
   /* Tank */
 
