@@ -1,5 +1,9 @@
 package com.zurrtum.create.content.decoration.copycat;
 
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlockTags;
 import com.zurrtum.create.AllBlocks;
@@ -368,19 +372,67 @@ public abstract class CopycatBlock extends Block implements IBE<CopycatBlockEnti
     /**
      * A copycat emits the light of the block it imitates.
      *
-     * <p>On Fabric this reached the renderer through a client mixin on LightCoordsUtil. NeoForge has
-     * a level-sensitive light hook, and upstream Create overrides it on NeoForge exactly like this.
-     * Note the consequence: because the hook also feeds NeoForge's lighting engine, a copycat now
-     * emits real light server-side too, where Create Fly's mixin only brightened its rendering.
-     * That is upstream Create's behaviour, and the more correct one.
+     * <p>Port note: on Fabric this is a client mixin on LightCoordsUtil. NeoForge has a level-sensitive light hook, but the
+     * server's light thread cannot see block entities: the block entity gives its light to the chunk's auxiliary light
+     * manager, and it is read from there, as Create for NeoForge does.
      */
     @Override
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
-        return getLuminance(level, pos);
+        AuxiliaryLightManager lights = level.getAuxLightManager(pos);
+        return lights != null ? lights.getLightAt(pos) : super.getLightEmission(state, level, pos);
+    }
+
+    @Override
+    public boolean hasDynamicLightEmission(BlockState state) {
+        return true;
     }
 
     public int getLuminance(BlockGetter world, BlockPos pos) {
-        return getMaterial(world, pos).getLightEmission();
+        return getMaterial(world, pos).getLightEmission(world, pos);
+    }
+
+    // Port note: NeoForge's own questions about a block, answered by the imitated one
+
+    @Override
+    public float getEnchantPowerBonus(BlockState state, BlockGetter level, BlockPos pos) {
+        BlockState material = getMaterial(level, pos);
+        return material.getBlock().getEnchantPowerBonus(material, level, pos);
+    }
+
+    @Override
+    public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+        return getMaterial(level, pos).canHarvestBlock(level, pos, player);
+    }
+
+    @Override
+    public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos, Entity entity) {
+        return getMaterial(level, pos).canEntityDestroy(level, pos, entity);
+    }
+
+    @Override
+    public boolean addLandingEffects(
+        BlockState state,
+        ServerLevel level,
+        BlockPos pos,
+        BlockState sameState,
+        LivingEntity entity,
+        int numberOfParticles
+    ) {
+        BlockState material = getMaterial(level, pos);
+        if (!material.addLandingEffects(level, pos, material, entity, numberOfParticles)) {
+            level.sendParticles(
+                new BlockParticleOption(ParticleTypes.BLOCK, material),
+                entity.getX(),
+                entity.getY(),
+                entity.getZ(),
+                numberOfParticles,
+                0.0,
+                0.0,
+                0.0,
+                0.15F
+            );
+        }
+        return true;
     }
 
     @Override

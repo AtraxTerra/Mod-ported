@@ -1,5 +1,7 @@
 package com.zurrtum.create;
 
+import com.zurrtum.create.compat.tconstruct.SpoutCasting;
+import com.zurrtum.create.platform.Platform;
 import com.zurrtum.create.api.behaviour.spouting.BlockSpoutingBehaviour;
 import com.zurrtum.create.api.behaviour.spouting.CauldronSpoutingBehavior;
 import com.zurrtum.create.api.behaviour.spouting.StateChangingBehavior;
@@ -38,5 +40,8 @@ public class AllBlockSpoutingBehaviours {
         BlockSpoutingBehaviour.BY_BLOCK.register(Blocks.FARMLAND, FARMLAND);
         BlockSpoutingBehaviour.BY_BLOCK.register(Blocks.WATER_CAULDRON, WATER_CAULDRON);
         BlockSpoutingBehaviour.BY_BLOCK.register(Blocks.CAULDRON, CAULDRON);
+        if (Platform.isModLoaded(SpoutCasting.TCONSTRUCT)) {
+            BlockSpoutingBehaviour.BY_BLOCK_ENTITY.registerProvider(SpoutCasting::provider);
+        }
     }
 }

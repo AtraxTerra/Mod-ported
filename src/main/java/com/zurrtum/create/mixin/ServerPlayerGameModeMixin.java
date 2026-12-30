@@ -140,8 +140,10 @@ public class ServerPlayerGameModeMixin {
         UseOnContext context,
         Operation<InteractionResult> original
     ) {
+        // Port note: asked before, the last block of a stack leaves an empty stack behind
+        boolean block = stack.getItem() instanceof BlockItem;
         InteractionResult result = original.call(stack, context);
-        if (result.consumesAction() && stack.getItem() instanceof BlockItem) {
+        if (block && result.consumesAction()) {
             ExtendoGripItem.postPlace(context.getPlayer());
         }
         return result;

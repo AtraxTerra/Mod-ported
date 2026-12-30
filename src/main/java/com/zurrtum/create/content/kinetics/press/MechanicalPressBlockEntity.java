@@ -198,6 +198,9 @@ public class MechanicalPressBlockEntity extends BasinOperatingBlockEntity implem
     }
 
     public static boolean canCompress(Recipe<?> recipe) {
+        if (!AllConfigs.server().recipes.allowShapedSquareInPress.get()) {
+            return false;
+        }
         if (recipe instanceof ShapedRecipe shapedRecipe) {
             return canCompress(shapedRecipe);
         }

@@ -1,5 +1,7 @@
 package com.zurrtum.create.content.equipment.sandPaper;
 
+import net.neoforged.neoforge.common.ItemAbility;
+import net.neoforged.neoforge.common.ItemAbilities;
 import com.zurrtum.create.AllDataComponents;
 import com.zurrtum.create.AllRecipeSets;
 import com.zurrtum.create.AllRecipeTypes;
@@ -189,6 +191,11 @@ public class SandPaperItem extends Item {
     }
 
     @Override
+    public boolean canPerformAction(ItemInstance stack, ItemAbility itemAbility) {
+        return itemAbility == ItemAbilities.AXE_SCRAPE || itemAbility == ItemAbilities.AXE_WAX_OFF;
+    }
+
+    @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         ItemStack stack = context.getItemInHand();
@@ -196,7 +203,8 @@ public class SandPaperItem extends Item {
         BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
 
-        Optional<BlockState> newState = ((AxeItem) Items.DIAMOND_AXE).getStripped(state);
+        // Port note: NeoForge's tool actions, as in Create for NeoForge; upstream strips logs here instead of scraping copper
+        Optional<BlockState> newState = Optional.ofNullable(state.getToolModifiedState(context, ItemAbilities.AXE_SCRAPE, false));
         if (newState.isPresent()) {
             AllSoundEvents.SANDING_LONG.play(
                 level,
@@ -207,8 +215,7 @@ public class SandPaperItem extends Item {
             );
             level.levelEvent(player, LevelEvent.PARTICLES_SCRAPE, pos, 0); // Spawn particles
         } else {
-            newState = Optional.ofNullable(HoneycombItem.WAX_OFF_BY_BLOCK.get().get(state.getBlock()))
-                .map(block -> block.withPropertiesOf(state));
+            newState = Optional.ofNullable(state.getToolModifiedState(context, ItemAbilities.AXE_WAX_OFF, false));
 
             if (newState.isPresent()) {
                 AllSoundEvents.SANDING_LONG.play(

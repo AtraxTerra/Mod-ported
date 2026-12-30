@@ -110,9 +110,7 @@ public abstract class LivingEntityMixin extends Entity {
 
     @WrapOperation(method = "drop(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/world/entity/item/ItemEntity;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
     private boolean captureDrops(Level world, Entity entity, Operation<Boolean> original) {
-        if (AllSynchedDatas.CRUSH_DROP.get(this)) {
-            entity.setDeltaMovement(Vec3.ZERO);
-        } else if (world instanceof ServerLevel) {
+        if (world instanceof ServerLevel) {
             Optional<List<ItemStack>> value = AllSynchedDatas.CAPTURE_DROPS.get(this);
             if (value.isPresent()) {
                 value.get().add(((ItemEntity) entity).getItem());
@@ -129,38 +127,8 @@ public abstract class LivingEntityMixin extends Entity {
         }
     }
 
-    @Inject(method = "dropAllDeathLoot(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V", at = @At("HEAD"))
-    private void onDropPre(
-        ServerLevel level,
-        DamageSource source,
-        CallbackInfo ci,
-        @Share("handler") LocalIntRef handler
-    ) {
-        if (source.is(AllDamageTypes.CRUSH)) {
-            AllSynchedDatas.CRUSH_DROP.set(this, true);
-            handler.set(1);
-        } else if (source.getEntity() instanceof DeployerPlayer) {
-            AllSynchedDatas.CAPTURE_DROPS.set(this, Optional.of(new ArrayList<>()));
-            handler.set(2);
-        }
-    }
-
-    @Inject(method = "dropAllDeathLoot(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;)V", at = @At("TAIL"))
-    private void onDropPost(
-        ServerLevel level,
-        DamageSource source,
-        CallbackInfo ci,
-        @Share("handler") LocalIntRef handler
-    ) {
-        switch (handler.get()) {
-            case 1 -> AllSynchedDatas.CRUSH_DROP.set(this, false);
-            case 2 -> AllSynchedDatas.CAPTURE_DROPS.get(this).ifPresent(drops -> {
-                Inventory inventory = ((DeployerPlayer) source.getEntity()).cast().getInventory();
-                drops.forEach(inventory::placeItemBackInInventory);
-                AllSynchedDatas.CAPTURE_DROPS.set(this, Optional.empty());
-            });
-        }
-    }
+    // Port note: upstream marks the entity in dropAllDeathLoot, for crushing wheels and deployers. NeoForge keeps the
+    // drops aside until LivingDropsEvent: see com.zurrtum.create.platform.LivingDropsHooks.
 
     @WrapOperation(method = "checkFallDamage(DZLnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"))
     private boolean onLandingEffect(
@@ -191,7 +159,8 @@ public abstract class LivingEntityMixin extends Entity {
 
     @Inject(method = "getVisibilityPercent(Lnet/minecraft/world/entity/Entity;)D", at = @At("HEAD"), cancellable = true)
     private void getAttackDistanceScalingFactor(Entity targetingEntity, CallbackInfoReturnable<Double> cir) {
-        if (CardboardArmorHandler.testForStealth(targetingEntity)) {
+        // Port note: the one who hides is this entity; upstream asks it of the mob which looks at it, so nobody was ever hidden
+        if (CardboardArmorHandler.testForStealth(this)) {
             cir.setReturnValue(0.0d);
         }
     }

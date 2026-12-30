@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.kinetics.crusher;
 
+import net.minecraft.world.level.Level;
 import com.mojang.serialization.MapCodec;
 import com.zurrtum.create.*;
 import com.zurrtum.create.catnip.data.Iterate;
@@ -42,6 +43,12 @@ public class CrushingWheelControllerBlock extends DirectionalBlock implements IB
 
     public CrushingWheelControllerBlock(Properties p_i48440_1_) {
         super(p_i48440_1_);
+    }
+
+    /** Port note: this block is not seen, so nothing comes off it when something runs over it. */
+    @Override
+    public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity) {
+        return true;
     }
 
     @Override

@@ -479,6 +479,22 @@ Schematics cannot print a filter or a clipboard with components of their choice 
 
 A basin turned over by a bearing threw its items ten times too far (0.5 for 0.05).
 
+**What NeoForge does another way** (each of these had a mixin which applied and did nothing, or none at all):
+
+- *Drops of the dead*: NeoForge keeps them aside until `LivingDropsEvent`. The loot of a deployer lay on the ground, the one
+  of crushing wheels flew sideways, and they had no Looting II (`platform/LivingDropsHooks`, `EnchantedCountIncreaseFunctionMixin`).
+- *Cart assembler*: NeoForge asks `canMakeSlopes` where upstream guards `RailState`. Upstream's guard missed one of the two
+  places: an assembler put at the foot of a slope **crashed the server**.
+- *Sand paper*: scrapes copper with NeoForge's tool actions. It stripped logs, and did nothing on copper.
+- *Copycats*: light through the chunk's auxiliary light manager (the server's light thread cannot see block entities, so a
+  copied glowstone gave no light there); enchanting power, tool needed, landing particles of the imitated block.
+- *Bottles* are not filled with water in chocolate or honey (`content/fluids/FluidBottleItemHook`).
+- *Deployers* keep what a block gives when they use it: berries, combs (`BlockMixin`).
+- *Spouts* pour into the casting tables and basins of Tinkers' Construct (`compat/tconstruct/SpoutCasting`).
+
+Of upstream itself: nobody was hidden in cardboard armor (the wrong entity was asked), the last block of a stack did not wear
+the extendo grip, the cardboard sword wore out, `allowShapedSquareInPress` was not read.
+
 **Broken blocks**: the game now removes a block entity before it calls the block's `affectNeighborsAfterRemoval`. What was
 done there with the block entity was lost: the items, cover and connections of a mechanical crafter, the brackets of
 shafts and pipes, the signal of an analog lever. It is in `preRemoveSideEffects` and the behaviours' `destroy()` now. What

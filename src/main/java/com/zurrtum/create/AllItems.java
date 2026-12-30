@@ -65,6 +65,7 @@ import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Unit;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -2305,6 +2306,7 @@ public class AllItems {
                 EquipmentSlotGroup.MAINHAND
             ).add(Attributes.ATTACK_KNOCKBACK, CardboardSwordItem.KNOCKBACK_MODIFIER, EquipmentSlotGroup.MAINHAND).build())
             .component(DataComponents.WEAPON, new Weapon(1))
+            .component(DataComponents.UNBREAKABLE, Unit.INSTANCE)
     );
     public static final BlueprintItem CRAFTING_BLUEPRINT = (BlueprintItem) registerItem(
         AllItemIds.CRAFTING_BLUEPRINT,

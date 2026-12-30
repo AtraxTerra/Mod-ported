@@ -1,5 +1,6 @@
 package com.zurrtum.create.content.decoration.copycat;
 
+import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 import com.zurrtum.create.AllBlockEntityTypes;
 import com.zurrtum.create.AllBlocks;
 import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
@@ -84,6 +85,7 @@ public class CopycatBlockEntity extends SmartBlockEntity implements SpecialBlock
             redraw();
             return;
         }
+        updateLight();
         notifyUpdate();
     }
 
@@ -124,8 +126,25 @@ public class CopycatBlockEntity extends SmartBlockEntity implements SpecialBlock
     private void redraw() {
         if (level != null) {
             level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 16);
-            level.getChunkSource().getLightEngine().checkBlock(worldPosition);
+            updateLight();
         }
+    }
+
+    /** Port note: the light engine reads the chunk's auxiliary lights, see {@link CopycatBlock#getLightEmission}. */
+    private void updateLight() {
+        if (level == null) {
+            return;
+        }
+        AuxiliaryLightManager lights = level.getAuxLightManager(worldPosition);
+        if (lights != null) {
+            lights.setLightAt(worldPosition, material.getLightEmission(level, worldPosition));
+        }
+    }
+
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        updateLight();
     }
 
     @Override

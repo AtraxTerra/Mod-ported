@@ -101,15 +101,10 @@ public abstract class EntityMixin implements SyncedDataHolder {
 
     @WrapOperation(method = "spawnAtLocation(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/entity/item/ItemEntity;", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;addFreshEntity(Lnet/minecraft/world/entity/Entity;)Z"))
     private boolean captureDrops(ServerLevel world, Entity entity, Operation<Boolean> original) {
-        Entity self = (Entity) (Object) this;
-        if (AllSynchedDatas.CRUSH_DROP.get(self)) {
-            entity.setDeltaMovement(Vec3.ZERO);
-        } else {
-            Optional<List<ItemStack>> value = AllSynchedDatas.CAPTURE_DROPS.get(self);
-            if (value.isPresent()) {
-                value.get().add(((ItemEntity) entity).getItem());
-                return true;
-            }
+        Optional<List<ItemStack>> value = AllSynchedDatas.CAPTURE_DROPS.get((Entity) (Object) this);
+        if (value.isPresent()) {
+            value.get().add(((ItemEntity) entity).getItem());
+            return true;
         }
         return original.call(world, entity);
     }

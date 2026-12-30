@@ -105,6 +105,12 @@ public class CartAssemblerBlock extends BaseRailBlock implements IBE<CartAssembl
         super.createBlockStateDefinition(builder);
     }
 
+    /** Port note: NeoForge asks the rail itself, where upstream guards RailState; its guard missed the rail's own placement. */
+    @Override
+    public boolean canMakeSlopes(BlockState state, BlockGetter level, BlockPos pos) {
+        return false;
+    }
+
     @Override
     public boolean isStraight() {
         return false;

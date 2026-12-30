@@ -1,5 +1,7 @@
 package com.zurrtum.create;
 
+import com.zurrtum.create.content.fluids.FluidBottleItemHook;
+import com.zurrtum.create.platform.LivingDropsHooks;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.mojang.logging.LogUtils;
@@ -102,9 +104,11 @@ public class Create {
         modEventBus.addListener(com.zurrtum.create.platform.FlowableFluidTypes::register);
         // Diving helmet breathing; replaces two LivingEntity.baseTick wraps NeoForge patches away.
         NeoForge.EVENT_BUS.addListener(BreathingHooks::onLivingBreathe);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, LivingDropsHooks::onLivingDrops);
         // Create's recipe types to clients, for JEI; upstream does it through Fabric API.
         NeoForge.EVENT_BUS.addListener(RecipeSync::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(BlazeBurnerHandler::onThrowableImpact);
+        NeoForge.EVENT_BUS.addListener(FluidBottleItemHook::preventWaterBottlesFromCreatesFluids);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, ItemHatchHandler::useOnItemHatchIgnoresSneak);
     }
 
