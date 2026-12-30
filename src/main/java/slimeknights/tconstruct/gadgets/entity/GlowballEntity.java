@@ -1,11 +1,11 @@
 package slimeknights.tconstruct.gadgets.entity;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -16,30 +16,30 @@ import slimeknights.tconstruct.shared.TinkerCommons;
 
 /** @deprecated use {@link slimeknights.tconstruct.tools.entity.ThrownShuriken} */
 @Deprecated
-public class GlowballEntity extends ThrowableProjectile {
-  private ItemStack item = ItemStack.EMPTY;
-
-  public GlowballEntity(EntityType<? extends GlowballEntity> p_i50159_1_, Level p_i50159_2_) {
-    super(p_i50159_1_, p_i50159_2_);
+public class GlowballEntity extends ThrowableItemProjectile {
+  public GlowballEntity(EntityType<? extends GlowballEntity> type, Level level) {
+    super(type, level);
   }
 
-  public GlowballEntity(Level worldIn, LivingEntity throwerIn) {
-    super(TinkerGadgets.glowBallEntity.get(), throwerIn.getX(), throwerIn.getY(), throwerIn.getZ(), worldIn);
+  public GlowballEntity(Level level, LivingEntity thrower) {
+    super(TinkerGadgets.glowBallEntity.get(), thrower, level, new ItemStack(TinkerGadgets.glowBall.get()));
   }
 
-  public GlowballEntity(Level worldIn, double x, double y, double z) {
-    super(TinkerGadgets.glowBallEntity.get(), x, y, z, worldIn);
+  public GlowballEntity(Level level, double x, double y, double z) {
+    super(TinkerGadgets.glowBallEntity.get(), x, y, z, level, new ItemStack(TinkerGadgets.glowBall.get()));
   }
 
   @Override
-  protected void defineSynchedData(SynchedEntityData.Builder builder) {}
-
-  public void setItem(ItemStack stack) {
-    this.item = stack.copy();
+  protected Item getDefaultItem() {
+    return TinkerGadgets.glowBall.get();
   }
 
-  public ItemStack getItem() {
-    return item;
+  @Override
+  public void setItem(ItemStack stack) {
+    // thrown from the last of a stack, it has nothing left to show
+    if (!stack.isEmpty()) {
+      super.setItem(stack);
+    }
   }
 
   @SuppressWarnings("ConstantConditions")

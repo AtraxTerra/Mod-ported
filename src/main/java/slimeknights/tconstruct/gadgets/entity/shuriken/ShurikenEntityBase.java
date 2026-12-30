@@ -1,9 +1,9 @@
 package slimeknights.tconstruct.gadgets.entity.shuriken;
 
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
@@ -15,18 +15,20 @@ import slimeknights.tconstruct.tools.entity.ToolProjectile;
 
 /** @deprecated use {@link ThrownShuriken} */
 @Deprecated
-public abstract class ShurikenEntityBase extends ThrowableProjectile implements ToolProjectile {
+public abstract class ShurikenEntityBase extends ThrowableItemProjectile implements ToolProjectile {
 
   public ShurikenEntityBase(EntityType<? extends ShurikenEntityBase> type, Level worldIn) {
     super(type, worldIn);
   }
 
   public ShurikenEntityBase(EntityType<? extends ShurikenEntityBase> type, double x, double y, double z, Level worldIn) {
-    super(type, x, y, z, worldIn);
+    super(type, worldIn);
+    this.setPos(x, y, z);
   }
 
   public ShurikenEntityBase(EntityType<? extends ShurikenEntityBase> type, LivingEntity livingEntityIn, Level worldIn) {
-    super(type, livingEntityIn.getX(), livingEntityIn.getY(), livingEntityIn.getZ(), worldIn);
+    this(type, livingEntityIn.getX(), livingEntityIn.getEyeY() - 0.1, livingEntityIn.getZ(), worldIn);
+    this.setOwner(livingEntityIn);
   }
 
   public abstract float getDamage();
@@ -70,13 +72,5 @@ public abstract class ShurikenEntityBase extends ThrowableProjectile implements 
   @Override
   public ItemStack getDisplayTool() {
     return getItem();
-  }
-
-  public void setItem(ItemStack stack) {
-    // handled by subclasses that need item tracking
-  }
-
-  public ItemStack getItem() {
-    return ItemStack.EMPTY;
   }
 }

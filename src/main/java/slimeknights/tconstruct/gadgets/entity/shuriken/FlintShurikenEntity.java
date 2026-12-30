@@ -1,6 +1,6 @@
 package slimeknights.tconstruct.gadgets.entity.shuriken;
 
-import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -19,7 +19,9 @@ public class FlintShurikenEntity extends ShurikenEntityBase {
   }
 
   @Override
-  protected void defineSynchedData(SynchedEntityData.Builder builder) {}
+  protected Item getDefaultItem() {
+    return TinkerGadgets.flintShuriken.get();
+  }
 
   @Override
   public float getDamage() {
