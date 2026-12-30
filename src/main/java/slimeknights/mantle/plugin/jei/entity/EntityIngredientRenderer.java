@@ -58,6 +58,8 @@ public class EntityIngredientRenderer implements IIngredientRenderer<EntityIngre
       try {
         entity = type.create(level, EntitySpawnReason.EVENT);
         if (entity != null) {
+          // since 26.2 an entity without an id cannot be drawn, and the client level gives none
+          entity.setId(-1 - ENTITY_MAP.size());
           entity.setPos(0, 0, 0);
           if (entity instanceof LivingEntity living) {
             living.yBodyRot = 0;
