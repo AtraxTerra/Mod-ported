@@ -12,7 +12,8 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public final class LevelUniforms extends UniformWriter {
-    private static final int SIZE = 16 * 4 + 4 * 12;
+    // four vectors, then thirteen numbers: what does not fit here is written over the memory of someone else
+    private static final int SIZE = 16 * 4 + 4 * 13;
     static final UniformBuffer BUFFER = new UniformBuffer(Uniforms.LEVEL_INDEX, SIZE);
     static final Map<Lighting.Entry, float[]> CACHE = new EnumMap<>(Lighting.Entry.class);
 

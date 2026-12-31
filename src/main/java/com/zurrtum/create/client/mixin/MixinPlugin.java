@@ -1,5 +1,6 @@
 package com.zurrtum.create.client.mixin;
 
+import com.zurrtum.create.platform.EarlyModDetection;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLEnvironment;
 import org.objectweb.asm.tree.ClassNode;
@@ -67,15 +68,16 @@ public class MixinPlugin implements IMixinConfigPlugin {
             "LoadBlockModelMixin"
         ));
 
-        // Upstream also adds QuadRenderHelperMixin / IrisPipelinesMixin when Fabric Sodium or Iris
-        // is present. Both target those mods' Fabric internals and are excluded from compilation
-        // here, so they are not referenced: naming a class that is not in the jar would fail at
-        // mixin PREPARE with a ClassNotFoundException, which is fatal.
-        //
-        // TODO(port): to support a shader mod on NeoForge, rewrite those two mixins against
-        // whichever one is actually targeted, drop the exclusion in build.gradle, and gate them
-        // with EarlyModDetection.isPresent(<its id>) here -- never with ModList, which does not
-        // exist yet at this point in startup.
+        // The NeoForge build of Iris has the same table of programs as the Fabric one: without an
+        // entry there, what a pipeline of Create draws is lost under a shader pack.
+        // Never ask ModList here, it does not exist yet at this point in startup.
+        if (EarlyModDetection.isPresent("iris")) {
+            mixins.add("IrisPipelinesMixin");
+        }
+
+        // Upstream also adds QuadRenderHelperMixin when Fabric Sodium is present. It is excluded
+        // from compilation here, so it is not referenced: naming a class that is not in the jar
+        // would fail at mixin PREPARE with a ClassNotFoundException, which is fatal.
     }
 
     @Override

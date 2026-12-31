@@ -533,6 +533,24 @@ has no such question: `BlockEntityRendererExtensionMixin` answers with the box t
 
 ---
 
+## 1m. Build 7: shader packs, and four bytes written outside of their block
+
+**Iris.** `IrisCompat` answered « no shader pack » and `IrisPipelinesMixin` was left out, as Iris was thought to be a Fabric mod.
+Under a shader pack every moving part of Create (shafts, cogs, belts, fans, tanks) went into a picture the pack covers, and the
+instanced ones left their depth behind: chests and cogs showed only the faces the depth did not hide. Both are the upstream files
+again, compiled against the NeoForge build of Iris (1.11.4). Under a pack, as upstream, the engine of Flywheel is off and the block
+entity renderers draw.
+
+**Four bytes too many, on every frame, with or without a pack.**
+
+`LevelUniforms` of the Flywheel inside Create reserved 112 bytes and wrote 116: the number of the dimension went over
+the first four bytes of whatever the allocator had placed next. With CrankShaft installed that was, more often than not,
+the list of buffers of its culling pass: mobs, chests and dropped items were not drawn at all, always with a shader pack
+of Iris, whose shadow pass fills that list before Create's turn. Without CrankShaft the four bytes belonged to anything.
+
+Found by watching the overwritten address from every GL call and every method of the indirect engine. The other four
+uniform buffers were counted by hand: `Frame` 860 of 864, `Player` 76 of 80, `Options` 56 of 64, `Fog` 32 of 32.
+
 ## 2. What changed
 
 ### Build and metadata
@@ -706,8 +724,8 @@ Ordered by how likely they are to bite.
    `Ingredient.getCustomIngredient()` / `DataComponentIngredient`. Checked by compiling and by the
    full-mod-list client boot (Diesel Generators CI); the recipe screens want a look in game.
 8. **CC: Tweaked is off** (`enable_cct = false`).
-9. **Shader mods.** `QuadRenderHelperMixin` / `IrisPipelinesMixin` target Fabric Sodium and Iris
-   internals and are excluded. Supporting a NeoForge shader mod means rewriting them.
+9. **Sodium.** `QuadRenderHelperMixin` targets Fabric Sodium and is excluded. Iris is supported since build 7
+   (section 1m), by the upstream mixin as it was.
 10. **Vanillin addon overrides** now read `neoforge.mods.toml` mod properties instead of
     `fabric.mod.json` custom values, so an addon declares them differently. An un-updated addon
     contributes no overrides and degrades quietly.

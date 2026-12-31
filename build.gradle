@@ -103,9 +103,8 @@ sourceSets {
             exclude 'com/zurrtum/create/client/mixin/BufferAoPoseEmitterMixin.java'
             // Patches fabric-block-api-v1, which is not present.
             exclude 'com/zurrtum/create/client/mixin/ConnectedTextureBehaviourMixin.java'
-            // Target Fabric Sodium / Iris internals.
+            // Targets Fabric Sodium internals.
             exclude 'com/zurrtum/create/client/mixin/QuadRenderHelperMixin.java'
-            exclude 'com/zurrtum/create/client/mixin/IrisPipelinesMixin.java'
             // Target the Fabric-only rrv recipe viewer.
             exclude 'com/zurrtum/create/client/mixin/RrvRecipeViewMenuMixin.java'
             exclude 'com/zurrtum/create/client/mixin/RrvRecipeViewScreenMixin.java'
@@ -185,6 +184,9 @@ repositories {
 dependencies {
     // jspecify annotations are used throughout the upstream source for @Nullable.
     compileOnly 'org.jspecify:jspecify:1.0.0'
+
+    // Iris 1.11.4+mc26.2 for NeoForge: whether a shader pack is in use, and the table of its programs.
+    compileOnly('maven.modrinth:iris:k55HdONq') { transitive = false }
 
     // Optional integrations. JEI is compile-only: at runtime it needs mezz_config, which is not on
     // JEI's Maven. The Diesel Generators CI boots the client with the survival server's mod list,
